@@ -9,7 +9,8 @@ def collect(s):
     region,source,q=s
     en=region=="美国"
     args={"q":q+" when:1d","hl":"en-US" if en else "zh-CN","gl":"US" if en else "CN","ceid":"US:en" if en else "CN:zh-Hans"}
-    url="https://news.google.com/rss/search?"+urllib.parse.urlencode(args)
+    direct=q.startswith("https://")
+    url=q if direct else "https://news.google.com/rss/search?"+urllib.parse.urlencode(args)
     req=urllib.request.Request(url,headers={"User-Agent":"Mozilla/5.0"})
     with urllib.request.urlopen(req,timeout=35) as r: root=ET.fromstring(r.read())
     out=[]
@@ -18,12 +19,13 @@ def collect(s):
         except Exception: continue
         if pub.date()!=today or pub.date()<dt.date(2026,12,18): continue
         title=item.findtext("title") or ""
-        publisher=item.findtext("source") or source
+        publisher=source if direct else item.findtext("source") or source
+        source_url=url if direct else (item.find("source").get("url","") if item.find("source") is not None else "")
         title=clean_title(title,publisher)
         summary=extract(item,title,publisher)
         if not title or re.search(r"football|basketball|game recap|体育赛事|校园活动",title,re.I): continue
         personnel=bool(re.search(r"appoint|named president|provost|chancellor|任命|履新|校长|院长",title,re.I))
         policy=bool(re.search(r"policy|regulation|legislation|federal funding|政策|教育部|规定|条例",title,re.I))
         score=3*personnel+3*policy+2*bool(re.search(r"research|funding|award|科研|院士|重大|突破",title,re.I))
-        out.append(dict(title=title,source=publisher,url=item.findtext("link"),published=pub.strftime("%Y-%m-%d %H:%M"),region=region,category="人事变动" if personnel else "教育政策" if policy else "教育要闻",summary=summary,score=score))
+        out.append(dict(title=title,source=publisher,source_url=source_url,url=item.findtext("link"),published=pub.strftime("%Y-%m-%d %H:%M"),region=region,category="人事变动" if personnel else "教育政策" if policy else "教育要闻",summary=summary,score=score))
     return out
