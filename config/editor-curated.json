@@ -138,5 +138,33 @@
     "score": 88,
     "editor_verified": true,
     "reason": "编辑核验：当日公开报道"
+  },
+  {
+    "region": "美国",
+    "category": "科研与学术",
+    "title": "NSF in 2026: Advancing the frontiers of American science and engineering",
+    "source": "U.S. National Science Foundation",
+    "url": "https://www.nsf.gov/science-matters/nsf-2026-advancing-frontiers-american-science-engineering",
+    "source_url": "https://www.nsf.gov",
+    "published": "2026-12-18",
+    "edition_date": "2026-12-18",
+    "summary": "美国国家科学基金会发布年度科研回顾，总结天文学、脑科学、量子科学等领域进展，并介绍支持前沿技术与美国科研创新体系的重点举措。",
+    "score": 88,
+    "editor_verified": true,
+    "reason": "国家科研机构年度报告"
+  },
+  {
+    "region": "中国",
+    "category": "科研与学术",
+    "title": "科学岛团队在120 T下首次发现笼目量子磁体5/9分数磁化平台",
+    "source": "中国科学院合肥物质科学研究院",
+    "url": "https://www.hfcas.ac.cn/zhxw/jrtt/202612/t20261218_8326858.html",
+    "source_url": "https://www.hfcas.ac.cn",
+    "published": "2026-12-18",
+    "edition_date": "2026-12-18",
+    "summary": "中日科研人员合作在超强磁场下观测到新的分数磁化平台，并通过理论计算分析其量子态特征。成果发表于《物理评论快报》，被选为编辑推荐。",
+    "score": 89,
+    "editor_verified": true,
+    "reason": "国家科研机构正式发布"
   }
 ]

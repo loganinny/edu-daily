@@ -3,7 +3,7 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 from scripts.fetch import collect
 from scripts.relevance import editorial, classify, us_schools, extra_east
-from scripts.deduplicate import merge, canonical, similar
+from scripts.deduplicate import merge, canonical, similar, same_story
 
 TZ=ZoneInfo("America/New_York")
 
@@ -27,7 +27,7 @@ def combine(old, rows, today):
             n["score"],n["category"],n["reason"]=classify(n)
         if n["score"]>=0: retained.append(n)
     selected=merge(retained+[n for n in rows if n["score"]>=0])[:100]
-    added=sum(not any((canonical(n.get("url")) and canonical(n.get("url"))==canonical(m.get("url"))) or similar(n["title"],m["title"]) for m in retained) for n in selected)
+    added=sum(not any(same_story(n,m) for m in retained) for n in selected)
     return selected, added
 
 def main():

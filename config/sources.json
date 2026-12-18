@@ -278,5 +278,20 @@
     "美国",
     "National Academy of Engineering",
     "site:nae.edu (elected OR award OR medal)"
+  ],
+  [
+    "美国",
+    "NSF重大科学报告",
+    "site:nsf.gov (year in review OR advancing the frontiers OR landmark discoveries OR major initiative OR research report)"
+  ],
+  [
+    "美国",
+    "州级高校治理政策",
+    "(site:insidehighered.com OR site:chronicle.com OR site:highereddive.com) (statewide OR state board OR public universities) (governance reform OR institutional neutrality OR university system)"
+  ],
+  [
+    "美国",
+    "美国大学协会报告",
+    "site:aau.edu (research funding OR higher education OR national report OR university research)"
   ]
 ]
