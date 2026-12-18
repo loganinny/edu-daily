@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-18 15:49 ET",
+  "updated": "2026-12-18 16:10 ET",
   "edition_date": "2026-12-18",
   "articles": [
     {
@@ -57,6 +57,20 @@
       "score": 95,
       "editor_verified": true,
       "reason": "编辑核验：当日公开报道"
+    },
+    {
+      "region": "美国",
+      "category": "人事变动",
+      "title": "Abra Bush named interim chancellor of IU Bloomington; David Reingold to return to faculty",
+      "source": "Indiana University Bloomington",
+      "url": "https://today.iu.edu/iub/live/news/55693-abra-bush-named-interim-chancellor-of-iu-bloomington-d",
+      "source_url": "https://today.iu.edu",
+      "published": "2026-12-18",
+      "edition_date": "2026-12-18",
+      "summary": "印第安纳大学布卢明顿分校校区负责人David Reingold将于2027年1月4日卸任并返回教学科研岗位。校长任命雅各布斯音乐学院院长Abra K. Bush担任临时校区负责人，后续将开展正式遴选。",
+      "score": 94,
+      "editor_verified": true,
+      "reason": "重点高校校级人事，校方公告与公共媒体交叉核对"
     },
     {
       "region": "中国",
@@ -199,6 +213,19 @@
       "reason": "重要州级高校治理政策"
     }
   ],
+  "coverage": {
+    "target": 15,
+    "actual": 15,
+    "shortfall": 0,
+    "met": true,
+    "by_region": {
+      "中国": 8,
+      "美国": 7
+    },
+    "before_supplement": 15,
+    "supplemental_queries": 0,
+    "supplemented_regions": []
+  },
   "checkpoints": {
     "839759dbc8a72cd6b8d2c01c": "2026-12-18T15:49:01.829941-05:00",
     "bd5d87639890d1bab0b34e59": "2026-12-18T15:49:01.829941-05:00",
@@ -223,12 +250,12 @@
     "2f646929bde9faaa24d985d0": "2026-12-18T15:49:01.829941-05:00",
     "ba4054a639083009ff968a58": "2026-12-18T15:49:01.829941-05:00",
     "4dc76b3be8e4c849efc241e4": "2026-12-18T15:49:01.829941-05:00",
-    "ddd531be1690a5ab43faf47e": "2026-12-18T15:49:01.829941-05:00",
+    "ddd531be1690a5ab43faf47e": "2026-12-18T16:03:13.711035-05:00",
     "5f6294077679fd484e66c4e8": "2026-12-18T15:49:01.829941-05:00",
     "3402bb6984deecc6bced5e2a": "2026-12-18T15:49:01.829941-05:00",
-    "40ecb62b9530cbfcd079b12b": "2026-12-18T15:49:01.829941-05:00",
+    "40ecb62b9530cbfcd079b12b": "2026-12-18T16:03:13.711035-05:00",
     "a32ea1319d7bdf89da8702c5": "2026-12-18T15:27:11.194146-05:00",
-    "18b62a229aa89db41c85f48c": "2026-12-18T15:49:01.829941-05:00",
+    "18b62a229aa89db41c85f48c": "2026-12-18T16:03:13.711035-05:00",
     "3e7e69bf746940a157e3d5d8": "2026-12-18T15:27:11.194146-05:00",
     "996ec7c30291a9a030bd2706": "2026-12-18T15:27:11.194146-05:00",
     "8d9fd0efe89e510fed3678fa": "2026-12-18T15:27:11.194146-05:00",
@@ -609,34 +636,1474 @@
     "mode": "full",
     "region": "all",
     "request_id": "",
-    "started_at": "2026-12-18T15:49:01.829941-05:00",
-    "added": 0,
-    "succeeded": 291,
+    "started_at": "2026-12-18T16:03:13.711035-05:00",
+    "added": 1,
+    "succeeded": 3,
     "total": 293,
-    "candidates": 1075,
-    "eligible": 60,
+    "candidates": 20,
+    "eligible": 13,
     "region_stats": {
       "中国": {
-        "successful": 55,
-        "failed": 1,
-        "candidates": 514
+        "successful": 0,
+        "failed": 56,
+        "candidates": 0
       },
       "美国": {
-        "successful": 236,
-        "failed": 1,
-        "candidates": 549
+        "successful": 3,
+        "failed": 234,
+        "candidates": 7
       }
     },
     "failed_sources": [
       {
+        "region": "中国",
+        "source": "高层次人才",
+        "error": "HTTP Error 503: Service Unavailable"
+      },
+      {
+        "region": "中国",
+        "source": "高校新闻",
+        "error": "HTTP Error 503: Service Unavailable"
+      },
+      {
+        "region": "中国",
+        "source": "高校科研",
+        "error": "HTTP Error 503: Service Unavailable"
+      },
+      {
+        "region": "中国",
+        "source": "高校人事",
+        "error": "HTTP Error 503: Service Unavailable"
+      },
+      {
+        "region": "中国",
+        "source": "高等教育",
+        "error": "HTTP Error 503: Service Unavailable"
+      },
+      {
+        "region": "美国",
+        "source": "New York Times",
+        "error": "HTTP Error 503: Service Unavailable"
+      },
+      {
+        "region": "美国",
+        "source": "Inside Higher Ed",
+        "error": "HTTP Error 503: Service Unavailable"
+      },
+      {
+        "region": "中国",
+        "source": "985高校领导",
+        "error": "HTTP Error 503: Service Unavailable"
+      },
+      {
+        "region": "美国",
+        "source": "Wall Street Journal",
+        "error": "HTTP Error 503: Service Unavailable"
+      },
+      {
+        "region": "美国",
+        "source": "Washington Post",
+        "error": "HTTP Error 503: Service Unavailable"
+      },
+      {
+        "region": "美国",
+        "source": "Reuters",
+        "error": "HTTP Error 503: Service Unavailable"
+      },
+      {
+        "region": "美国",
+        "source": "Science",
+        "error": "HTTP Error 503: Service Unavailable"
+      },
+      {
+        "region": "美国",
+        "source": "Associated Press",
+        "error": "HTTP Error 503: Service Unavailable"
+      },
+      {
+        "region": "美国",
+        "source": "Nature",
+        "error": "HTTP Error 503: Service Unavailable"
+      },
+      {
+        "region": "美国",
+        "source": "Chronicle",
+        "error": "HTTP Error 503: Service Unavailable"
+      },
+      {
+        "region": "美国",
+        "source": "Federal official sources",
+        "error": "HTTP Error 503: Service Unavailable"
+      },
+      {
+        "region": "美国",
+        "source": "Education policy",
+        "error": "HTTP Error 503: Service Unavailable"
+      },
+      {
+        "region": "美国",
+        "source": "Federal education",
+        "error": "HTTP Error 503: Service Unavailable"
+      },
+      {
+        "region": "美国",
+        "source": "Higher Ed Dive",
+        "error": "HTTP Error 503: Service Unavailable"
+      },
+      {
+        "region": "美国",
+        "source": "University news",
+        "error": "HTTP Error 503: Service Unavailable"
+      },
+      {
+        "region": "美国",
+        "source": "University leadership",
+        "error": "HTTP Error 503: Service Unavailable"
+      },
+      {
+        "region": "美国",
+        "source": "Academies",
+        "error": "HTTP Error 503: Service Unavailable"
+      },
+      {
+        "region": "美国",
+        "source": "Major awards",
+        "error": "HTTP Error 503: Service Unavailable"
+      },
+      {
+        "region": "美国",
+        "source": "Major science",
+        "error": "HTTP Error 503: Service Unavailable"
+      },
+      {
+        "region": "美国",
+        "source": "East coast leadership",
+        "error": "HTTP Error 503: Service Unavailable"
+      },
+      {
+        "region": "美国",
+        "source": "Stanford Report",
+        "error": "HTTP Error 503: Service Unavailable"
+      },
+      {
+        "region": "美国",
+        "source": "Yale News",
+        "error": "HTTP Error 503: Service Unavailable"
+      },
+      {
+        "region": "美国",
+        "source": "Cornell Chronicle",
+        "error": "HTTP Error 503: Service Unavailable"
+      },
+      {
+        "region": "美国",
+        "source": "Princeton University",
+        "error": "HTTP Error 503: Service Unavailable"
+      },
+      {
+        "region": "中国",
+        "source": "教育部政策",
+        "error": "HTTP Error 503: Service Unavailable"
+      },
+      {
+        "region": "中国",
+        "source": "中央教育政策",
+        "error": "HTTP Error 503: Service Unavailable"
+      },
+      {
+        "region": "中国",
+        "source": "中国教育在线",
+        "error": "HTTP Error 503: Service Unavailable"
+      },
+      {
+        "region": "中国",
+        "source": "科技日报",
+        "error": "HTTP Error 503: Service Unavailable"
+      },
+      {
+        "region": "中国",
+        "source": "中国科学院",
+        "error": "HTTP Error 503: Service Unavailable"
+      },
+      {
+        "region": "中国",
+        "source": "新华科技",
+        "error": "HTTP Error 503: Service Unavailable"
+      },
+      {
+        "region": "中国",
+        "source": "科学网",
+        "error": "HTTP Error 503: Service Unavailable"
+      },
+      {
+        "region": "中国",
+        "source": "人民日报教育",
+        "error": "HTTP Error 503: Service Unavailable"
+      },
+      {
+        "region": "中国",
+        "source": "985科研成果",
+        "error": "HTTP Error 503: Service Unavailable"
+      },
+      {
+        "region": "中国",
+        "source": "国家科研政策",
+        "error": "HTTP Error 503: Service Unavailable"
+      },
+      {
+        "region": "美国",
+        "source": "International higher education",
+        "error": "HTTP Error 503: Service Unavailable"
+      },
+      {
+        "region": "美国",
+        "source": "National accreditation",
+        "error": "HTTP Error 503: Service Unavailable"
+      },
+      {
+        "region": "美国",
+        "source": "Federal education funding",
+        "error": "HTTP Error 503: Service Unavailable"
+      },
+      {
+        "region": "美国",
+        "source": "National higher education trends",
+        "error": "HTTP Error 503: Service Unavailable"
+      },
+      {
+        "region": "美国",
+        "source": "University leadership official",
+        "error": "HTTP Error 503: Service Unavailable"
+      },
+      {
+        "region": "美国",
+        "source": "Major technology and science",
+        "error": "HTTP Error 503: Service Unavailable"
+      },
+      {
+        "region": "美国",
+        "source": "AAAS",
+        "error": "HTTP Error 503: Service Unavailable"
+      },
+      {
+        "region": "美国",
+        "source": "Scientific American",
+        "error": "HTTP Error 503: Service Unavailable"
+      },
+      {
+        "region": "美国",
+        "source": "Caltech science",
+        "error": "HTTP Error 503: Service Unavailable"
+      },
+      {
+        "region": "美国",
+        "source": "ACE",
+        "error": "HTTP Error 503: Service Unavailable"
+      },
+      {
+        "region": "美国",
+        "source": "Federal education reports",
+        "error": "HTTP Error 503: Service Unavailable"
+      },
+      {
+        "region": "美国",
+        "source": "The Hill education",
+        "error": "HTTP Error 503: Service Unavailable"
+      },
+      {
+        "region": "美国",
+        "source": "National Academy of Sciences",
+        "error": "HTTP Error 503: Service Unavailable"
+      },
+      {
+        "region": "美国",
+        "source": "National Academy of Engineering",
+        "error": "HTTP Error 503: Service Unavailable"
+      },
+      {
+        "region": "美国",
+        "source": "NSF重大科学报告",
+        "error": "HTTP Error 503: Service Unavailable"
+      },
+      {
+        "region": "美国",
+        "source": "美国大学协会报告",
+        "error": "HTTP Error 503: Service Unavailable"
+      },
+      {
+        "region": "美国",
+        "source": "Princeton University",
+        "error": "HTTP Error 503: Service Unavailable"
+      },
+      {
+        "region": "美国",
+        "source": "Massachusetts Institute of Technology",
+        "error": "HTTP Error 503: Service Unavailable"
+      },
+      {
+        "region": "美国",
+        "source": "州级高校治理政策",
+        "error": "HTTP Error 503: Service Unavailable"
+      },
+      {
+        "region": "美国",
+        "source": "Harvard University",
+        "error": "HTTP Error 503: Service Unavailable"
+      },
+      {
+        "region": "美国",
+        "source": "Yale University",
+        "error": "HTTP Error 503: Service Unavailable"
+      },
+      {
+        "region": "美国",
+        "source": "California Institute of Technology",
+        "error": "HTTP Error 503: Service Unavailable"
+      },
+      {
+        "region": "美国",
+        "source": "Stanford University",
+        "error": "HTTP Error 503: Service Unavailable"
+      },
+      {
+        "region": "美国",
+        "source": "University of Pennsylvania",
+        "error": "HTTP Error 503: Service Unavailable"
+      },
+      {
+        "region": "美国",
+        "source": "Duke University",
+        "error": "HTTP Error 503: Service Unavailable"
+      },
+      {
+        "region": "美国",
+        "source": "University of Chicago",
+        "error": "HTTP Error 503: Service Unavailable"
+      },
+      {
+        "region": "美国",
+        "source": "Dartmouth College",
+        "error": "HTTP Error 503: Service Unavailable"
+      },
+      {
+        "region": "美国",
+        "source": "Johns Hopkins University",
+        "error": "HTTP Error 503: Service Unavailable"
+      },
+      {
+        "region": "美国",
+        "source": "Northwestern University",
+        "error": "HTTP Error 503: Service Unavailable"
+      },
+      {
+        "region": "美国",
+        "source": "Columbia University",
+        "error": "HTTP Error 503: Service Unavailable"
+      },
+      {
+        "region": "美国",
+        "source": "Cornell University",
+        "error": "HTTP Error 503: Service Unavailable"
+      },
+      {
+        "region": "美国",
+        "source": "Carnegie Mellon University",
+        "error": "HTTP Error 503: Service Unavailable"
+      },
+      {
+        "region": "美国",
+        "source": "Brown University",
+        "error": "HTTP Error 503: Service Unavailable"
+      },
+      {
+        "region": "美国",
+        "source": "Washington University in St. Louis",
+        "error": "HTTP Error 503: Service Unavailable"
+      },
+      {
+        "region": "美国",
+        "source": "Vanderbilt University",
+        "error": "HTTP Error 503: Service Unavailable"
+      },
+      {
+        "region": "美国",
+        "source": "Rice University",
+        "error": "HTTP Error 503: Service Unavailable"
+      },
+      {
+        "region": "美国",
+        "source": "University of California Berkeley",
+        "error": "HTTP Error 503: Service Unavailable"
+      },
+      {
+        "region": "美国",
+        "source": "University of Notre Dame",
+        "error": "HTTP Error 503: Service Unavailable"
+      },
+      {
+        "region": "美国",
+        "source": "University of California Los Angeles",
+        "error": "HTTP Error 503: Service Unavailable"
+      },
+      {
+        "region": "美国",
+        "source": "Georgetown University",
+        "error": "HTTP Error 503: Service Unavailable"
+      },
+      {
+        "region": "美国",
+        "source": "Emory University",
+        "error": "HTTP Error 503: Service Unavailable"
+      },
+      {
+        "region": "美国",
+        "source": "University of Virginia",
+        "error": "HTTP Error 503: Service Unavailable"
+      },
+      {
+        "region": "美国",
+        "source": "University of Michigan Ann Arbor",
+        "error": "HTTP Error 503: Service Unavailable"
+      },
+      {
+        "region": "美国",
+        "source": "University of Southern California",
+        "error": "HTTP Error 503: Service Unavailable"
+      },
+      {
+        "region": "美国",
+        "source": "University of North Carolina at Chapel Hill",
+        "error": "HTTP Error 503: Service Unavailable"
+      },
+      {
+        "region": "美国",
+        "source": "Georgia Institute of Technology",
+        "error": "HTTP Error 503: Service Unavailable"
+      },
+      {
+        "region": "美国",
+        "source": "University of California San Diego",
+        "error": "HTTP Error 503: Service Unavailable"
+      },
+      {
+        "region": "美国",
+        "source": "Tufts University",
+        "error": "HTTP Error 503: Service Unavailable"
+      },
+      {
+        "region": "美国",
+        "source": "New York University",
+        "error": "HTTP Error 503: Service Unavailable"
+      },
+      {
+        "region": "美国",
+        "source": "Boston College",
+        "error": "HTTP Error 503: Service Unavailable"
+      },
+      {
+        "region": "美国",
+        "source": "Wake Forest University",
+        "error": "HTTP Error 503: Service Unavailable"
+      },
+      {
+        "region": "美国",
+        "source": "University of Florida",
+        "error": "HTTP Error 503: Service Unavailable"
+      },
+      {
+        "region": "美国",
+        "source": "University of California Davis",
+        "error": "HTTP Error 503: Service Unavailable"
+      },
+      {
+        "region": "美国",
+        "source": "Boston University",
+        "error": "HTTP Error 503: Service Unavailable"
+      },
+      {
+        "region": "美国",
+        "source": "University of California Irvine",
+        "error": "HTTP Error 503: Service Unavailable"
+      },
+      {
+        "region": "美国",
+        "source": "University of Wisconsin Madison",
+        "error": "HTTP Error 503: Service Unavailable"
+      },
+      {
+        "region": "美国",
+        "source": "University of Illinois Urbana Champaign",
+        "error": "HTTP Error 503: Service Unavailable"
+      },
+      {
+        "region": "美国",
+        "source": "University of Texas at Austin",
+        "error": "HTTP Error 503: Service Unavailable"
+      },
+      {
+        "region": "美国",
+        "source": "Northeastern University",
+        "error": "HTTP Error 503: Service Unavailable"
+      },
+      {
+        "region": "美国",
+        "source": "Villanova University",
+        "error": "HTTP Error 503: Service Unavailable"
+      },
+      {
+        "region": "美国",
+        "source": "Lehigh University",
+        "error": "HTTP Error 503: Service Unavailable"
+      },
+      {
+        "region": "美国",
+        "source": "Case Western Reserve University",
+        "error": "HTTP Error 503: Service Unavailable"
+      },
+      {
+        "region": "美国",
+        "source": "University of California Santa Barbara",
+        "error": "HTTP Error 503: Service Unavailable"
+      },
+      {
+        "region": "美国",
+        "source": "Ohio State University Columbus",
+        "error": "HTTP Error 503: Service Unavailable"
+      },
+      {
+        "region": "美国",
+        "source": "Rutgers University - New Brunswick",
+        "error": "HTTP Error 503: Service Unavailable"
+      },
+      {
+        "region": "美国",
+        "source": "University of Washington",
+        "error": "HTTP Error 503: Service Unavailable"
+      },
+      {
+        "region": "美国",
+        "source": "College of William & Mary",
+        "error": "HTTP Error 503: Service Unavailable"
+      },
+      {
+        "region": "美国",
+        "source": "University of Rochester",
+        "error": "HTTP Error 503: Service Unavailable"
+      },
+      {
+        "region": "美国",
+        "source": "University of Maryland College Park",
+        "error": "HTTP Error 503: Service Unavailable"
+      },
+      {
+        "region": "美国",
+        "source": "University of Georgia",
+        "error": "HTTP Error 503: Service Unavailable"
+      },
+      {
+        "region": "美国",
+        "source": "University of Miami",
+        "error": "HTTP Error 503: Service Unavailable"
+      },
+      {
         "region": "美国",
         "source": "Pennsylvania State University University Park",
-        "error": "<urlopen error _ssl.c:994: The handshake operation timed out>"
+        "error": "HTTP Error 503: Service Unavailable"
+      },
+      {
+        "region": "美国",
+        "source": "Virginia Tech",
+        "error": "HTTP Error 503: Service Unavailable"
+      },
+      {
+        "region": "美国",
+        "source": "Purdue University West Lafayette",
+        "error": "HTTP Error 503: Service Unavailable"
+      },
+      {
+        "region": "美国",
+        "source": "Santa Clara University",
+        "error": "HTTP Error 503: Service Unavailable"
+      },
+      {
+        "region": "美国",
+        "source": "Tulane University",
+        "error": "HTTP Error 503: Service Unavailable"
+      },
+      {
+        "region": "美国",
+        "source": "Brandeis University",
+        "error": "HTTP Error 503: Service Unavailable"
+      },
+      {
+        "region": "美国",
+        "source": "George Washington University",
+        "error": "HTTP Error 503: Service Unavailable"
+      },
+      {
+        "region": "美国",
+        "source": "University of Pittsburgh",
+        "error": "HTTP Error 503: Service Unavailable"
+      },
+      {
+        "region": "美国",
+        "source": "Texas A&M University",
+        "error": "HTTP Error 503: Service Unavailable"
+      },
+      {
+        "region": "美国",
+        "source": "University of Minnesota Twin Cities",
+        "error": "HTTP Error 503: Service Unavailable"
+      },
+      {
+        "region": "美国",
+        "source": "Rensselaer Polytechnic Institute",
+        "error": "HTTP Error 429: Too Many Requests"
+      },
+      {
+        "region": "美国",
+        "source": "Stevens Institute of Technology",
+        "error": "HTTP Error 503: Service Unavailable"
+      },
+      {
+        "region": "美国",
+        "source": "University of Massachusetts Amherst",
+        "error": "HTTP Error 503: Service Unavailable"
+      },
+      {
+        "region": "美国",
+        "source": "Florida State University",
+        "error": "HTTP Error 503: Service Unavailable"
+      },
+      {
+        "region": "美国",
+        "source": "Stony Brook University SUNY",
+        "error": "HTTP Error 503: Service Unavailable"
+      },
+      {
+        "region": "美国",
+        "source": "Worcester Polytechnic Institute",
+        "error": "HTTP Error 429: Too Many Requests"
+      },
+      {
+        "region": "美国",
+        "source": "Michigan State University",
+        "error": "HTTP Error 503: Service Unavailable"
+      },
+      {
+        "region": "美国",
+        "source": "Syracuse University",
+        "error": "HTTP Error 503: Service Unavailable"
+      },
+      {
+        "region": "美国",
+        "source": "University of California Merced",
+        "error": "HTTP Error 503: Service Unavailable"
+      },
+      {
+        "region": "美国",
+        "source": "North Carolina State University Raleigh",
+        "error": "HTTP Error 503: Service Unavailable"
+      },
+      {
+        "region": "美国",
+        "source": "University of Connecticut",
+        "error": "HTTP Error 503: Service Unavailable"
+      },
+      {
+        "region": "美国",
+        "source": "Binghamton University SUNY",
+        "error": "HTTP Error 503: Service Unavailable"
+      },
+      {
+        "region": "美国",
+        "source": "Indiana University Bloomington",
+        "error": "HTTP Error 503: Service Unavailable"
+      },
+      {
+        "region": "美国",
+        "source": "Howard University",
+        "error": "HTTP Error 503: Service Unavailable"
+      },
+      {
+        "region": "美国",
+        "source": "Pepperdine University",
+        "error": "HTTP Error 503: Service Unavailable"
+      },
+      {
+        "region": "美国",
+        "source": "Rutgers University - Newark",
+        "error": "HTTP Error 503: Service Unavailable"
+      },
+      {
+        "region": "美国",
+        "source": "Drexel University",
+        "error": "HTTP Error 503: Service Unavailable"
+      },
+      {
+        "region": "美国",
+        "source": "Clemson University",
+        "error": "HTTP Error 503: Service Unavailable"
+      },
+      {
+        "region": "美国",
+        "source": "Colorado School of Mines",
+        "error": "HTTP Error 503: Service Unavailable"
+      },
+      {
+        "region": "美国",
+        "source": "University of California--Riverside",
+        "error": "HTTP Error 503: Service Unavailable"
+      },
+      {
+        "region": "美国",
+        "source": "University of Delaware",
+        "error": "HTTP Error 503: Service Unavailable"
+      },
+      {
+        "region": "美国",
+        "source": "Fordham University",
+        "error": "HTTP Error 503: Service Unavailable"
+      },
+      {
+        "region": "美国",
+        "source": "Southern Methodist University",
+        "error": "HTTP Error 503: Service Unavailable"
+      },
+      {
+        "region": "美国",
+        "source": "University at Buffalo SUNY",
+        "error": "HTTP Error 503: Service Unavailable"
+      },
+      {
+        "region": "美国",
+        "source": "New Jersey Institute of Technology",
+        "error": "HTTP Error 503: Service Unavailable"
+      },
+      {
+        "region": "美国",
+        "source": "Baylor University",
+        "error": "HTTP Error 503: Service Unavailable"
+      },
+      {
+        "region": "美国",
+        "source": "Yeshiva University",
+        "error": "HTTP Error 503: Service Unavailable"
+      },
+      {
+        "region": "美国",
+        "source": "Gonzaga University",
+        "error": "HTTP Error 503: Service Unavailable"
+      },
+      {
+        "region": "美国",
+        "source": "Texas Christian University",
+        "error": "HTTP Error 503: Service Unavailable"
+      },
+      {
+        "region": "美国",
+        "source": "Marquette University",
+        "error": "HTTP Error 503: Service Unavailable"
+      },
+      {
+        "region": "美国",
+        "source": "University of Illinois Chicago",
+        "error": "HTTP Error 503: Service Unavailable"
+      },
+      {
+        "region": "美国",
+        "source": "American University",
+        "error": "HTTP Error 503: Service Unavailable"
+      },
+      {
+        "region": "美国",
+        "source": "Rutgers University - Camden",
+        "error": "HTTP Error 503: Service Unavailable"
+      },
+      {
+        "region": "美国",
+        "source": "University of Missouri",
+        "error": "HTTP Error 503: Service Unavailable"
+      },
+      {
+        "region": "美国",
+        "source": "Rochester Institute of Technology",
+        "error": "HTTP Error 503: Service Unavailable"
+      },
+      {
+        "region": "美国",
+        "source": "Saint Louis University",
+        "error": "HTTP Error 503: Service Unavailable"
+      },
+      {
+        "region": "美国",
+        "source": "University of Iowa",
+        "error": "HTTP Error 503: Service Unavailable"
+      },
+      {
+        "region": "美国",
+        "source": "University of San Diego",
+        "error": "HTTP Error 503: Service Unavailable"
+      },
+      {
+        "region": "美国",
+        "source": "Chapman University",
+        "error": "HTTP Error 503: Service Unavailable"
+      },
+      {
+        "region": "美国",
+        "source": "Florida International University",
+        "error": "HTTP Error 429: Too Many Requests"
+      },
+      {
+        "region": "美国",
+        "source": "Auburn University",
+        "error": "HTTP Error 503: Service Unavailable"
+      },
+      {
+        "region": "美国",
+        "source": "Elon University",
+        "error": "HTTP Error 503: Service Unavailable"
+      },
+      {
+        "region": "美国",
+        "source": "University of South Florida",
+        "error": "HTTP Error 503: Service Unavailable"
+      },
+      {
+        "region": "美国",
+        "source": "Creighton University",
+        "error": "HTTP Error 503: Service Unavailable"
+      },
+      {
+        "region": "美国",
+        "source": "University of Colorado Boulder",
+        "error": "HTTP Error 503: Service Unavailable"
+      },
+      {
+        "region": "美国",
+        "source": "University of California Santa Cruz",
+        "error": "HTTP Error 503: Service Unavailable"
+      },
+      {
+        "region": "美国",
+        "source": "Temple University",
+        "error": "HTTP Error 503: Service Unavailable"
+      },
+      {
+        "region": "美国",
+        "source": "St. John's University",
+        "error": "HTTP Error 503: Service Unavailable"
+      },
+      {
+        "region": "美国",
+        "source": "Seton Hall University",
+        "error": "HTTP Error 503: Service Unavailable"
+      },
+      {
+        "region": "美国",
+        "source": "Rowan University",
+        "error": "HTTP Error 503: Service Unavailable"
+      },
+      {
+        "region": "美国",
+        "source": "University of Scranton",
+        "error": "HTTP Error 503: Service Unavailable"
+      },
+      {
+        "region": "美国",
+        "source": "Stockton University",
+        "error": "HTTP Error 429: Too Many Requests"
+      },
+      {
+        "region": "美国",
+        "source": "Siena University",
+        "error": "HTTP Error 503: Service Unavailable"
+      },
+      {
+        "region": "美国",
+        "source": "Montclair State University",
+        "error": "HTTP Error 503: Service Unavailable"
+      },
+      {
+        "region": "美国",
+        "source": "Buffalo State University",
+        "error": "HTTP Error 503: Service Unavailable"
+      },
+      {
+        "region": "美国",
+        "source": "The College of New Jersey",
+        "error": "HTTP Error 503: Service Unavailable"
+      },
+      {
+        "region": "美国",
+        "source": "University of Massachusetts Boston",
+        "error": "HTTP Error 503: Service Unavailable"
+      },
+      {
+        "region": "美国",
+        "source": "University of Maine",
+        "error": "HTTP Error 503: Service Unavailable"
+      },
+      {
+        "region": "美国",
+        "source": "University of New Hampshire",
+        "error": "HTTP Error 503: Service Unavailable"
+      },
+      {
+        "region": "美国",
+        "source": "University of Rhode Island",
+        "error": "HTTP Error 503: Service Unavailable"
+      },
+      {
+        "region": "美国",
+        "source": "Ohio University",
+        "error": "HTTP Error 503: Service Unavailable"
+      },
+      {
+        "region": "美国",
+        "source": "University of Vermont",
+        "error": "HTTP Error 503: Service Unavailable"
+      },
+      {
+        "region": "美国",
+        "source": "University of Cincinnati",
+        "error": "HTTP Error 503: Service Unavailable"
+      },
+      {
+        "region": "美国",
+        "source": "Kent State University",
+        "error": "HTTP Error 503: Service Unavailable"
+      },
+      {
+        "region": "美国",
+        "source": "Miami University",
+        "error": "HTTP Error 503: Service Unavailable"
+      },
+      {
+        "region": "美国",
+        "source": "Cleveland State University",
+        "error": "HTTP Error 503: Service Unavailable"
+      },
+      {
+        "region": "美国",
+        "source": "University of Toledo",
+        "error": "HTTP Error 503: Service Unavailable"
+      },
+      {
+        "region": "美国",
+        "source": "Bowling Green State University",
+        "error": "HTTP Error 503: Service Unavailable"
+      },
+      {
+        "region": "美国",
+        "source": "Wright State University",
+        "error": "HTTP Error 503: Service Unavailable"
+      },
+      {
+        "region": "美国",
+        "source": "Youngstown State University",
+        "error": "HTTP Error 503: Service Unavailable"
+      },
+      {
+        "region": "美国",
+        "source": "Amherst College",
+        "error": "HTTP Error 503: Service Unavailable"
+      },
+      {
+        "region": "美国",
+        "source": "Williams College",
+        "error": "HTTP Error 503: Service Unavailable"
+      },
+      {
+        "region": "美国",
+        "source": "Wellesley College",
+        "error": "HTTP Error 503: Service Unavailable"
+      },
+      {
+        "region": "美国",
+        "source": "Swarthmore College",
+        "error": "HTTP Error 503: Service Unavailable"
+      },
+      {
+        "region": "美国",
+        "source": "Wesleyan University",
+        "error": "HTTP Error 503: Service Unavailable"
+      },
+      {
+        "region": "美国",
+        "source": "Middlebury College",
+        "error": "HTTP Error 503: Service Unavailable"
+      },
+      {
+        "region": "美国",
+        "source": "Bates College",
+        "error": "HTTP Error 503: Service Unavailable"
+      },
+      {
+        "region": "美国",
+        "source": "Vassar College",
+        "error": "HTTP Error 429: Too Many Requests"
+      },
+      {
+        "region": "美国",
+        "source": "Bowdoin College",
+        "error": "HTTP Error 503: Service Unavailable"
+      },
+      {
+        "region": "美国",
+        "source": "Colby College",
+        "error": "HTTP Error 503: Service Unavailable"
+      },
+      {
+        "region": "美国",
+        "source": "Haverford College",
+        "error": "HTTP Error 503: Service Unavailable"
+      },
+      {
+        "region": "美国",
+        "source": "Hamilton College",
+        "error": "HTTP Error 503: Service Unavailable"
+      },
+      {
+        "region": "美国",
+        "source": "Bryn Mawr College",
+        "error": "HTTP Error 503: Service Unavailable"
+      },
+      {
+        "region": "美国",
+        "source": "Colgate University",
+        "error": "HTTP Error 503: Service Unavailable"
+      },
+      {
+        "region": "美国",
+        "source": "学者动态 2",
+        "error": "HTTP Error 503: Service Unavailable"
+      },
+      {
+        "region": "美国",
+        "source": "学者动态 3",
+        "error": "HTTP Error 503: Service Unavailable"
+      },
+      {
+        "region": "美国",
+        "source": "Barnard College",
+        "error": "HTTP Error 503: Service Unavailable"
+      },
+      {
+        "region": "美国",
+        "source": "学者动态 1",
+        "error": "HTTP Error 503: Service Unavailable"
+      },
+      {
+        "region": "美国",
+        "source": "学者动态 4",
+        "error": "HTTP Error 503: Service Unavailable"
+      },
+      {
+        "region": "美国",
+        "source": "学者动态 7",
+        "error": "HTTP Error 503: Service Unavailable"
+      },
+      {
+        "region": "美国",
+        "source": "学者动态 8",
+        "error": "HTTP Error 503: Service Unavailable"
+      },
+      {
+        "region": "美国",
+        "source": "学者动态 5",
+        "error": "HTTP Error 503: Service Unavailable"
+      },
+      {
+        "region": "美国",
+        "source": "学者动态 6",
+        "error": "HTTP Error 503: Service Unavailable"
+      },
+      {
+        "region": "美国",
+        "source": "学者动态 9",
+        "error": "HTTP Error 503: Service Unavailable"
+      },
+      {
+        "region": "美国",
+        "source": "学者动态 12",
+        "error": "HTTP Error 503: Service Unavailable"
+      },
+      {
+        "region": "美国",
+        "source": "学者动态 10",
+        "error": "HTTP Error 503: Service Unavailable"
+      },
+      {
+        "region": "美国",
+        "source": "学者动态 13",
+        "error": "HTTP Error 503: Service Unavailable"
+      },
+      {
+        "region": "美国",
+        "source": "学者动态 11",
+        "error": "HTTP Error 503: Service Unavailable"
+      },
+      {
+        "region": "美国",
+        "source": "学者动态 16",
+        "error": "HTTP Error 503: Service Unavailable"
+      },
+      {
+        "region": "美国",
+        "source": "学者动态 15",
+        "error": "HTTP Error 503: Service Unavailable"
+      },
+      {
+        "region": "美国",
+        "source": "学者动态 18",
+        "error": "HTTP Error 503: Service Unavailable"
+      },
+      {
+        "region": "美国",
+        "source": "学者动态 14",
+        "error": "HTTP Error 503: Service Unavailable"
+      },
+      {
+        "region": "美国",
+        "source": "学者动态 17",
+        "error": "HTTP Error 503: Service Unavailable"
+      },
+      {
+        "region": "美国",
+        "source": "学者动态 20",
+        "error": "HTTP Error 503: Service Unavailable"
+      },
+      {
+        "region": "美国",
+        "source": "学者动态 22",
+        "error": "HTTP Error 503: Service Unavailable"
+      },
+      {
+        "region": "美国",
+        "source": "学者动态 19",
+        "error": "HTTP Error 503: Service Unavailable"
+      },
+      {
+        "region": "美国",
+        "source": "学者动态 21",
+        "error": "HTTP Error 503: Service Unavailable"
+      },
+      {
+        "region": "美国",
+        "source": "学者动态 24",
+        "error": "HTTP Error 503: Service Unavailable"
+      },
+      {
+        "region": "美国",
+        "source": "学者动态 23",
+        "error": "HTTP Error 503: Service Unavailable"
+      },
+      {
+        "region": "美国",
+        "source": "学者动态 25",
+        "error": "HTTP Error 503: Service Unavailable"
+      },
+      {
+        "region": "美国",
+        "source": "学者动态 27",
+        "error": "HTTP Error 503: Service Unavailable"
+      },
+      {
+        "region": "美国",
+        "source": "学者动态 26",
+        "error": "HTTP Error 503: Service Unavailable"
+      },
+      {
+        "region": "美国",
+        "source": "学者动态 28",
+        "error": "HTTP Error 503: Service Unavailable"
+      },
+      {
+        "region": "美国",
+        "source": "学者动态 29",
+        "error": "HTTP Error 503: Service Unavailable"
+      },
+      {
+        "region": "美国",
+        "source": "学者动态 31",
+        "error": "HTTP Error 503: Service Unavailable"
+      },
+      {
+        "region": "美国",
+        "source": "学者动态 30",
+        "error": "HTTP Error 503: Service Unavailable"
+      },
+      {
+        "region": "美国",
+        "source": "学者动态 32",
+        "error": "HTTP Error 503: Service Unavailable"
+      },
+      {
+        "region": "美国",
+        "source": "学者动态 33",
+        "error": "HTTP Error 503: Service Unavailable"
+      },
+      {
+        "region": "美国",
+        "source": "学者动态 34",
+        "error": "HTTP Error 503: Service Unavailable"
+      },
+      {
+        "region": "美国",
+        "source": "学者动态 36",
+        "error": "HTTP Error 503: Service Unavailable"
+      },
+      {
+        "region": "美国",
+        "source": "学者动态 37",
+        "error": "HTTP Error 503: Service Unavailable"
+      },
+      {
+        "region": "美国",
+        "source": "学者动态 35",
+        "error": "HTTP Error 503: Service Unavailable"
+      },
+      {
+        "region": "美国",
+        "source": "学者动态 38",
+        "error": "HTTP Error 503: Service Unavailable"
+      },
+      {
+        "region": "美国",
+        "source": "学者动态 39",
+        "error": "HTTP Error 503: Service Unavailable"
+      },
+      {
+        "region": "美国",
+        "source": "学者动态 41",
+        "error": "HTTP Error 503: Service Unavailable"
+      },
+      {
+        "region": "美国",
+        "source": "学者动态 40",
+        "error": "HTTP Error 503: Service Unavailable"
+      },
+      {
+        "region": "美国",
+        "source": "学者动态 44",
+        "error": "HTTP Error 503: Service Unavailable"
+      },
+      {
+        "region": "美国",
+        "source": "学者动态 42",
+        "error": "HTTP Error 503: Service Unavailable"
+      },
+      {
+        "region": "美国",
+        "source": "学者动态 43",
+        "error": "HTTP Error 503: Service Unavailable"
+      },
+      {
+        "region": "美国",
+        "source": "学者动态 45",
+        "error": "HTTP Error 503: Service Unavailable"
+      },
+      {
+        "region": "中国",
+        "source": "清华大学",
+        "error": "HTTP Error 503: Service Unavailable"
+      },
+      {
+        "region": "中国",
+        "source": "中国人民大学",
+        "error": "HTTP Error 503: Service Unavailable"
+      },
+      {
+        "region": "中国",
+        "source": "北京大学",
+        "error": "HTTP Error 503: Service Unavailable"
+      },
+      {
+        "region": "中国",
+        "source": "北京航空航天大学",
+        "error": "HTTP Error 503: Service Unavailable"
+      },
+      {
+        "region": "中国",
+        "source": "中国农业大学",
+        "error": "HTTP Error 503: Service Unavailable"
+      },
+      {
+        "region": "中国",
+        "source": "北京理工大学",
+        "error": "HTTP Error 503: Service Unavailable"
+      },
+      {
+        "region": "中国",
+        "source": "北京师范大学",
+        "error": "HTTP Error 503: Service Unavailable"
+      },
+      {
+        "region": "中国",
+        "source": "中央民族大学",
+        "error": "HTTP Error 503: Service Unavailable"
+      },
+      {
+        "region": "中国",
+        "source": "南开大学",
+        "error": "HTTP Error 503: Service Unavailable"
+      },
+      {
+        "region": "中国",
+        "source": "天津大学",
+        "error": "HTTP Error 503: Service Unavailable"
+      },
+      {
+        "region": "中国",
+        "source": "东北大学",
+        "error": "HTTP Error 503: Service Unavailable"
+      },
+      {
+        "region": "中国",
+        "source": "大连理工大学",
+        "error": "HTTP Error 503: Service Unavailable"
+      },
+      {
+        "region": "中国",
+        "source": "吉林大学",
+        "error": "HTTP Error 503: Service Unavailable"
+      },
+      {
+        "region": "中国",
+        "source": "复旦大学",
+        "error": "HTTP Error 503: Service Unavailable"
+      },
+      {
+        "region": "中国",
+        "source": "哈尔滨工业大学",
+        "error": "HTTP Error 503: Service Unavailable"
+      },
+      {
+        "region": "中国",
+        "source": "同济大学",
+        "error": "HTTP Error 503: Service Unavailable"
+      },
+      {
+        "region": "中国",
+        "source": "上海交通大学",
+        "error": "HTTP Error 503: Service Unavailable"
+      },
+      {
+        "region": "中国",
+        "source": "华东师范大学",
+        "error": "HTTP Error 503: Service Unavailable"
       },
       {
         "region": "中国",
         "source": "南京大学",
-        "error": "<urlopen error _ssl.c:994: The handshake operation timed out>"
+        "error": "HTTP Error 503: Service Unavailable"
+      },
+      {
+        "region": "中国",
+        "source": "厦门大学",
+        "error": "HTTP Error 503: Service Unavailable"
+      },
+      {
+        "region": "中国",
+        "source": "东南大学",
+        "error": "HTTP Error 503: Service Unavailable"
+      },
+      {
+        "region": "中国",
+        "source": "浙江大学",
+        "error": "HTTP Error 503: Service Unavailable"
+      },
+      {
+        "region": "中国",
+        "source": "中国科学技术大学",
+        "error": "HTTP Error 503: Service Unavailable"
+      },
+      {
+        "region": "中国",
+        "source": "山东大学",
+        "error": "HTTP Error 503: Service Unavailable"
+      },
+      {
+        "region": "中国",
+        "source": "武汉大学",
+        "error": "HTTP Error 503: Service Unavailable"
+      },
+      {
+        "region": "中国",
+        "source": "湖南大学",
+        "error": "HTTP Error 503: Service Unavailable"
+      },
+      {
+        "region": "中国",
+        "source": "中国海洋大学",
+        "error": "HTTP Error 503: Service Unavailable"
+      },
+      {
+        "region": "中国",
+        "source": "华中科技大学",
+        "error": "HTTP Error 503: Service Unavailable"
+      },
+      {
+        "region": "中国",
+        "source": "中南大学",
+        "error": "HTTP Error 503: Service Unavailable"
+      },
+      {
+        "region": "中国",
+        "source": "四川大学",
+        "error": "HTTP Error 503: Service Unavailable"
+      },
+      {
+        "region": "中国",
+        "source": "电子科技大学",
+        "error": "HTTP Error 503: Service Unavailable"
+      },
+      {
+        "region": "中国",
+        "source": "华南理工大学",
+        "error": "HTTP Error 503: Service Unavailable"
+      },
+      {
+        "region": "中国",
+        "source": "中山大学",
+        "error": "HTTP Error 503: Service Unavailable"
+      },
+      {
+        "region": "中国",
+        "source": "重庆大学",
+        "error": "HTTP Error 503: Service Unavailable"
+      },
+      {
+        "region": "中国",
+        "source": "西北工业大学",
+        "error": "HTTP Error 503: Service Unavailable"
+      },
+      {
+        "region": "中国",
+        "source": "兰州大学",
+        "error": "HTTP Error 503: Service Unavailable"
+      },
+      {
+        "region": "中国",
+        "source": "西安交通大学",
+        "error": "HTTP Error 503: Service Unavailable"
+      },
+      {
+        "region": "中国",
+        "source": "西北农林科技大学",
+        "error": "HTTP Error 503: Service Unavailable"
+      },
+      {
+        "region": "中国",
+        "source": "国防科技大学",
+        "error": "HTTP Error 503: Service Unavailable"
+      },
+      {
+        "region": "中国",
+        "source": "国防科学技术大学",
+        "error": "HTTP Error 503: Service Unavailable"
       }
     ]
   }
