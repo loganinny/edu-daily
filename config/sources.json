@@ -1,0 +1,127 @@
+[
+  [
+    "中国",
+    "高等教育",
+    "site:moe.gov.cn OR site:gov.cn 高校"
+  ],
+  [
+    "中国",
+    "高校新闻",
+    "site:news.cn OR site:people.com.cn OR site:gmw.cn 高校"
+  ],
+  [
+    "中国",
+    "高校人事",
+    "大学 校长 任命 OR 院士"
+  ],
+  [
+    "中国",
+    "高校科研",
+    "高校 全球首次 OR 世界首次 OR 国家科学技术奖"
+  ],
+  [
+    "中国",
+    "高层次人才",
+    "院士 OR 长江学者 OR 杰青 OR 千人计划 任命 OR 当选 OR 入选 OR 获奖"
+  ],
+  [
+    "中国",
+    "985高校领导",
+    "985 OR 清华大学 OR 北京大学 OR 复旦大学 OR 浙江大学 校长 OR 党委书记 任命 OR 履新"
+  ],
+  [
+    "美国",
+    "Inside Higher Ed",
+    "site:insidehighered.com"
+  ],
+  [
+    "美国",
+    "Wall Street Journal",
+    "site:wsj.com higher education OR university OR education secretary"
+  ],
+  [
+    "美国",
+    "New York Times",
+    "site:nytimes.com higher education OR university OR education secretary"
+  ],
+  [
+    "美国",
+    "Washington Post",
+    "site:washingtonpost.com higher education OR university OR education secretary"
+  ],
+  [
+    "美国",
+    "Reuters",
+    "site:reuters.com university OR higher education OR scientific breakthrough"
+  ],
+  [
+    "美国",
+    "Associated Press",
+    "site:apnews.com higher education OR university OR Nobel Prize"
+  ],
+  [
+    "美国",
+    "Science",
+    "site:science.org breakthrough OR discovery OR academy"
+  ],
+  [
+    "美国",
+    "Nature",
+    "site:nature.com breakthrough OR discovery OR academy"
+  ],
+  [
+    "美国",
+    "Federal official sources",
+    "site:whitehouse.gov OR site:ed.gov higher education OR university"
+  ],
+  [
+    "美国",
+    "Chronicle",
+    "site:chronicle.com higher education"
+  ],
+  [
+    "美国",
+    "Higher Ed Dive",
+    "site:highereddive.com"
+  ],
+  [
+    "美国",
+    "Education policy",
+    "site:ed.gov OR site:reuters.com university higher education"
+  ],
+  [
+    "美国",
+    "University news",
+    "site:mit.edu OR site:harvard.edu OR site:princeton.edu research university"
+  ],
+  [
+    "美国",
+    "University leadership",
+    "university president OR provost OR chancellor appointed OR resigns OR named"
+  ],
+  [
+    "美国",
+    "Federal education",
+    "White House OR Secretary of Education OR Department of Education higher education executive order OR report OR policy"
+  ],
+  [
+    "美国",
+    "Major awards",
+    "Nobel Prize OR Fields Medal OR Turing Award OR National Medal of Science"
+  ],
+  [
+    "美国",
+    "Academies",
+    "National Academy of Sciences OR National Academy of Engineering OR Highly Cited Researchers elected OR award"
+  ],
+  [
+    "美国",
+    "East coast leadership",
+    "Harvard OR Yale OR Princeton OR Columbia OR Cornell OR Rutgers OR Ohio State OR Dartmouth OR Brown OR MIT president OR provost appointed OR resigns"
+  ],
+  [
+    "美国",
+    "Major science",
+    "university research world first OR landmark discovery OR major breakthrough"
+  ]
+]
