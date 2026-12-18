@@ -123,5 +123,40 @@
     "美国",
     "Major science",
     "university research world first OR landmark discovery OR major breakthrough"
+  ],
+  [
+    "美国",
+    "MIT News",
+    "https://news.mit.edu/rss/feed"
+  ],
+  [
+    "美国",
+    "Stanford Report",
+    "https://news.stanford.edu/feed/"
+  ],
+  [
+    "美国",
+    "Harvard Gazette",
+    "https://news.harvard.edu/gazette/feed/"
+  ],
+  [
+    "美国",
+    "Yale News",
+    "https://news.yale.edu/rss.xml"
+  ],
+  [
+    "美国",
+    "Cornell Chronicle",
+    "https://news.cornell.edu/rss"
+  ],
+  [
+    "美国",
+    "Princeton University",
+    "https://www.princeton.edu/news/rss.xml"
+  ],
+  [
+    "美国",
+    "National Science Foundation",
+    "https://www.nsf.gov/rss/rss_www_news.xml"
   ]
 ]
