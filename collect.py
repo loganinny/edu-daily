@@ -2,7 +2,7 @@ import concurrent.futures, datetime as dt, hashlib, json, os
 from pathlib import Path
 from zoneinfo import ZoneInfo
 from scripts.fetch import collect
-from scripts.relevance import editorial, classify, us_schools, extra_east
+from scripts.relevance import editorial, classify, us_schools, extra_east, scholars
 from scripts.deduplicate import merge, canonical, similar, same_story
 
 TZ=ZoneInfo("America/New_York")
@@ -41,6 +41,10 @@ def main():
     for school in us_schools+extra_east:
         name=school[0]
         sources.append(("美国",name,'"'+name+'" (president OR provost OR chancellor OR trustees) (appointed OR names OR elected OR resigns OR retires OR "steps down" OR "contract extension" OR selected)'))
+    for start in range(0,len(scholars),3):
+        group=scholars[start:start+3]
+        names=" OR ".join('"'+s["name"].replace('"','')+'"' for s in group)
+        sources.append(("美国","学者动态 "+str(start//3+1),"("+names+") (elected OR appointed OR award OR academy OR \"highly cited\" OR laureate OR breakthrough OR resigned OR provost OR chancellor)"))
     for school in json.loads(Path("config/universities_cn.json").read_text()):
         sources.append(("中国",school,'"'+school+'" (校长 OR 党委书记 OR 院士 OR 杰青 OR 长江学者) (任命 OR 履新 OR 当选 OR 获奖 OR 突破)'))
     sources=list({source_key(s):s for s in sources}.values())

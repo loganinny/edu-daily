@@ -14,8 +14,15 @@ def collect(s, since=None, until=None):
     direct=q.startswith("https://")
     url=q if direct else "https://news.google.com/rss/search?"+urllib.parse.urlencode(args)
     req=urllib.request.Request(url,headers={"User-Agent":"Mozilla/5.0"})
-    with urllib.request.urlopen(req,timeout=25) as r: root=ET.fromstring(r.read())
-    if root.tag.split("}")[-1].lower() not in ("rss","feed","rdf"): raise ValueError("Not a news feed")
+    try:
+        with urllib.request.urlopen(req,timeout=25) as r: root=ET.fromstring(r.read())
+        if root.tag.split("}")[-1].lower() not in ("rss","feed","rdf"): raise ValueError("Not a news feed")
+    except (OSError,ValueError,ET.ParseError) as exc:
+        if not direct: raise
+        domain=urllib.parse.urlsplit(url).hostname
+        print("Direct feed fallback:",source,str(exc)[:100])
+        query="site:"+domain+" (president OR provost OR chancellor OR research OR breakthrough OR award OR policy)" if en else "site:"+domain+" (校长 OR 院士 OR 重大 OR 突破 OR 政策)"
+        return collect((region,source,query),since,until)
     out=[]
     for item in root.findall(".//item")+root.findall(".//{http://www.w3.org/2005/Atom}entry"):
         atom="{http://www.w3.org/2005/Atom}"

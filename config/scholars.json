@@ -1,4 +1,2072 @@
 {
-  "status": "pending_verified_directory_import",
-  "scholars": []
+  "status": "directory_tagged_public_honors_pending_identity_excluded",
+  "scholars": [
+    {
+      "name": "Kai Li",
+      "institution": "普林斯顿大学",
+      "institution_label": "Princeton University NJ",
+      "honors": [
+        {
+          "kind": "academy",
+          "label": "美国国家工程院院士；美国艺术与科学院院士",
+          "url": "https://www.amacad.org/person/kai-li"
+        }
+      ]
+    },
+    {
+      "name": "Haifan Lin",
+      "institution": "耶鲁大学",
+      "institution_label": "Yale University CT 康州",
+      "honors": [
+        {
+          "kind": "academy",
+          "label": "美国国家科学院院士；美国国家医学院院士；中国科学院外籍院士",
+          "url": "https://medicine.yale.edu/profile/haifan-lin/"
+        }
+      ]
+    },
+    {
+      "name": "Shu Yang",
+      "institution": "宾夕法尼亚大学",
+      "institution_label": "University of Pennsylvania UPenn PA 宾州",
+      "honors": [
+        {
+          "kind": "academy",
+          "label": "美国国家发明家科学院会士",
+          "url": "https://penntoday.upenn.edu/news/two-penn-professors-named-national-academy-inventors-fellows"
+        }
+      ]
+    },
+    {
+      "name": "Alan Aihua Luo",
+      "institution": "俄亥俄州立大学",
+      "institution_label": "The Ohio State University OSU OH 俄州",
+      "honors": [
+        {
+          "kind": "academy",
+          "label": "美国国家工程院院士",
+          "url": "https://www.mse.osu.edu/news/2023/02/luo-elected-member-national-academy-engineering"
+        }
+      ]
+    },
+    {
+      "name": "Nancy Yunhwa Rao",
+      "institution": "罗格斯大学",
+      "institution_label": "Rutgers University NJ",
+      "honors": [
+        {
+          "kind": "academy",
+          "label": "美国文理科学院院士",
+          "url": "https://sites.rutgers.edu/nancy-yunhwa-rao/people/henry-rutgers/"
+        }
+      ]
+    },
+    {
+      "name": "Jean Zu",
+      "institution": "史蒂文斯理工学院",
+      "institution_label": "Stevens Institute of Technology NJ",
+      "honors": [
+        {
+          "kind": "academy",
+          "label": "加拿大工程院院士",
+          "url": "https://www.stevens.edu/profile/jzu"
+        }
+      ]
+    },
+    {
+      "name": "Mengchu Zhou",
+      "institution": "新泽西理工学院",
+      "institution_label": "New Jersey Institute of Technology NJIT NJ 新泽西理工",
+      "honors": [
+        {
+          "kind": "academy",
+          "label": "美国国家发明家科学院院士",
+          "url": "https://people.njit.edu/profile/zhou"
+        }
+      ]
+    },
+    {
+      "name": "Wen Zhang",
+      "institution": "新泽西理工学院",
+      "institution_label": "New Jersey Institute of Technology NJIT NJ 新泽西理工",
+      "honors": [
+        {
+          "kind": "academy",
+          "label": "美国国家发明家科学院院士",
+          "url": "https://news.njit.edu/njit-engineering-professor-named-fellow-national-academy-inventors"
+        }
+      ]
+    },
+    {
+      "name": "Yiyun Li",
+      "institution": "普林斯顿大学",
+      "institution_label": "Princeton University NJ",
+      "honors": [
+        {
+          "kind": "academy",
+          "label": "美国文理科学院、美国艺术文学学院成员",
+          "url": "https://arts.princeton.edu/people/yiyun-li"
+        }
+      ]
+    },
+    {
+      "name": "Nai Phuan Ong",
+      "institution": "普林斯顿大学",
+      "institution_label": "Princeton University NJ",
+      "honors": [
+        {
+          "kind": "academy",
+          "label": "美国国家科学院、美国文理科学院院士",
+          "url": "https://phy.princeton.edu/people/nai-phuan-ong"
+        }
+      ]
+    },
+    {
+      "name": "Shih-Fu Chang",
+      "institution": "哥伦比亚大学",
+      "institution_label": "Columbia University NY",
+      "honors": [
+        {
+          "kind": "academy",
+          "label": "美国国家工程院、中央研究院院士，美国国家发明家科学院会士",
+          "url": "https://www.engineering.columbia.edu/faculty-staff/directory/dean-shih-fu-chang"
+        }
+      ]
+    },
+    {
+      "name": "Feng Zhang",
+      "institution": "麻省理工学院",
+      "institution_label": "Massachusetts Institute of Technology MIT MA 麻州",
+      "honors": [
+        {
+          "kind": "academy",
+          "label": "美国国家科学院、美国文理科学院院士",
+          "url": "https://www.societyforscience.org/people/feng-zhang/"
+        },
+        {
+          "kind": "academy",
+          "label": "美国国家医学院院士（2021）",
+          "url": "https://nam.edu/news-and-insights/national-academy-of-medicine-elects-100-new-members-3/"
+        }
+      ]
+    },
+    {
+      "name": "Gang Chen",
+      "institution": "麻省理工学院",
+      "institution_label": "Massachusetts Institute of Technology MIT MA 麻州",
+      "honors": [
+        {
+          "kind": "academy",
+          "label": "美国国家工程院院士",
+          "url": "https://meche.mit.edu/people/faculty/gchen2%40mit.edu"
+        },
+        {
+          "kind": "academy",
+          "label": "美国国家科学院院士（2023）",
+          "url": "https://www.nasonline.org/news/2023-nas-election/"
+        },
+        {
+          "kind": "academy",
+          "label": "中国科学院外籍院士、中央研究院院士、美国文理科学院院士",
+          "url": "https://jwafs.mit.edu/people/gang-chen"
+        }
+      ]
+    },
+    {
+      "name": "Xiaohong Chen",
+      "institution": "耶鲁大学",
+      "institution_label": "Yale University CT 康州",
+      "honors": [
+        {
+          "kind": "academy",
+          "label": "美国文理科学院院士（2019）",
+          "url": "https://www.amacad.org/person/xiaohong-chen"
+        }
+      ]
+    },
+    {
+      "name": "Peixuan Guo",
+      "institution": "俄亥俄州立大学",
+      "institution_label": "The Ohio State University OSU OH 俄州",
+      "honors": [
+        {
+          "kind": "academy",
+          "label": "美国国家发明家科学院会士（2022）",
+          "url": "https://pharmacy.osu.edu/news/dr-peixuan-guo-elected-fellow-national-academy-inventors"
+        }
+      ]
+    },
+    {
+      "name": "Virginia Man-Yee Lee",
+      "institution": "宾夕法尼亚大学",
+      "institution_label": "University of Pennsylvania UPenn PA 宾州",
+      "honors": [
+        {
+          "kind": "academy",
+          "label": "美国国家科学院院士",
+          "url": "https://penntoday.upenn.edu/news/four-penn-elected-national-academy-sciences-0"
+        },
+        {
+          "kind": "hcr",
+          "label": "2020",
+          "url": "https://pathology.med.upenn.edu/node?page=6"
+        }
+      ]
+    },
+    {
+      "name": "Jianqing Fan",
+      "institution": "普林斯顿大学",
+      "institution_label": "Princeton University NJ",
+      "honors": [
+        {
+          "kind": "academy",
+          "label": "美国国家科学院院士（2026）",
+          "url": "https://www.nasonline.org/news/2026-nas-election/"
+        }
+      ]
+    },
+    {
+      "name": "谢宇 · Yu Xie",
+      "institution": "普林斯顿大学",
+      "institution_label": "Princeton University NJ",
+      "honors": [
+        {
+          "kind": "academy",
+          "label": "美国国家科学院院士（2009）",
+          "url": "https://www.nasonline.org/directory-entry/yu-xie-gmwjgj/"
+        },
+        {
+          "kind": "academy",
+          "label": "美国文理科学院院士（2004）",
+          "url": "https://www.amacad.org/person/yu-xie"
+        },
+        {
+          "kind": "academy",
+          "label": "中央研究院院士（2004，第25届）",
+          "url": "https://academicians.sinica.edu.tw/index.php?id=64&r=academician-n%2Fshow"
+        }
+      ]
+    },
+    {
+      "name": "Benjamin Hsiao",
+      "institution": "纽约州立大学石溪分校",
+      "institution_label": "Stony Brook University SUNY NY",
+      "honors": [
+        {
+          "kind": "academy",
+          "label": "美国国家发明家科学院会士（2013）",
+          "url": "https://www.stonybrook.edu/nai/organization/nai-fellows-at-sbu.html"
+        }
+      ]
+    },
+    {
+      "name": "Sarah Sze",
+      "institution": "哥伦比亚大学",
+      "institution_label": "Columbia University NY",
+      "honors": [
+        {
+          "kind": "academy",
+          "label": "美国艺术与科学院成员（2020）",
+          "url": "https://arts.columbia.edu/profiles/sarah-sze"
+        }
+      ]
+    },
+    {
+      "name": "David D. Ho",
+      "institution": "哥伦比亚大学",
+      "institution_label": "Columbia University NY",
+      "honors": [
+        {
+          "kind": "academy",
+          "label": "美国国家医学院成员（1997）",
+          "url": "https://www.vagelos.columbia.edu/profile/david-d-ho-md"
+        }
+      ]
+    },
+    {
+      "name": "Lai-Sang Young",
+      "institution": "纽约大学",
+      "institution_label": "New York University NY",
+      "honors": [
+        {
+          "kind": "academy",
+          "label": "美国国家科学院院士",
+          "url": "https://www.nasonline.org/directory-entry/lai-sang-young-ib3jzd/"
+        }
+      ]
+    },
+    {
+      "name": "Richard W. Tsien",
+      "institution": "纽约大学",
+      "institution_label": "New York University NY",
+      "honors": [
+        {
+          "kind": "academy",
+          "label": "美国国家科学院院士、美国国家医学院院士",
+          "url": "https://profiles.stanford.edu/richard-tsien"
+        }
+      ]
+    },
+    {
+      "name": "Fang-Hua Lin",
+      "institution": "纽约大学",
+      "institution_label": "New York University NY",
+      "honors": [
+        {
+          "kind": "academy",
+          "label": "美国国家科学院院士",
+          "url": "https://www.nasonline.org/directory-entry/fanghua-lin-mp72mx/"
+        },
+        {
+          "kind": "academy",
+          "label": "美国艺术与科学院院士",
+          "url": "https://www.amacad.org/person/fang-hua-lin"
+        }
+      ]
+    },
+    {
+      "name": "Jue Chen",
+      "institution": "洛克菲勒大学",
+      "institution_label": "The Rockefeller University NY",
+      "honors": [
+        {
+          "kind": "academy",
+          "label": "美国国家科学院院士",
+          "url": "https://www.rockefeller.edu/our-scientists/heads-of-laboratories/1103-jue-chen/"
+        }
+      ]
+    },
+    {
+      "name": "Tina L. Cheng",
+      "institution": "辛辛那提大学",
+      "institution_label": "University of Cincinnati OH",
+      "honors": [
+        {
+          "kind": "academy",
+          "label": "美国国家医学院院士",
+          "url": "https://www.cincinnatichildrens.org/bio/c/tina-cheng"
+        }
+      ]
+    },
+    {
+      "name": "Liang-Shih Fan",
+      "institution": "俄亥俄州立大学",
+      "institution_label": "The Ohio State University OSU OH 俄州",
+      "honors": [
+        {
+          "kind": "academy",
+          "label": "美国国家工程院院士、中央研究院院士、中国工程院外籍院士、英国皇家工程院国际院士",
+          "url": "https://cbe.osu.edu/people/fan.1"
+        }
+      ]
+    },
+    {
+      "name": "Jun Chen",
+      "institution": "匹兹堡大学",
+      "institution_label": "University of Pittsburgh PA",
+      "honors": [
+        {
+          "kind": "hcr",
+          "label": "2026",
+          "url": "https://www.pittwire.pitt.edu/accolades-honors/2026/12/10/highly-cited-researchers"
+        }
+      ]
+    },
+    {
+      "name": "Guofeng Wang",
+      "institution": "匹兹堡大学",
+      "institution_label": "University of Pittsburgh PA",
+      "honors": [
+        {
+          "kind": "hcr",
+          "label": "2026",
+          "url": "https://www.pittwire.pitt.edu/accolades-honors/2026/12/10/highly-cited-researchers"
+        },
+        {
+          "kind": "hcr",
+          "label": "2022、2023",
+          "url": "https://www.engineering.pitt.edu/news/2023/two-swanson-school-faculty-among-2023-highly-cited-researchers-list/"
+        }
+      ]
+    },
+    {
+      "name": "Lieping Chen",
+      "institution": "耶鲁大学",
+      "institution_label": "Yale University CT",
+      "honors": [
+        {
+          "kind": "hcr",
+          "label": "2026",
+          "url": "https://clarivate.com/highly-cited-researchers/"
+        },
+        {
+          "kind": "academy",
+          "label": "美国国家科学院院士",
+          "url": "https://news.yale.edu/2021/04/27/four-yale-professors-elected-national-academy-sciences"
+        },
+        {
+          "kind": "academy",
+          "label": "美国国家医学院院士",
+          "url": "https://medicine.yale.edu/news-article/brueckner-chen-horvath-elected-to-national-academy-of-medicine/"
+        },
+        {
+          "kind": "hcr",
+          "label": "2025",
+          "url": "https://medicine.yale.edu/news-article/twenty-seven-ysm-faculty-members-recognized-for-highly-cited-research/"
+        }
+      ]
+    },
+    {
+      "name": "Rong Fan",
+      "institution": "耶鲁大学",
+      "institution_label": "Yale University CT",
+      "honors": [
+        {
+          "kind": "hcr",
+          "label": "2026",
+          "url": "https://engineering.yale.edu/news-and-events/news/five-faculty-named-clarivates-highly-cited-researchers-list-2026"
+        }
+      ]
+    },
+    {
+      "name": "Hailiang Wang",
+      "institution": "耶鲁大学",
+      "institution_label": "Yale University CT",
+      "honors": [
+        {
+          "kind": "hcr",
+          "label": "2026",
+          "url": "https://clarivate.com/highly-cited-researchers/"
+        }
+      ]
+    },
+    {
+      "name": "Frank B. Hu",
+      "institution": "哈佛大学",
+      "institution_label": "Harvard University MA",
+      "honors": [
+        {
+          "kind": "hcr",
+          "label": "2026",
+          "url": "https://hsph.harvard.edu/news/harvard-chan-school-researchers-among-worlds-most-influential/"
+        },
+        {
+          "kind": "academy",
+          "label": "美国国家医学院院士",
+          "url": "https://xyh.hust.edu.cn/info/1086/3301.htm"
+        },
+        {
+          "kind": "hcr",
+          "label": "2024",
+          "url": "https://hsph.harvard.edu/news/harvard-chan-school-faculty-recognized-among-worlds-most-influential-researchers/"
+        }
+      ]
+    },
+    {
+      "name": "David R. Liu",
+      "institution": "哈佛大学",
+      "institution_label": "Harvard University MA",
+      "honors": [
+        {
+          "kind": "hcr",
+          "label": "2026",
+          "url": "https://clarivate.com/highly-cited-researchers/"
+        },
+        {
+          "kind": "academy",
+          "label": "美国国家科学院院士",
+          "url": "https://www.chemistry.harvard.edu/news/david-liu-elected-national-academy-sciences"
+        },
+        {
+          "kind": "academy",
+          "label": "美国国家医学院院士（2020）",
+          "url": "https://www.chemistry.harvard.edu/news/two-ccb-faculty-elected-national-academy-medicine"
+        }
+      ]
+    },
+    {
+      "name": "Zhigang Suo",
+      "institution": "哈佛大学",
+      "institution_label": "Harvard University MA",
+      "honors": [
+        {
+          "kind": "hcr",
+          "label": "2026",
+          "url": "https://clarivate.com/highly-cited-researchers/"
+        },
+        {
+          "kind": "academy",
+          "label": "美国国家工程院院士、美国国家科学院院士",
+          "url": "https://seas.harvard.edu/news/suo-elected-american-academy-arts-sciences"
+        },
+        {
+          "kind": "academy",
+          "label": "美国文理科学院院士",
+          "url": "https://www.amacad.org/person/zhigang-suo"
+        },
+        {
+          "kind": "hcr",
+          "label": "2021",
+          "url": "https://www.mrsec.harvard.edu/pages/news-2021-recipients-of-the-highly-cited-researchers.php"
+        }
+      ]
+    },
+    {
+      "name": "Catherine J. Wu",
+      "institution": "哈佛大学",
+      "institution_label": "Harvard University MA",
+      "honors": [
+        {
+          "kind": "hcr",
+          "label": "2026",
+          "url": "https://www.dana-farber.org/newsroom/news-releases/2026/dana-farber-cancer-institute-faculty-among-worlds-most-highly-cited-researchers"
+        },
+        {
+          "kind": "academy",
+          "label": "美国国家医学院院士",
+          "url": "https://www.dana-farber.org/newsroom/news-releases/2019/dana-farber-cancer-institute-faculty-elected-to-national-academy-of-medicine"
+        },
+        {
+          "kind": "hcr",
+          "label": "2025",
+          "url": "https://www.dana-farber.org/newsroom/news-releases/2025/dana-farber-cancer-institute-faculty-among-worlds-most-highly-cited-researchers"
+        },
+        {
+          "kind": "hcr",
+          "label": "2024",
+          "url": "https://www.dana-farber.org/newsroom/news-releases/2024/dana-farber-cancer-institute-faculty-among-worlds-most-highly-cited-researchers-2024"
+        },
+        {
+          "kind": "hcr",
+          "label": "2023",
+          "url": "https://www.dana-farber.org/newsroom/news-releases/2023/dana-farber-cancer-institute-faculty-among-worlds-most-highly-cited-researchers"
+        },
+        {
+          "kind": "hcr",
+          "label": "2022",
+          "url": "https://www.dana-farber.org/newsroom/news-releases/2022/dana-farber-cancer-institute-faculty-among-world-s-most-highly-cited-researchers"
+        },
+        {
+          "kind": "hcr",
+          "label": "2021",
+          "url": "https://www.dana-farber.org/newsroom/news-releases/2021/dana-farber-cancer-institute-faculty-among-world-s-most-highly-cited-researchers"
+        }
+      ]
+    },
+    {
+      "name": "Norman Y. Yao",
+      "institution": "哈佛大学",
+      "institution_label": "Harvard University MA",
+      "honors": [
+        {
+          "kind": "hcr",
+          "label": "2026",
+          "url": "https://clarivate.com/highly-cited-researchers/"
+        }
+      ]
+    },
+    {
+      "name": "Xiaowei Zhuang",
+      "institution": "哈佛大学",
+      "institution_label": "Harvard University MA",
+      "honors": [
+        {
+          "kind": "hcr",
+          "label": "2026",
+          "url": "https://clarivate.com/highly-cited-researchers/"
+        },
+        {
+          "kind": "academy",
+          "label": "美国国家科学院院士",
+          "url": "https://news.ustc.edu.cn/info/1055/58313.htm"
+        },
+        {
+          "kind": "academy",
+          "label": "美国文理科学院院士",
+          "url": "https://www.amacad.org/person/xiaowei-zhuang"
+        },
+        {
+          "kind": "academy",
+          "label": "美国国家医学院院士（2020）",
+          "url": "https://www.chemistry.harvard.edu/news/two-ccb-faculty-elected-national-academy-medicine"
+        }
+      ]
+    },
+    {
+      "name": "Winston Yan",
+      "institution": "哈佛大学",
+      "institution_label": "Harvard University MA",
+      "honors": [
+        {
+          "kind": "hcr",
+          "label": "2026",
+          "url": "https://clarivate.com/highly-cited-researchers/"
+        }
+      ]
+    },
+    {
+      "name": "Sun-Yung Alice Chang",
+      "institution": "普林斯顿大学",
+      "institution_label": "Princeton University NJ",
+      "honors": [
+        {
+          "kind": "academy",
+          "label": "美国国家科学院院士",
+          "url": "https://news.sciencenet.cn/sbhtmlnews/2025/9/386283.shtm"
+        },
+        {
+          "kind": "academy",
+          "label": "美国人文与科学院院士",
+          "url": "https://www.amacad.org/person/sun-yung-alice-chang"
+        }
+      ]
+    },
+    {
+      "name": "Stephen Y. Chou",
+      "institution": "普林斯顿大学",
+      "institution_label": "Princeton University NJ",
+      "honors": [
+        {
+          "kind": "academy",
+          "label": "美国国家工程院院士",
+          "url": "https://engineering.princeton.edu/news/2007/02/10/two-faculty-members-elected-national-academy-engineering"
+        }
+      ]
+    },
+    {
+      "name": "Shou-Wu Zhang",
+      "institution": "普林斯顿大学",
+      "institution_label": "Princeton University NJ",
+      "honors": [
+        {
+          "kind": "academy",
+          "label": "美国人文与科学院院士",
+          "url": "https://www.amacad.org/person/shou-wu-zhang"
+        }
+      ]
+    },
+    {
+      "name": "Tin-Lun Ho",
+      "institution": "俄亥俄州立大学",
+      "institution_label": "The Ohio State University OH",
+      "honors": [
+        {
+          "kind": "academy",
+          "label": "美国艺术与科学院院士",
+          "url": "https://www.amacad.org/person/tin-lun-ho"
+        }
+      ]
+    },
+    {
+      "name": "Stephen Z. D. Cheng",
+      "institution": "阿克伦大学",
+      "institution_label": "University of Akron OH",
+      "honors": [
+        {
+          "kind": "academy",
+          "label": "美国工程院院士",
+          "url": "https://ciac.cas.cn/xwdt/xshy/202011/t20201120_5768797.html"
+        }
+      ]
+    },
+    {
+      "name": "W.S. Winston Ho",
+      "institution": "俄亥俄州立大学",
+      "institution_label": "The Ohio State University OH",
+      "honors": [
+        {
+          "kind": "academy",
+          "label": "美国工程院院士（2002）",
+          "url": "https://faculty.osu.edu/faculty-success/external-awards/national-academies"
+        }
+      ]
+    },
+    {
+      "name": "Liangbing Hu",
+      "institution": "耶鲁大学",
+      "institution_label": "Yale University CT",
+      "honors": [
+        {
+          "kind": "hcr",
+          "label": "2026",
+          "url": "https://engineering.yale.edu/news-and-events/news/five-faculty-named-clarivates-highly-cited-researchers-list-2026"
+        },
+        {
+          "kind": "academy",
+          "label": "2026年12月当选美国国家发明家科学院院士（NAI Fellow，2027年6月授衔）",
+          "url": "https://engineering.yale.edu/news-and-events/news/liangbing-hu-elected-fellow-national-academy-inventors"
+        }
+      ]
+    },
+    {
+      "name": "Heng Li",
+      "institution": "哈佛大学",
+      "institution_label": "Harvard University MA Harvard Medical School Dana-Farber Cancer Institute",
+      "honors": [
+        {
+          "kind": "hcr",
+          "label": "2026",
+          "url": "https://www.dana-farber.org/newsroom/news-releases/2026/dana-farber-cancer-institute-faculty-among-worlds-most-highly-cited-researchers"
+        },
+        {
+          "kind": "hcr",
+          "label": "2025",
+          "url": "https://www.dana-farber.org/newsroom/news-releases/2025/dana-farber-cancer-institute-faculty-among-worlds-most-highly-cited-researchers"
+        },
+        {
+          "kind": "hcr",
+          "label": "2024",
+          "url": "https://www.dana-farber.org/newsroom/news-releases/2024/dana-farber-cancer-institute-faculty-among-worlds-most-highly-cited-researchers-2024"
+        },
+        {
+          "kind": "hcr",
+          "label": "2023",
+          "url": "https://www.dana-farber.org/newsroom/news-releases/2023/dana-farber-cancer-institute-faculty-among-worlds-most-highly-cited-researchers"
+        },
+        {
+          "kind": "hcr",
+          "label": "2022",
+          "url": "https://www.dana-farber.org/newsroom/news-releases/2022/dana-farber-cancer-institute-faculty-among-world-s-most-highly-cited-researchers"
+        },
+        {
+          "kind": "hcr",
+          "label": "2021",
+          "url": "https://www.dana-farber.org/newsroom/news-releases/2021/dana-farber-cancer-institute-faculty-among-world-s-most-highly-cited-researchers"
+        }
+      ]
+    },
+    {
+      "name": "Jing Li",
+      "institution": "罗格斯大学",
+      "institution_label": "Rutgers University NJ",
+      "honors": [
+        {
+          "kind": "hcr",
+          "label": "2022",
+          "url": "https://www.chem.rutgers.edu/people/faculty/faculty-details/177-li-jing"
+        },
+        {
+          "kind": "hcr",
+          "label": "2015、2016、2019、2020",
+          "url": "https://chem.sas.rutgers.edu/jing-li-people/jing-li-bio-cv"
+        }
+      ]
+    },
+    {
+      "name": "Chi-Tang Ho",
+      "institution": "罗格斯大学",
+      "institution_label": "Rutgers University NJ",
+      "honors": [
+        {
+          "kind": "hcr",
+          "label": "2014、2015、2016（汤森路透，农业科学）",
+          "url": "https://foodsci.rutgers.edu/faculty/Ho/?p=honors"
+        }
+      ]
+    },
+    {
+      "name": "Ke Cheng",
+      "institution": "哥伦比亚大学",
+      "institution_label": "Columbia University NY",
+      "honors": [
+        {
+          "kind": "academy",
+          "label": "2026年12月当选美国国家发明家科学院院士（NAI Fellow，2027年6月授衔）",
+          "url": "https://academyofinventors.org/wp-content/uploads/2026/12/2026-Fellows-List.pdf"
+        }
+      ]
+    },
+    {
+      "name": "Juejun Hu",
+      "institution": "麻省理工学院",
+      "institution_label": "Massachusetts Institute of Technology MIT MA 麻州",
+      "honors": [
+        {
+          "kind": "academy",
+          "label": "2026年12月当选美国国家发明家科学院院士（NAI Fellow，2027年6月授衔）",
+          "url": "https://academyofinventors.org/wp-content/uploads/2026/12/2026-Fellows-List.pdf"
+        }
+      ]
+    },
+    {
+      "name": "Yaling Liu",
+      "institution": "理海大学",
+      "institution_label": "Lehigh University PA 里海大学",
+      "honors": [
+        {
+          "kind": "academy",
+          "label": "2026年12月当选美国国家发明家科学院院士（NAI Fellow，2027年6月授衔）",
+          "url": "https://academyofinventors.org/wp-content/uploads/2026/12/2026-Fellows-List.pdf"
+        }
+      ]
+    },
+    {
+      "name": "Yu Lei",
+      "institution": "康涅狄格大学",
+      "institution_label": "University of Connecticut UConn CT",
+      "honors": [
+        {
+          "kind": "academy",
+          "label": "2026年12月当选美国国家发明家科学院院士（NAI Fellow，2027年6月授衔）",
+          "url": "https://academyofinventors.org/wp-content/uploads/2026/12/2026-Fellows-List.pdf"
+        }
+      ]
+    },
+    {
+      "name": "Deborah D. L. Chung",
+      "institution": "纽约州立大学布法罗分校",
+      "institution_label": "University at Buffalo SUNY NY",
+      "honors": [
+        {
+          "kind": "academy",
+          "label": "2026年12月当选美国国家发明家科学院院士（NAI Fellow，2027年6月授衔）",
+          "url": "https://academyofinventors.org/wp-content/uploads/2026/12/2026-Fellows-List.pdf"
+        }
+      ]
+    },
+    {
+      "name": "Ping Wang",
+      "institution": "霍夫斯特拉大学",
+      "institution_label": "Hofstra University NY Zucker School of Medicine at Hofstra/Northwell",
+      "honors": [
+        {
+          "kind": "academy",
+          "label": "2026年12月当选美国国家发明家科学院院士（NAI Fellow，2027年6月授衔），名单署名为 Northwell Health 下属 Feinstein 研究院",
+          "url": "https://academyofinventors.org/wp-content/uploads/2026/12/2026-Fellows-List.pdf"
+        }
+      ]
+    },
+    {
+      "name": "Bing Ren",
+      "institution": "哥伦比亚大学",
+      "institution_label": "Columbia University NY",
+      "honors": [
+        {
+          "kind": "academy",
+          "label": "2026年10月当选美国国家医学院院士（NAM）",
+          "url": "https://nam.edu/news-and-insights/nam-announces-100-new-members-for-2026/"
+        }
+      ]
+    },
+    {
+      "name": "Fan Wang",
+      "institution": "麻省理工学院",
+      "institution_label": "Massachusetts Institute of Technology MIT MA 麻州",
+      "honors": [
+        {
+          "kind": "academy",
+          "label": "2026年当选美国国家科学院院士（NAS）",
+          "url": "https://www.nasonline.org/news/2026-nas-election/"
+        },
+        {
+          "kind": "academy",
+          "label": "美国国家医学院院士（2024）",
+          "url": "https://nam.edu/news-and-insights/national-academy-of-medicine-elects-100-new-members-6/"
+        }
+      ]
+    },
+    {
+      "name": "Yi Zhang",
+      "institution": "哈佛大学",
+      "institution_label": "Harvard University MA",
+      "honors": [
+        {
+          "kind": "academy",
+          "label": "2026年当选美国国家科学院院士（NAS）",
+          "url": "https://www.nasonline.org/news/2026-nas-election/"
+        },
+        {
+          "kind": "academy",
+          "label": "美国国家医学院院士（2023）",
+          "url": "https://nam.edu/news-and-insights/national-academy-of-medicine-elects-100-new-members/"
+        }
+      ]
+    },
+    {
+      "name": "Kang Xu",
+      "institution": "俄亥俄州立大学",
+      "institution_label": "The Ohio State University OH",
+      "honors": [
+        {
+          "kind": "hcr",
+          "label": "2026 · 化学（据提供的榜单）",
+          "url": "https://clarivate.com/highly-cited-researchers/"
+        }
+      ]
+    },
+    {
+      "name": "Long-Qing Chen",
+      "institution": "宾夕法尼亚州立大学",
+      "institution_label": "Pennsylvania State University Penn State PSU PA 宾州州立大学",
+      "honors": [
+        {
+          "kind": "academy",
+          "label": "美国国家工程院院士（2025）",
+          "url": "https://www.mrsec.psu.edu/long-qing-chen-elected-national-academy-engineering"
+        }
+      ]
+    },
+    {
+      "name": "Qiming Zhang",
+      "institution": "宾夕法尼亚州立大学",
+      "institution_label": "Pennsylvania State University Penn State PSU PA 宾州州立大学",
+      "honors": [
+        {
+          "kind": "academy",
+          "label": "美国国家工程院院士（2026）",
+          "url": "https://news.engr.psu.edu/2026/zhang-qiming-national-academy-engineering.aspx"
+        }
+      ]
+    },
+    {
+      "name": "Nian X. Sun",
+      "institution": "东北大学（美国）",
+      "institution_label": "Northeastern University NEU MA 美国东北大学",
+      "honors": [
+        {
+          "kind": "academy",
+          "label": "美国国家发明家科学院院士（2024）",
+          "url": "https://cos.northeastern.edu/people/nian-sun/"
+        }
+      ]
+    },
+    {
+      "name": "Qiangfei Xia",
+      "institution": "马萨诸塞大学阿默斯特分校",
+      "institution_label": "University of Massachusetts Amherst UMass Amherst MA 麻省大学阿默斯特分校",
+      "honors": [
+        {
+          "kind": "academy",
+          "label": "美国国家发明家科学院院士（2026）",
+          "url": "https://www.umass.edu/news/article/two-umass-amherst-faculty-members-elected-national-academy-inventors-2026-class"
+        },
+        {
+          "kind": "hcr",
+          "label": "2022",
+          "url": "https://www.umass.edu/news/article/twelve-umass-researchers-among-most-highly-cited-world-2022"
+        },
+        {
+          "kind": "hcr",
+          "label": "2023",
+          "url": "https://www.umass.edu/news/article/twelve-umass-amherst-researchers-among-most-highly-cited-world-2023"
+        },
+        {
+          "kind": "hcr",
+          "label": "2024",
+          "url": "https://www.umass.edu/food-science/news/food-science-researchers-among-most-highly-cited-world-2024"
+        },
+        {
+          "kind": "hcr",
+          "label": "2025",
+          "url": "https://www.umass.edu/news/article/six-umass-amherst-scholars-named-clarivates-2025-highly-cited-researchers-list"
+        }
+      ]
+    },
+    {
+      "name": "Shouheng Sun",
+      "institution": "布朗大学",
+      "institution_label": "Brown University RI",
+      "honors": [
+        {
+          "kind": "hcr",
+          "label": "2017–2022",
+          "url": "https://vivo.brown.edu/docs/s/ssun_cv.pdf#page=1"
+        }
+      ]
+    },
+    {
+      "name": "Robert X. Gao",
+      "institution": "凯斯西储大学",
+      "institution_label": "Case Western Reserve University OH",
+      "honors": [
+        {
+          "kind": "hcr",
+          "label": "2026",
+          "url": "https://case.edu/news/cwru-researchers-named-clarivates-highly-cited-researchers-2026-list"
+        },
+        {
+          "kind": "hcr",
+          "label": "2023 · 工程学",
+          "url": "https://eecs.case.edu/sites/default/files/field/person/cv/CV_RGao_Updated_2024.pdf#page=2"
+        }
+      ]
+    },
+    {
+      "name": "Yanfa Yan",
+      "institution": "托莱多大学",
+      "institution_label": "University of Toledo OH",
+      "honors": [
+        {
+          "kind": "hcr",
+          "label": "2026",
+          "url": "https://news.utoledo.edu/index.php/11_18_2026/4-utoledo-researchers-named-among-worlds-most-cited"
+        },
+        {
+          "kind": "hcr",
+          "label": "2025",
+          "url": "https://news.utoledo.edu/index.php/11_13_2025/95839"
+        },
+        {
+          "kind": "hcr",
+          "label": "2019–2023",
+          "url": "https://astro1.panet.utoledo.edu/~yyan/"
+        }
+      ]
+    },
+    {
+      "name": "Zhaoning Song",
+      "institution": "托莱多大学",
+      "institution_label": "University of Toledo OH",
+      "honors": [
+        {
+          "kind": "hcr",
+          "label": "2026",
+          "url": "https://news.utoledo.edu/index.php/11_18_2026/4-utoledo-researchers-named-among-worlds-most-cited"
+        },
+        {
+          "kind": "hcr",
+          "label": "2025",
+          "url": "https://news.utoledo.edu/index.php/11_13_2025/95839"
+        }
+      ]
+    },
+    {
+      "name": "Yu-Dong Yao",
+      "institution": "史蒂文斯理工学院",
+      "institution_label": "Stevens Institute of Technology NJ",
+      "honors": [
+        {
+          "kind": "academy",
+          "label": "加拿大工程院院士（2017）",
+          "url": "https://www.stevens.edu/news/stevens-professor-yu-dong-yao-named-canadian-academy-engineering-fellow"
+        }
+      ]
+    },
+    {
+      "name": "Yet-Ming Chiang",
+      "institution": "麻省理工学院",
+      "institution_label": "Massachusetts Institute of Technology MIT MA 麻州",
+      "honors": [
+        {
+          "kind": "academy",
+          "label": "美国国家工程院院士",
+          "url": "https://dmse.mit.edu/people/faculty/yet-ming-chiang/"
+        }
+      ]
+    },
+    {
+      "name": "Li-Huei Tsai",
+      "institution": "麻省理工学院",
+      "institution_label": "Massachusetts Institute of Technology MIT MA 麻州",
+      "honors": [
+        {
+          "kind": "academy",
+          "label": "美国国家科学院院士",
+          "url": "https://web.mit.edu/annualreports/pres21/2021.02.00.pdf#page=7"
+        },
+        {
+          "kind": "academy",
+          "label": "美国国家医学院院士、美国国家发明家科学院会士、美国文理科学院院士、中央研究院院士",
+          "url": "https://bcs.mit.edu/directory/li-huei-tsai"
+        }
+      ]
+    },
+    {
+      "name": "Hao Wu",
+      "institution": "哈佛大学",
+      "institution_label": "Harvard University MA",
+      "honors": [
+        {
+          "kind": "academy",
+          "label": "美国国家科学院院士",
+          "url": "https://news.harvard.edu/gazette/story/2015/05/harvard-faculty-elected-to-nas/"
+        },
+        {
+          "kind": "academy",
+          "label": "美国国家医学院院士",
+          "url": "https://bcmp.hms.harvard.edu/news/hao-wu-elected-national-academy-medicine"
+        },
+        {
+          "kind": "academy",
+          "label": "美国文理科学院院士",
+          "url": "https://www.amacad.org/person/hao-wu"
+        }
+      ]
+    },
+    {
+      "name": "Junying Yuan",
+      "institution": "哈佛大学",
+      "institution_label": "Harvard University MA",
+      "honors": [
+        {
+          "kind": "academy",
+          "label": "美国国家科学院院士",
+          "url": "https://cellbio.hms.harvard.edu/news/junying-yuan-elected-national-academy-sciences"
+        },
+        {
+          "kind": "academy",
+          "label": "美国文理科学院院士",
+          "url": "https://www.amacad.org/person/junying-yuan"
+        }
+      ]
+    },
+    {
+      "name": "Xihong Lin",
+      "institution": "哈佛大学",
+      "institution_label": "Harvard University MA",
+      "honors": [
+        {
+          "kind": "academy",
+          "label": "美国国家科学院院士",
+          "url": "https://hsph.harvard.edu/news/xihong-lin-elected-to-national-academy-of-sciences/"
+        },
+        {
+          "kind": "academy",
+          "label": "美国国家医学院院士（2018）",
+          "url": "https://nam.edu/news-and-insights/national-academy-of-medicine-elects-85-new-members/"
+        }
+      ]
+    },
+    {
+      "name": "Zhigang He",
+      "institution": "哈佛大学",
+      "institution_label": "Harvard University MA",
+      "honors": [
+        {
+          "kind": "academy",
+          "label": "美国国家医学院院士",
+          "url": "https://eye.hms.harvard.edu/news/zhigang-he-md-phd-elected-national-academy-medicine"
+        }
+      ]
+    },
+    {
+      "name": "Hui Cao",
+      "institution": "耶鲁大学",
+      "institution_label": "Yale University CT",
+      "honors": [
+        {
+          "kind": "academy",
+          "label": "美国国家科学院院士",
+          "url": "https://news.yale.edu/2021/04/27/four-yale-professors-elected-national-academy-sciences"
+        },
+        {
+          "kind": "academy",
+          "label": "美国文理科学院院士",
+          "url": "https://www.amacad.org/person/hui-cao"
+        }
+      ]
+    },
+    {
+      "name": "Hongjun Song",
+      "institution": "宾夕法尼亚大学",
+      "institution_label": "University of Pennsylvania UPenn PA 宾州",
+      "honors": [
+        {
+          "kind": "academy",
+          "label": "美国国家医学院院士",
+          "url": "https://penntoday.upenn.edu/news/five-penn-faculty-elected-national-academy-medicine"
+        }
+      ]
+    },
+    {
+      "name": "Guo-li Ming",
+      "institution": "宾夕法尼亚大学",
+      "institution_label": "University of Pennsylvania UPenn PA 宾州",
+      "honors": [
+        {
+          "kind": "academy",
+          "label": "美国国家医学院院士",
+          "url": "https://penntoday.upenn.edu/news/six-penn-faculty-members-elected-national-academy-medicine"
+        }
+      ]
+    },
+    {
+      "name": "Yuan Chang",
+      "institution": "匹兹堡大学",
+      "institution_label": "University of Pittsburgh PA",
+      "honors": [
+        {
+          "kind": "academy",
+          "label": "美国国家科学院院士",
+          "url": "https://data.the-asci.org/controllers/asci/DirectoryController.php?action=profile&entryId=500359"
+        },
+        {
+          "kind": "academy",
+          "label": "美国文理科学院院士",
+          "url": "https://www.amacad.org/person/yuan-chang"
+        }
+      ]
+    },
+    {
+      "name": "Huajian Gao",
+      "institution": "布朗大学",
+      "institution_label": "Brown University RI",
+      "honors": [
+        {
+          "kind": "academy",
+          "label": "美国国家工程院院士、美国国家科学院院士、中国科学院外籍院士、德国国家科学院院士、欧洲科学院院士",
+          "url": "https://engineering.brown.edu/news/2018-09-25/professor-huajian-gao-elected-member-academia-europaea"
+        },
+        {
+          "kind": "hcr",
+          "label": "2015、2018（ISI）",
+          "url": "https://www.mechanox.tsinghua.edu.cn/2025/0304/c950a6926/page.htm"
+        }
+      ]
+    },
+    {
+      "name": "Ching W. Tang",
+      "institution": "罗切斯特大学",
+      "institution_label": "University of Rochester NY",
+      "honors": [
+        {
+          "kind": "academy",
+          "label": "美国国家工程院院士",
+          "url": "https://hajim.rochester.edu/che/people/emeritus_faculty/tang_ching/index.html"
+        }
+      ]
+    },
+    {
+      "name": "Shing-Tung Yau",
+      "institution": "哈佛大学",
+      "institution_label": "Harvard University MA",
+      "honors": [
+        {
+          "kind": "academy",
+          "label": "美国国家科学院院士、美国文理科学院院士、中国科学院外籍院士",
+          "url": "https://ymsc.tsinghua.edu.cn/__local/A/31/19/3DE4C37D6BC6C58DB77A906A3EA_3C80EA30_1822455.pdf#page=12"
+        }
+      ]
+    },
+    {
+      "name": "Weinan E",
+      "institution": "普林斯顿大学",
+      "institution_label": "Princeton University NJ",
+      "honors": [
+        {
+          "kind": "academy",
+          "label": "中国科学院院士",
+          "url": "https://www.princeton.edu/news/2023/08/16/thirteen-faculty-members-transfer-emeritus-status"
+        }
+      ]
+    },
+    {
+      "name": "Christopher J. Chang",
+      "institution": "普林斯顿大学",
+      "institution_label": "Princeton University NJ",
+      "honors": [
+        {
+          "kind": "academy",
+          "label": "美国国家科学院院士（2026）",
+          "url": "https://www.nasonline.org/news/2026-nas-election/"
+        }
+      ]
+    },
+    {
+      "name": "Ta Yuan Chang",
+      "institution": "达特茅斯学院",
+      "institution_label": "Dartmouth College NH 新罕 达特茅斯大学",
+      "honors": [
+        {
+          "kind": "academy",
+          "label": "美国国家科学院院士（2021）",
+          "url": "https://www.nasonline.org/news/national-academy-of-sciences-elects-new-members-including-a-record-number-of-women-and-international-members/"
+        },
+        {
+          "kind": "academy",
+          "label": "中央研究院院士（2024）",
+          "url": "https://geiselmed.dartmouth.edu/news/2024/ty-chang-elected-to-academia-sinica-in-taiwan/"
+        }
+      ]
+    },
+    {
+      "name": "Alice Y. Cheung",
+      "institution": "马萨诸塞大学阿默斯特分校",
+      "institution_label": "University of Massachusetts Amherst UMass Amherst MA 麻省大学阿默斯特分校",
+      "honors": [
+        {
+          "kind": "academy",
+          "label": "美国国家科学院院士（2025）",
+          "url": "https://www.nasonline.org/news/2025-nas-election/"
+        },
+        {
+          "kind": "academy",
+          "label": "中央研究院名誉院士",
+          "url": "https://www.umass.edu/news/article/alice-cheung-elected-academia-sinica-honorary-member"
+        },
+        {
+          "kind": "hcr",
+          "label": "2026",
+          "url": "https://qa.www.umass.edu/news/article/nine-umass-amherst-scholars-named-clarivates-2026-highly-cited-researchers-list"
+        },
+        {
+          "kind": "hcr",
+          "label": "2025",
+          "url": "https://www.umass.edu/news/article/six-umass-amherst-scholars-named-clarivates-2025-highly-cited-researchers-list"
+        }
+      ]
+    },
+    {
+      "name": "Jun S. Liu",
+      "institution": "哈佛大学",
+      "institution_label": "Harvard University MA",
+      "honors": [
+        {
+          "kind": "academy",
+          "label": "美国国家科学院院士（2025）",
+          "url": "https://www.nasonline.org/news/2025-nas-election/"
+        }
+      ]
+    },
+    {
+      "name": "Guoping Feng",
+      "institution": "麻省理工学院",
+      "institution_label": "Massachusetts Institute of Technology MIT MA 麻州",
+      "honors": [
+        {
+          "kind": "academy",
+          "label": "美国国家科学院院士（2024）",
+          "url": "https://www.nasonline.org/news/2024-nas-election/"
+        },
+        {
+          "kind": "academy",
+          "label": "美国国家医学院院士（2023）",
+          "url": "https://nam.edu/news-and-insights/national-academy-of-medicine-elects-100-new-members/"
+        },
+        {
+          "kind": "academy",
+          "label": "美国文理科学院院士",
+          "url": "https://mcgovern.mit.edu/2019/04/17/guoping-feng-elected-to-american-academy-of-arts-and-sciences-for-2019/"
+        }
+      ]
+    },
+    {
+      "name": "Moses V. Chao",
+      "institution": "纽约大学",
+      "institution_label": "New York University NY",
+      "honors": [
+        {
+          "kind": "academy",
+          "label": "美国国家科学院院士（2023）",
+          "url": "https://www.nasonline.org/news/2023-nas-election/"
+        }
+      ]
+    },
+    {
+      "name": "Bik-Kwoon Tye",
+      "institution": "康奈尔大学",
+      "institution_label": "Cornell University NY",
+      "honors": [
+        {
+          "kind": "academy",
+          "label": "美国国家科学院院士（2023）",
+          "url": "https://www.nasonline.org/news/2023-nas-election/"
+        }
+      ]
+    },
+    {
+      "name": "Michelle D. Wang",
+      "institution": "康奈尔大学",
+      "institution_label": "Cornell University NY",
+      "honors": [
+        {
+          "kind": "academy",
+          "label": "美国国家科学院院士（2023）",
+          "url": "https://www.nasonline.org/news/2023-nas-election/"
+        }
+      ]
+    },
+    {
+      "name": "Christopher S. Chen",
+      "institution": "波士顿大学",
+      "institution_label": "Boston University BU MA",
+      "honors": [
+        {
+          "kind": "academy",
+          "label": "美国国家医学院院士（2025）",
+          "url": "https://nam.edu/news-and-insights/100-new-members-elected-2025/"
+        },
+        {
+          "kind": "academy",
+          "label": "美国国家发明家科学院会士",
+          "url": "https://www.bu.edu/eng/2023/01/17/chen-elected-nai-fellow/"
+        }
+      ]
+    },
+    {
+      "name": "Timothy A. Chan",
+      "institution": "凯斯西储大学",
+      "institution_label": "Case Western Reserve University OH",
+      "honors": [
+        {
+          "kind": "academy",
+          "label": "美国国家医学院院士（2023）",
+          "url": "https://nam.edu/news-and-insights/national-academy-of-medicine-elects-100-new-members/"
+        }
+      ]
+    },
+    {
+      "name": "Jeannie T. Lee",
+      "institution": "哈佛大学",
+      "institution_label": "Harvard University MA",
+      "honors": [
+        {
+          "kind": "academy",
+          "label": "美国国家医学院院士（2023）",
+          "url": "https://nam.edu/news-and-insights/national-academy-of-medicine-elects-100-new-members/"
+        },
+        {
+          "kind": "academy",
+          "label": "美国国家科学院院士",
+          "url": "https://genetics.hms.harvard.edu/news/congratulations-jeannie-lee-elected-national-academy-sciences"
+        }
+      ]
+    },
+    {
+      "name": "Morgan Sheng",
+      "institution": "麻省理工学院",
+      "institution_label": "Massachusetts Institute of Technology MIT MA 麻州",
+      "honors": [
+        {
+          "kind": "academy",
+          "label": "美国国家医学院院士（2023）",
+          "url": "https://nam.edu/news-and-insights/national-academy-of-medicine-elects-100-new-members/"
+        },
+        {
+          "kind": "academy",
+          "label": "英国皇家学会院士（2007）",
+          "url": "https://picower.mit.edu/morgan-sheng"
+        }
+      ]
+    },
+    {
+      "name": "Emily Ai-hua Wang",
+      "institution": "耶鲁大学",
+      "institution_label": "Yale University CT",
+      "honors": [
+        {
+          "kind": "academy",
+          "label": "美国国家医学院院士（2023）",
+          "url": "https://nam.edu/news-and-insights/national-academy-of-medicine-elects-100-new-members/"
+        }
+      ]
+    },
+    {
+      "name": "Evelyn N. Wang",
+      "institution": "麻省理工学院",
+      "institution_label": "Massachusetts Institute of Technology MIT MA 麻州",
+      "honors": [
+        {
+          "kind": "academy",
+          "label": "美国国家工程院院士（2025）",
+          "url": "https://oge.mit.edu/oge_news/mit-community-members-elected-to-the-national-academy-of-engineering-for-2025/"
+        }
+      ]
+    },
+    {
+      "name": "Yueh-Lin Loo",
+      "institution": "普林斯顿大学",
+      "institution_label": "Princeton University NJ",
+      "honors": [
+        {
+          "kind": "academy",
+          "label": "美国国家工程院院士（2025）",
+          "url": "https://www.beckman-foundation.org/people/yueh-lin-loo/"
+        }
+      ]
+    },
+    {
+      "name": "Chung K. Law",
+      "institution": "普林斯顿大学",
+      "institution_label": "Princeton University NJ",
+      "honors": [
+        {
+          "kind": "academy",
+          "label": "美国国家工程院院士（2002）",
+          "url": "https://www.princeton.edu/news/2002/02/18/three-elected-national-academy-engineering"
+        }
+      ]
+    },
+    {
+      "name": "Savio L-Y. Woo",
+      "institution": "匹兹堡大学",
+      "institution_label": "University of Pittsburgh PA",
+      "honors": [
+        {
+          "kind": "academy",
+          "label": "美国国家医学院院士（1991）、美国国家工程院院士（1994）、中央研究院院士（1996）",
+          "url": "https://www.cmu.edu/bme/bmeforum/speaker_profile/2020/swoo.html"
+        }
+      ]
+    },
+    {
+      "name": "Jingguang Chen",
+      "institution": "哥伦比亚大学",
+      "institution_label": "Columbia University NY",
+      "honors": [
+        {
+          "kind": "academy",
+          "label": "美国国家工程院院士（2024）",
+          "url": "https://magazine.engineering.columbia.edu/faculty/jingguang-chen"
+        },
+        {
+          "kind": "hcr",
+          "label": "2019–2024",
+          "url": "https://blogs.cuit.columbia.edu/chengroup/files/2025/05/Chen_Resume_2025_1.pdf#page=3"
+        }
+      ]
+    },
+    {
+      "name": "James Wei",
+      "institution": "普林斯顿大学",
+      "institution_label": "Princeton University NJ",
+      "honors": [
+        {
+          "kind": "academy",
+          "label": "美国国家工程院院士（1978）、美国文理科学院院士（1982）、中央研究院院士（1982）",
+          "url": "https://cbe.princeton.edu/people/james-wei"
+        }
+      ]
+    },
+    {
+      "name": "Fang Zheng Peng",
+      "institution": "匹兹堡大学",
+      "institution_label": "University of Pittsburgh PA",
+      "honors": [
+        {
+          "kind": "academy",
+          "label": "美国国家工程院院士",
+          "url": "https://news.engineering.pitt.edu/ten-swanson-school-of-engineering-professors-among-2026-faculty-convocation-honorees/"
+        }
+      ]
+    },
+    {
+      "name": "Yu-Chi Ho",
+      "institution": "哈佛大学",
+      "institution_label": "Harvard University MA",
+      "honors": [
+        {
+          "kind": "academy",
+          "label": "美国国家工程院院士",
+          "url": "https://repository.lib.ncsu.edu/bitstreams/beb42acc-a2ab-46b2-94c2-6b06200c5ae5/download#page=10"
+        }
+      ]
+    },
+    {
+      "name": "Evelyn L. Hu",
+      "institution": "哈佛大学",
+      "institution_label": "Harvard University MA",
+      "honors": [
+        {
+          "kind": "academy",
+          "label": "美国国家科学院院士、美国国家工程院院士、美国文理科学院院士、中央研究院院士",
+          "url": "https://hugroup.seas.harvard.edu/evelyn-hu"
+        }
+      ]
+    },
+    {
+      "name": "David D. Yao",
+      "institution": "哥伦比亚大学",
+      "institution_label": "Columbia University NY",
+      "honors": [
+        {
+          "kind": "academy",
+          "label": "美国国家工程院院士",
+          "url": "https://ieor.columbia.edu/content/david-yao"
+        }
+      ]
+    },
+    {
+      "name": "Ji-Cheng Zhao",
+      "institution": "康涅狄格大学",
+      "institution_label": "University of Connecticut UConn CT",
+      "honors": [
+        {
+          "kind": "academy",
+          "label": "美国国家工程院院士（2023）",
+          "url": "https://mse.engr.uconn.edu/ji-cheng-zhao"
+        }
+      ]
+    },
+    {
+      "name": "Yang Shao-Horn",
+      "institution": "麻省理工学院",
+      "institution_label": "Massachusetts Institute of Technology MIT MA 麻州",
+      "honors": [
+        {
+          "kind": "academy",
+          "label": "美国国家工程院院士（2018）",
+          "url": "https://meche-dev.mit.edu/people/faculty/shaohorn%40mit.edu"
+        },
+        {
+          "kind": "academy",
+          "label": "美国国家发明家科学院会士（2020）",
+          "url": "https://meche.mit.edu/people/faculty/shaohorn%40mit.edu"
+        },
+        {
+          "kind": "hcr",
+          "label": "2022",
+          "url": "https://meche.mit.edu/people/faculty/shaohorn%40mit.edu"
+        },
+        {
+          "kind": "hcr",
+          "label": "2016",
+          "url": "https://meche.mit.edu/people/faculty/shaohorn%40mit.edu"
+        }
+      ]
+    },
+    {
+      "name": "Chiang C. Mei",
+      "institution": "麻省理工学院",
+      "institution_label": "Massachusetts Institute of Technology MIT MA 麻州",
+      "honors": [
+        {
+          "kind": "academy",
+          "label": "美国国家工程院院士",
+          "url": "https://www.nae.edu/File.aspx?id=261615&v=6736ff9#page=22"
+        }
+      ]
+    },
+    {
+      "name": "Patrick A. Lee",
+      "institution": "麻省理工学院",
+      "institution_label": "Massachusetts Institute of Technology MIT MA 麻州",
+      "honors": [
+        {
+          "kind": "academy",
+          "label": "美国国家科学院院士（1991）",
+          "url": "https://ias.hkust.edu.hk/events/in-search-of-majorana"
+        }
+      ]
+    },
+    {
+      "name": "Andrea J. Liu",
+      "institution": "宾夕法尼亚大学",
+      "institution_label": "University of Pennsylvania UPenn PA 宾州",
+      "honors": [
+        {
+          "kind": "academy",
+          "label": "美国国家科学院院士",
+          "url": "https://penntoday.upenn.edu/news/three-penn-faculty-elected-national-academy-sciences-0"
+        }
+      ]
+    },
+    {
+      "name": "Moses H. W. Chan",
+      "institution": "宾夕法尼亚州立大学",
+      "institution_label": "Pennsylvania State University Penn State PSU PA 宾州州立大学",
+      "honors": [
+        {
+          "kind": "academy",
+          "label": "美国国家科学院院士（2000）、美国文理科学院院士（2004）",
+          "url": "https://science.psu.edu/physics/people/mhc2"
+        }
+      ]
+    },
+    {
+      "name": "Xiao-Gang Wen",
+      "institution": "麻省理工学院",
+      "institution_label": "Massachusetts Institute of Technology MIT MA 麻州",
+      "honors": [
+        {
+          "kind": "academy",
+          "label": "美国国家科学院院士（2018）",
+          "url": "https://physics.mit.edu/faculty/xiao-gang-wen/"
+        },
+        {
+          "kind": "academy",
+          "label": "美国文理科学院院士（2024）",
+          "url": "https://physics.mit.edu/news/seven-from-mit-elected-to-american-academy-of-arts-and-sciences-for-2024/"
+        }
+      ]
+    },
+    {
+      "name": "H. T. Kung",
+      "institution": "哈佛大学",
+      "institution_label": "Harvard University MA",
+      "honors": [
+        {
+          "kind": "academy",
+          "label": "美国国家工程院院士、中央研究院院士（1990）",
+          "url": "https://academicians.sinica.edu.tw/index.php?_lang=en&id=175&r=academician-n%2Fshow"
+        }
+      ]
+    },
+    {
+      "name": "Daniel C. Tsui",
+      "institution": "普林斯顿大学",
+      "institution_label": "Princeton University NJ",
+      "honors": [
+        {
+          "kind": "academy",
+          "label": "美国国家科学院院士（1987）、美国国家工程院院士（2004）、中央研究院院士（1992）、美国文理科学院院士（2000）",
+          "url": "https://academicians.sinica.edu.tw/index.php?_lang=en&id=183&r=academician-n%2Fshow"
+        }
+      ]
+    },
+    {
+      "name": "Dick K. P. Yue",
+      "institution": "麻省理工学院",
+      "institution_label": "Massachusetts Institute of Technology MIT MA 麻州",
+      "honors": [
+        {
+          "kind": "academy",
+          "label": "美国国家工程院院士（2020）",
+          "url": "https://meche.mit.edu/news-media/four-mit-researchers-elected-national-academy-engineering-2020"
+        }
+      ]
+    },
+    {
+      "name": "Yum-Tong Siu",
+      "institution": "哈佛大学",
+      "institution_label": "Harvard University MA",
+      "honors": [
+        {
+          "kind": "academy",
+          "label": "美国国家科学院院士（2002）、中央研究院院士（2004）",
+          "url": "https://academicians.sinica.edu.tw/index.php?_lang=en&id=234&r=academician-n%2Fshow"
+        }
+      ]
+    },
+    {
+      "name": "Horng-Tzer Yau",
+      "institution": "哈佛大学",
+      "institution_label": "Harvard University MA",
+      "honors": [
+        {
+          "kind": "academy",
+          "label": "美国国家科学院院士（2013）、美国文理科学院院士（2001）、中央研究院院士（2002）",
+          "url": "https://academicians.sinica.edu.tw/index.php?_lang=en&id=227&r=academician-n%2Fshow"
+        }
+      ]
+    },
+    {
+      "name": "Samuel C. C. Ting",
+      "institution": "麻省理工学院",
+      "institution_label": "Massachusetts Institute of Technology MIT MA 麻州",
+      "honors": [
+        {
+          "kind": "academy",
+          "label": "美国国家科学院院士、中央研究院院士",
+          "url": "https://ilpstex.mit.edu/content/faculty-profiles/samuel-c-c-ting"
+        }
+      ]
+    },
+    {
+      "name": "Wendy K. Chung",
+      "institution": "哈佛大学",
+      "institution_label": "Harvard University MA Harvard Medical School",
+      "honors": [
+        {
+          "kind": "academy",
+          "label": "美国国家医学院院士（2020，当选时任职哥伦比亚大学）",
+          "url": "https://www.cuimc.columbia.edu/news/five-elected-national-academy-medicine"
+        }
+      ]
+    },
+    {
+      "name": "Kam W. Leong",
+      "institution": "哥伦比亚大学",
+      "institution_label": "Columbia University NY",
+      "honors": [
+        {
+          "kind": "academy",
+          "label": "美国国家工程院院士",
+          "url": "https://systemsbiology.columbia.edu/faculty/kam-leong"
+        },
+        {
+          "kind": "academy",
+          "label": "美国国家医学院院士（2020）",
+          "url": "https://www.cuimc.columbia.edu/news/five-elected-national-academy-medicine"
+        }
+      ]
+    },
+    {
+      "name": "Hang Xiao",
+      "institution": "马萨诸塞大学阿默斯特分校",
+      "institution_label": "University of Massachusetts Amherst UMass Amherst MA 麻省大学阿默斯特分校",
+      "honors": [
+        {
+          "kind": "hcr",
+          "label": "2021",
+          "url": "https://www.umass.edu/news/article/eleven-umass-amherst-researchers-recognized-among-most-highly-cited-world"
+        },
+        {
+          "kind": "hcr",
+          "label": "2022",
+          "url": "https://www.umass.edu/news/article/twelve-umass-researchers-among-most-highly-cited-world-2022"
+        },
+        {
+          "kind": "hcr",
+          "label": "2023",
+          "url": "https://www.umass.edu/news/article/twelve-umass-amherst-researchers-among-most-highly-cited-world-2023"
+        },
+        {
+          "kind": "hcr",
+          "label": "2024",
+          "url": "https://www.umass.edu/food-science/news/food-science-researchers-among-most-highly-cited-world-2024"
+        },
+        {
+          "kind": "hcr",
+          "label": "2018–2020",
+          "url": "https://www.umass.edu/food-science/about/directory/hang-xiao"
+        }
+      ]
+    },
+    {
+      "name": "Jinjun Shi",
+      "institution": "哈佛大学",
+      "institution_label": "Harvard University MA",
+      "honors": [
+        {
+          "kind": "hcr",
+          "label": "2022",
+          "url": "https://news.massgeneralbrigham.org/en/clarivate-2022-researchers-list"
+        },
+        {
+          "kind": "hcr",
+          "label": "2023",
+          "url": "https://news.massgeneralbrigham.org/en/researchers-named-to-clarivate-2023-highly-cited-researchers-list"
+        },
+        {
+          "kind": "hcr",
+          "label": "2024",
+          "url": "https://news.massgeneralbrigham.org/en/researchers-named-to-highly-cited-researchers-2024-list"
+        }
+      ]
+    },
+    {
+      "name": "Y. Shrike Zhang",
+      "institution": "哈佛大学",
+      "institution_label": "Harvard University MA",
+      "honors": [
+        {
+          "kind": "hcr",
+          "label": "2022",
+          "url": "https://news.massgeneralbrigham.org/en/clarivate-2022-researchers-list"
+        },
+        {
+          "kind": "hcr",
+          "label": "2023",
+          "url": "https://news.massgeneralbrigham.org/en/researchers-named-to-clarivate-2023-highly-cited-researchers-list"
+        },
+        {
+          "kind": "hcr",
+          "label": "2024",
+          "url": "https://news.massgeneralbrigham.org/en/researchers-named-to-highly-cited-researchers-2024-list"
+        }
+      ]
+    },
+    {
+      "name": "Po-Ru Loh",
+      "institution": "哈佛大学",
+      "institution_label": "Harvard University MA",
+      "honors": [
+        {
+          "kind": "hcr",
+          "label": "2022",
+          "url": "https://news.massgeneralbrigham.org/en/clarivate-2022-researchers-list"
+        },
+        {
+          "kind": "hcr",
+          "label": "2023",
+          "url": "https://news.massgeneralbrigham.org/en/researchers-named-to-clarivate-2023-highly-cited-researchers-list"
+        },
+        {
+          "kind": "hcr",
+          "label": "2024",
+          "url": "https://news.massgeneralbrigham.org/en/researchers-named-to-highly-cited-researchers-2024-list"
+        }
+      ]
+    },
+    {
+      "name": "I-Min Lee",
+      "institution": "哈佛大学",
+      "institution_label": "Harvard University MA",
+      "honors": [
+        {
+          "kind": "hcr",
+          "label": "2022",
+          "url": "https://news.massgeneralbrigham.org/en/clarivate-2022-researchers-list"
+        },
+        {
+          "kind": "hcr",
+          "label": "2023",
+          "url": "https://news.massgeneralbrigham.org/en/researchers-named-to-clarivate-2023-highly-cited-researchers-list"
+        },
+        {
+          "kind": "hcr",
+          "label": "2024",
+          "url": "https://news.massgeneralbrigham.org/en/researchers-named-to-highly-cited-researchers-2024-list"
+        }
+      ]
+    },
+    {
+      "name": "Nianqiang Wu",
+      "institution": "马萨诸塞大学阿默斯特分校",
+      "institution_label": "University of Massachusetts Amherst UMass Amherst MA 麻省大学阿默斯特分校",
+      "honors": [
+        {
+          "kind": "hcr",
+          "label": "2021",
+          "url": "https://www.umass.edu/news/article/eleven-umass-amherst-researchers-recognized-among-most-highly-cited-world"
+        },
+        {
+          "kind": "hcr",
+          "label": "2022",
+          "url": "https://www.umass.edu/news/article/twelve-umass-researchers-among-most-highly-cited-world-2022"
+        },
+        {
+          "kind": "hcr",
+          "label": "2023",
+          "url": "https://www.umass.edu/news/article/twelve-umass-amherst-researchers-among-most-highly-cited-world-2023"
+        },
+        {
+          "kind": "hcr",
+          "label": "2018–2019",
+          "url": "https://www.umass.edu/engineering/stories/harnessing-light"
+        },
+        {
+          "kind": "hcr",
+          "label": "2020",
+          "url": "https://www.umass.edu/news/article/six-umass-amherst-faculty-recognized-among"
+        }
+      ]
+    },
+    {
+      "name": "Baoshan Xing",
+      "institution": "马萨诸塞大学阿默斯特分校",
+      "institution_label": "University of Massachusetts Amherst UMass Amherst MA 麻省大学阿默斯特分校",
+      "honors": [
+        {
+          "kind": "hcr",
+          "label": "2021",
+          "url": "https://www.umass.edu/news/article/eleven-umass-amherst-researchers-recognized-among-most-highly-cited-world"
+        },
+        {
+          "kind": "hcr",
+          "label": "2022",
+          "url": "https://www.umass.edu/news/article/twelve-umass-researchers-among-most-highly-cited-world-2022"
+        },
+        {
+          "kind": "hcr",
+          "label": "2023",
+          "url": "https://www.umass.edu/news/article/twelve-umass-amherst-researchers-among-most-highly-cited-world-2023"
+        },
+        {
+          "kind": "hcr",
+          "label": "2014–2018",
+          "url": "https://www.umass.edu/stockbridge/about/directory/baoshan-xing"
+        },
+        {
+          "kind": "hcr",
+          "label": "2019",
+          "url": "https://www.umass.edu/news/article/eleven-umass-amherst-researchers"
+        },
+        {
+          "kind": "hcr",
+          "label": "2020",
+          "url": "https://www.umass.edu/news/article/six-umass-amherst-faculty-recognized-among"
+        }
+      ]
+    },
+    {
+      "name": "Xuejun Jiang",
+      "institution": "威尔康奈尔医学院",
+      "institution_label": "Weill Cornell Medicine Cornell University NY 康奈尔大学",
+      "honors": [
+        {
+          "kind": "hcr",
+          "label": "2025",
+          "url": "https://www.mskcc.org/news/mskcc-applauds-highly-cited-researchers-2025?_subsite=research-ski"
+        },
+        {
+          "kind": "hcr",
+          "label": "2023",
+          "url": "https://www.mskcc.org/news-releases/mskcc-applauds-highly-cited-researchers-2023"
+        },
+        {
+          "kind": "hcr",
+          "label": "2022",
+          "url": "https://www.mskcc.org/news-releases/mskcc-tops-prestigious-list-highly-cited-researchers-2022?_subsite=research-ski"
+        }
+      ]
+    },
+    {
+      "name": "Ming Li",
+      "institution": "威尔康奈尔医学院",
+      "institution_label": "Weill Cornell Medicine Cornell University NY 康奈尔大学",
+      "honors": [
+        {
+          "kind": "hcr",
+          "label": "2022",
+          "url": "https://www.mskcc.org/news-releases/mskcc-tops-prestigious-list-highly-cited-researchers-2022?_subsite=research-ski"
+        }
+      ]
+    },
+    {
+      "name": "Sidi Chen",
+      "institution": "耶鲁大学",
+      "institution_label": "Yale University CT 康州",
+      "honors": [
+        {
+          "kind": "hcr",
+          "label": "2025",
+          "url": "https://medicine.yale.edu/news-article/twenty-seven-ysm-faculty-members-recognized-for-highly-cited-research/"
+        }
+      ]
+    },
+    {
+      "name": "Nancy U. Lin",
+      "institution": "哈佛大学",
+      "institution_label": "Harvard University MA",
+      "honors": [
+        {
+          "kind": "hcr",
+          "label": "2026",
+          "url": "https://www.dana-farber.org/newsroom/news-releases/2026/dana-farber-cancer-institute-faculty-among-worlds-most-highly-cited-researchers"
+        },
+        {
+          "kind": "hcr",
+          "label": "2025",
+          "url": "https://www.dana-farber.org/newsroom/news-releases/2025/dana-farber-cancer-institute-faculty-among-worlds-most-highly-cited-researchers"
+        },
+        {
+          "kind": "hcr",
+          "label": "2024",
+          "url": "https://www.dana-farber.org/newsroom/news-releases/2024/dana-farber-cancer-institute-faculty-among-worlds-most-highly-cited-researchers-2024"
+        },
+        {
+          "kind": "hcr",
+          "label": "2023",
+          "url": "https://www.dana-farber.org/newsroom/news-releases/2023/dana-farber-cancer-institute-faculty-among-worlds-most-highly-cited-researchers"
+        }
+      ]
+    },
+    {
+      "name": "Joyce F. Liu",
+      "institution": "哈佛大学",
+      "institution_label": "Harvard University MA",
+      "honors": [
+        {
+          "kind": "hcr",
+          "label": "2025",
+          "url": "https://www.dana-farber.org/newsroom/news-releases/2025/dana-farber-cancer-institute-faculty-among-worlds-most-highly-cited-researchers"
+        }
+      ]
+    },
+    {
+      "name": "Ah-Ng Tony Kong",
+      "institution": "罗格斯大学",
+      "institution_label": "Rutgers University NJ",
+      "honors": [
+        {
+          "kind": "hcr",
+          "label": "2014、2018",
+          "url": "https://eohsi.rutgers.edu/kong2022/"
+        }
+      ]
+    }
+  ],
+  "note": "Imported only name, institution, and publicly cited academy/HCR distinction; not independently reverified in this collection."
 }
