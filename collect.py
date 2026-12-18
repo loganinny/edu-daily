@@ -1,4 +1,4 @@
-import concurrent.futures, datetime as dt, json, re, urllib.request, urllib.parse, xml.etree.ElementTree as ET
+import html, difflib, concurrent.futures, datetime as dt, json, re, urllib.request, urllib.parse, xml.etree.ElementTree as ET
 from zoneinfo import ZoneInfo
 from pathlib import Path
 from email.utils import parsedate_to_datetime
@@ -73,12 +73,16 @@ def collect(s):
         if pub.date()!=today or pub.date()<dt.date(2026,12,18): continue
         title=item.findtext("title") or ""
         publisher=item.findtext("source") or source
-        if title.endswith(" - "+publisher): title=title[:-len(publisher)-3]
+        title=re.sub(r"\s+(?:\||[-–—])\s+"+re.escape(publisher)+r"\s*$","",title,flags=re.I)
+        title=re.sub(r"\s+\|\s+(?:Newswise|EurekAlert!?|Phys\.org|ScienceDaily)\s*$","",title,flags=re.I)
+        desc=html.unescape(re.sub(r"<[^>]+>"," ",item.findtext("description") or ""))
+        desc=re.sub(r"\s+"," ",desc).strip()
+        summary=desc[:240] if len(desc)>80 and title.lower() not in desc.lower() and publisher.lower() not in desc.lower() else ""
         if not title or re.search(r"football|basketball|game recap|体育赛事|校园活动",title,re.I): continue
         personnel=bool(re.search(r"appoint|named president|provost|chancellor|任命|履新|校长|院长",title,re.I))
         policy=bool(re.search(r"policy|regulation|legislation|federal funding|政策|教育部|规定|条例",title,re.I))
         score=3*personnel+3*policy+2*bool(re.search(r"research|funding|award|科研|院士|重大|突破",title,re.I))
-        out.append(dict(title=title,source=publisher,url=item.findtext("link"),published=pub.strftime("%Y-%m-%d %H:%M"),region=region,category="人事变动" if personnel else "教育政策" if policy else "教育要闻",summary="",score=score))
+        out.append(dict(title=title,source=publisher,url=item.findtext("link"),published=pub.strftime("%Y-%m-%d %H:%M"),region=region,category="人事变动" if personnel else "教育政策" if policy else "教育要闻",summary=summary,score=score))
     return out
 rows=[];success=0
 with concurrent.futures.ThreadPoolExecutor(max_workers=5) as pool:
@@ -90,9 +94,16 @@ if not success: raise SystemExit("All feeds failed; preserving existing edition"
 p=Path("news.json")
 old=json.loads(p.read_text()).get("articles",[]) if p.exists() else []
 rows.extend(n for n in old if n["published"].startswith(str(today)))
+def norm(t):
+    t=re.sub(r"\s+\|\s+(?:Newswise|EurekAlert!?|Phys\.org|ScienceDaily)\s*$","",t,flags=re.I)
+    return re.sub(r"[^\w]","",t.lower())
+def primary(n):
+    return 2 if re.search(r"university|college|institute of technology|\.edu\b|大学|学院|教育部|White House",n["source"],re.I) else 0 if re.search(r"Newswise|EurekAlert|Phys\.org",n["source"],re.I) else 1
 unique={}
 for n in rows: n["score"]=editorial(n)
 for n in sorted((n for n in rows if n["score"]>=0),key=lambda n:(n["score"],n["published"]),reverse=True):
-    key=re.sub(r"[^\w]","",n["title"].lower())
-    if key not in unique: unique[key]=n
+    key=norm(n["title"])
+    match=next((k for k in unique if k==key or (len(key)>35 and len(k)>35 and difflib.SequenceMatcher(None,k,key).ratio()>=0.94)),None)
+    if match is None: unique[key]=n
+    elif primary(n)>primary(unique[match]): unique[match]=n
 p.write_text(json.dumps({"updated":now.strftime("%Y-%m-%d %H:%M ET"),"articles":list(unique.values())[:100]},ensure_ascii=False,indent=2))
