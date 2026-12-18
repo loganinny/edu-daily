@@ -48,7 +48,7 @@ jobs:
         env:
           EVENT: ${{ github.event_name }}
           REQUEST_REGION: ${{ inputs.region || 'all' }}
-          COLLECT_MODE: ${{ inputs.mode || 'incremental' }}
+          COLLECT_MODE: ${{ inputs.mode || (github.event_name == 'push' && 'full' || 'incremental') }}
           REQUEST_ID: ${{ inputs.request_id || '' }}
         run: |
           HOUR=$(TZ=America/New_York date +%H)

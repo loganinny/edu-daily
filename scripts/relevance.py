@@ -1,31 +1,51 @@
-import re
+import re,json
 from pathlib import Path
-import json
+from urllib.parse import urlsplit
 ROOT=Path(__file__).resolve().parents[1]
 us_schools=json.loads((ROOT/'config/universities_us.json').read_text())
-elite='|'.join(json.loads((ROOT/'config/universities_cn.json').read_text()))
-def school_match(t):
-    return any(re.search(r"(?<!\\w)"+re.escape(a)+r"(?!\\w)",t,re.I) for school in us_schools for a in school)
-def us_editorial(n):
-    t=n["title"]
-    if re.search(r"\bobituary\b|\bin memoriam\b|\bpaid content\b|\bsponsored\b|广告|讣告|追悼会|商业推广",t,re.I): return -1
-    if re.search(r"\bintern(ship|s)?\b|summer research program|job opening|job posting|apply now|career fair|student spotlight|campus event|webinar|workshop|football|basketball|game recap|scholarship application|admissions deadline|obituary",t,re.I): return -1
-    if re.search(r"Nobel Prize|Fields Medal|Turing Award|Lasker Award|Wolf Prize|Breakthrough Prize|National Medal of Science|National Medal of Technology",t,re.I) and re.search(r"win|award|receive|honor|announce|laureate|recipient",t,re.I): return 100
-    if re.search(r"White House|Trump|U\.S\. President|US President|Department of Education|Education Secretary|Secretary of Education|Deputy Secretary of Education|Congress|Supreme Court",t,re.I) and re.search(r"higher education|universit|college|student aid|student loan|education funding|research funding|education policy|education department",t,re.I) and re.search(r"executive order|major|national|federal|signs|announc|rule|legislation|budget|report|speech|ruling|abolish|overhaul|reform|bill|ban|cut|funding",t,re.I): return 98
-    if re.search(r"president|vice president|provost|chancellor|vice chancellor|board chair|chair of the board|chair of trustees|trustees chair|regents chair",t,re.I) and re.search(r"appoint|elect|names? |named|select|resign|retir|step[s]? down|departure|inaugurat|interim|succeed|oust",t,re.I) and school_match(t): return 90
-    if re.search(r"National Academy of Sciences|National Academy of Engineering|National Academy of Medicine|Highly Cited Researcher|Clarivate",t,re.I) and re.search(r"elect|appoint|award|honor|named|induct|breakthrough|list|announce",t,re.I): return 90
-    if re.search(r"world.first|first.ever|first in the world|landmark discovery|major breakthrough|historic breakthrough|unprecedented discovery|national research initiative",t,re.I) and re.search(r"research|scientist|universit|discover|science|technology|medical|physics|quantum|fusion|genome|education",t,re.I): return 88
-    if re.search(r"national report|nationwide study|national survey|national assessment|landmark report",t,re.I) and re.search(r"higher education|universit|college|postsecondary|research funding",t,re.I): return 85
-    return -1
-
-def editorial(n):
-    if n["region"]!="中国": return us_editorial(n)
-    t=n["title"]
-    if re.search(r"候选人|曾.*入围|校友风采|招聘|招生简章|讲座|交流平台|供需对接|签约仪式|校园活动",t): return -1
-    if re.search(r"诺贝尔奖|菲尔兹奖|图灵奖|国家最高科学技术奖|国家自然科学奖|国家技术发明奖|国家科学技术进步奖",t) and re.search(r"获|颁|揭晓|公布|授予",t): return 100
-    if re.search(r"院士|长江学者|杰青|国家杰出青年科学基金|千人计划",t) and re.search(r"当选|增选|任命|履新|卸任|获奖|入选|名单|公布|逝世|突破|发现|担任|出任",t): return 95
-    if re.search(elite,t) and re.search(r"党委书记|校长|党委副书记|副校长",t) and re.search(r"任命|履新|卸任|出任|任职|调整|任免|不再担任|新任|担任",t): return 90
-    if re.search(r"全球首次|世界首次|国际首次|人类首次|世界首个|全球首个|国家重大科技|国家重大科学|国际重大科学",t) and re.search(r"发现|突破|研制|实现|发布|建成|成果",t): return 90
-    if re.search(r"国务院|教育部|中共中央|中央办公厅",t) and re.search(r"高等教育|高校|大学|学位|研究生",t) and re.search(r"印发|发布|出台|决定|意见|方案|条例|改革",t): return 85
-    return -1
-
+cn_schools=json.loads((ROOT/'config/universities_cn.json').read_text())
+extra_east=[["Seton Hall University","Seton Hall"],["University of Scranton"],["Siena University"],["Fordham University"],["St. John's University"],["Drexel University"],["Rowan University"],["Montclair State University"],["The College of New Jersey"],["Stockton University"],["Buffalo State University"],["University of Massachusetts Boston","UMass Boston"],["University of New Hampshire","UNH"],["University of Maine"],["University of Vermont","UVM"],["University of Rhode Island","URI"],["Ohio University"],["University of Cincinnati"],["University of Toledo"],["Kent State University"],["Miami University"],["Cleveland State University"],["Bowling Green State University"],["Wright State University"],["Youngstown State University"],["Dartmouth College"],["Amherst College"],["Williams College"],["Swarthmore College"],["Wellesley College"],["Wesleyan University"],["Middlebury College"],["Bowdoin College"],["Bates College"],["Colby College"],["Haverford College"],["Bryn Mawr College"],["Vassar College"],["Hamilton College"],["Colgate University"],["Barnard College"]]
+AMBIGUOUS={"Penn","Duke","Columbia","Temple","Chapman","Rutgers"}
+def school_match(t,include_extra=True):
+    for school in us_schools+(extra_east if include_extra else []):
+        for a in school:
+            if a in AMBIGUOUS and a!="Rutgers":
+                # Bare surnames and city names are not institutional evidence.
+                continue
+            if re.search(r"(?<!\w)"+re.escape(a)+r"(?!\w)",t,0 if len(a)<=4 else re.I): return True
+    return False
+def host(n):
+    return (urlsplit(n.get("source_url") or n.get("url") or "").hostname or "").lower()
+def trusted(n):
+    h=host(n);s=n.get("source","")
+    return bool(re.search(r"\.(edu|gov)(\.cn)?$",h) or any(h==x or h.endswith("."+x) for x in ("cas.cn","science.org","nature.com","reuters.com","apnews.com","nytimes.com","wsj.com","washingtonpost.com","insidehighered.com","chronicle.com","highereddive.com","news.cn","xinhuanet.com","people.com.cn","gmw.cn","eol.cn","stdaily.com","sciencenet.cn","ed.gov","nsf.gov")) or re.search(r"Reuters|Associated Press|Washington Post|New York Times|Wall Street Journal|Inside Higher Ed|Chronicle of Higher Education|新华社|人民日报|中国科学院|教育部|科技日报|光明日报|教育在线|加州理工",s,re.I))
+def result(score,category,reason):return score,category,reason
+def classify(n):
+    t=n["title"];s=n.get("source","");summary=n.get("summary","");alltext=" ".join([t,s,summary]);h=host(n);is_trusted=trusted(n)
+    if not t or len(t)>300 or re.search(r"facebook|instagram|linkedin|twitter|tiktok|youtube|reddit|pinterest",h+" "+s,re.I):return result(-1,"","社交媒体或异常标题")
+    if re.search(r"\bintern(ship|s)?\b|summer research program|job opening|job posting|apply now|career fair|student spotlight|campus event|webinar|workshop|football|basketball|game recap|scholarship application|admissions deadline|sponsored|paid content|招聘|招生简章|讲座|交流平台|供需对接|签约仪式|校园活动|校友风采|学生风采",t,re.I):return result(-1,"","一般校园、招聘或宣传")
+    if n["region"]=="中国":
+        if re.search(r"诺贝尔奖|菲尔兹奖|图灵奖|国家最高科学技术奖|国家自然科学奖|国家技术发明奖|国家科学技术进步奖",t) and re.search(r"获|颁|揭晓|公布|授予|入选",t):return result(100,"科研与学术","国家或国际最高奖项")
+        if re.search(r"院士|长江学者|杰青|国家杰出青年科学基金|千人计划|高被引科学家|高被引学者",t) and re.search(r"当选|增选|任命|履新|卸任|获奖|入选|名单|公布|逝世|突破|发现|担任|出任|辞任",t) and not re.search(r"候选人|曾.*入围",t):
+            if re.search(r"院士",t) and not re.search(r"中国科学院|中国工程院|国家科学院|国家工程院|英国皇家学会|欧洲科学院|院士逝世|院士.*逝世|逝世|院士名单|新增院士",alltext) and not is_trusted:return result(-1,"","院士层级或信源不明")
+            return result(94,"人事变动","国家级人才重要动向")
+        if any(school in alltext for school in cn_schools) and re.search(r"党委书记|校长|党委副书记|副校长",t) and re.search(r"任命|履新|卸任|出任|任职|调整|任免|不再担任|新任|担任|辞任|接任|换届",t):return result(92,"人事变动","985高校校级人事")
+        if re.search(r"习近平|中共中央|国务院|教育部|中央办公厅|全国人大|全国高校|十三部门|多部门|五部门",alltext) and re.search(r"高等教育|高校|大学|学位|研究生|科研|基础研究",alltext) and re.search(r"印发|发布|出台|决定|意见|方案|条例|改革|指示|重要讲话|重要会议|部署|规划|重大政策|报告|新规",t) and is_trusted:
+            if re.search(r"考研.*提醒|招生考试.*准备就绪|考生.*诚信|考试.*举报|师生热议|学习贯彻",t):return result(-1,"","例行考试通知或校内学习活动")
+            return result(93,"教育政策","国家级高教或科研政策")
+        if is_trusted and re.search(r"全球首次|世界首次|国际首次|人类首次|世界首个|全球首个|国家重大科技|国家重大科学|国际重大科学|十大.*突破|年度.*突破|全球.*进展|首次.*实现|首次.*发现|重大.*突破|突破性|重大.*成果",t) and re.search(r"发现|突破|研制|实现|发布|建成|成果|入选|研究|科学",alltext):return result(89,"科研与学术","国家级或世界级科研进展")
+        if is_trusted and re.search(r"高等教育|高校|大学",t) and re.search(r"全国性|全国.*报告|重大改革|高等教育.*十大事件|高等教育.*发展报告|雄安校区|高校疏解",t):return result(82,"教育要闻","全国性高等教育重大进展")
+        return result(-1,"","与核心选题不符")
+    if re.search(r"obituary|in memoriam|class president|student government|police department|law enforcement|chief development officer|real estate|construction firm|president emeritus|president of (?:the )?.*(?:society|association|club|company|foundation)|presidential search committee|commencement (?:speaker|address)",t,re.I):return result(-1,"","非校级人事或例行消息")
+    if re.search(r"Nobel Prize|Fields Medal|Turing Award|Lasker Award|Wolf Prize|Breakthrough Prize|National Medal of Science|National Medal of Technology",t,re.I) and re.search(r"win|award|receiv|honor|announc|laureate|recipient",t,re.I):return result(100,"科研与学术","国际重大奖项")
+    gov=re.search(r"White House|Trump|U\.S\. President|US President|Department of Education|Education Secretary|Secretary of Education|Deputy Secretary of Education|Under Secretary of Education|Education Department|Congress|Supreme Court|federal court|federal judge|Senate|House of Representatives",alltext,re.I)
+    edu=re.search(r"higher ed|universit|college|postsecondary|student aid|student loan|research funding|Pell Grant|GI Bill|law school|accredit|international student|student visa|F-1 visa|academic freedom",alltext,re.I)
+    if is_trusted and gov and edu and re.search(r"executive order|major|national|federal|signs|announc|rule|legislation|budget|report|speech|ruling|abolish|overhaul|reform|bill|ban|cut|funding|appeal|revoke|retain|accredit|passes|opens|strike|blocks|restore|lawsuit|sue",t,re.I):return result(95,"教育政策","联邦高教重大政策、立法或诉讼")
+    leadership=r"\b(?:president|vice president|provost|chancellor|vice chancellor|board chair|chair of (?:the )?board|chair of (?:the )?trustees|trustees chair|regents chair|chief academic officer)\b"
+    movement=r"appoint|elect|names?\b|named|select|resign|retir|steps? down|departure|inaugurat|interim|succeed|oust|contract extension|continue to lead|conclude tenure|leadership transition|to lead"
+    if re.search(leadership,t,re.I) and re.search(movement,t,re.I) and school_match(t+" "+s) and (re.search(r"university|college|provost|chancellor|trustees|regents|academic affairs",t,re.I) or h.endswith(".edu")) and not re.search(r"researcher named president|professor (?:named|elected) president|president of (?:a|an|the) (?!university|college)",t,re.I):return result(92,"人事变动","重点高校校级人事")
+    if re.search(r"National Academy of Sciences|National Academy of Engineering|National Academy of Medicine|Royal Society|Highly Cited Researcher|Clarivate",t,re.I) and re.search(r"elect|appoint|award|honor|named|induct|breakthrough|list|announce",t,re.I) and is_trusted:return result(91,"人事变动","国家级院士或高被引学者")
+    if is_trusted and re.search(r"world.first|first.ever|first in the world|landmark discovery|major breakthrough|historic breakthrough|unprecedented discovery|national research initiative|breakthrough simulation|breakthrough of the year|top science breakthroughs|first (?:quantum|nuclear|successful)|record.breaking|global breakthrough",t,re.I) and re.search(r"research|scientist|universit|discover|science|technology|medical|physics|quantum|fusion|genome|education|caltech|nuclear|mathematics",alltext,re.I):return result(88,"科研与学术","世界级科研突破")
+    if is_trusted and edu and re.search(r"national report|nationwide study|national survey|national assessment|landmark report|major .*report|steep deficits|colleges struggle financially|universities .*financial|higher ed.*(?:cuts|deficits|enrollment|funding)|international student.*(?:declin|drop|record|visa)",t,re.I):return result(84,"教育要闻","全美高教重大趋势")
+    return result(-1,"","与核心选题不符")
+def editorial(n):return classify(n)[0]

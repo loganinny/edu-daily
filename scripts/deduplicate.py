@@ -22,7 +22,7 @@ def primary(n):
 def similar(a,b):
     x,y=norm(a),norm(b)
     if x==y:return True
-    if min(len(x),len(y))<35:return False
+    if min(len(x),len(y))<(12 if re.search(r"[\u4e00-\u9fff]",a+b) else 35):return False
     if difflib.SequenceMatcher(None,x,y).ratio()>=.88:return True
     u,v=set(re.findall(r"\w+",a.casefold())),set(re.findall(r"\w+",b.casefold()))
     return len(u&v)>=7 and len(u&v)/max(1,len(u|v))>=.82
@@ -34,7 +34,11 @@ def merge(rows):
         hit=next((i for i,m in enumerate(out) if (url and url==canonical(m.get("url"))) or similar(n["title"],m["title"])),None)
         if hit is None:out.append(n);continue
         m=out[hit]
-        if primary(n)>primary(m):
+        if (bool(n.get("editor_verified")),primary(n))>(bool(m.get("editor_verified")),primary(m)):
             n["score"]=max(n["score"],m["score"])
+            if not n.get("summary"):n["summary"]=m.get("summary","")
             out[hit]=n
+        else:
+            m["score"]=max(n["score"],m["score"])
+            if not m.get("summary"):m["summary"]=n.get("summary","")
     return sorted(out,key=lambda n:(n["score"],primary(n),n["published"]),reverse=True)

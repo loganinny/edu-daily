@@ -158,5 +158,125 @@
     "美国",
     "National Science Foundation",
     "https://www.nsf.gov/rss/rss_www_news.xml"
+  ],
+  [
+    "中国",
+    "教育部政策",
+    "site:moe.gov.cn (高校 OR 高等教育 OR 研究生 OR 学位 OR 科研) (指示 OR 会议 OR 意见 OR 规划 OR 部署 OR 改革 OR 报告)"
+  ],
+  [
+    "中国",
+    "中央教育政策",
+    "(习近平 OR 国务院 OR 中共中央 OR 教育部) (高等教育 OR 高校 OR 大学 OR 基础研究) (重要指示 OR 重要讲话 OR 会议 OR 发布 OR 印发 OR 改革)"
+  ],
+  [
+    "中国",
+    "中国教育在线",
+    "site:eol.cn (高校 OR 高等教育) (校长 OR 院士 OR 重大 OR 政策 OR 改革 OR 报告)"
+  ],
+  [
+    "中国",
+    "中国科学院",
+    "site:cas.cn (重大突破 OR 年度突破 OR 首次 OR 院士 OR 国际进展)"
+  ],
+  [
+    "中国",
+    "科技日报",
+    "site:stdaily.com (科学突破 OR 全球首次 OR 世界首个 OR 十大突破 OR 国家重大)"
+  ],
+  [
+    "中国",
+    "科学网",
+    "site:sciencenet.cn (院士 OR 长江学者 OR 杰青 OR 高被引 OR 科学突破)"
+  ],
+  [
+    "中国",
+    "新华科技",
+    "site:news.cn (科学突破 OR 年度十大 OR 高校 OR 院士 OR 首次)"
+  ],
+  [
+    "中国",
+    "人民日报教育",
+    "site:people.com.cn (高校 OR 高等教育 OR 科研) (重要指示 OR 重大 OR 改革 OR 院士 OR 任命)"
+  ],
+  [
+    "中国",
+    "985科研成果",
+    "site:edu.cn (全球光学进展 OR 年度十大突破 OR 世界首次 OR 重大突破 OR 国际首次 OR 国际奖项)"
+  ],
+  [
+    "中国",
+    "国家科研政策",
+    "site:gov.cn (基础研究 OR 高等教育 OR 科研经费 OR 学科专业) (印发 OR 意见 OR 改革 OR 部署)"
+  ],
+  [
+    "美国",
+    "National accreditation",
+    "(Department of Education OR Education Secretary OR Congress) (accreditation OR accreditor OR law schools OR Title IV)"
+  ],
+  [
+    "美国",
+    "Federal education funding",
+    "(Congress OR White House OR Department of Education) (Pell Grant OR GI Bill OR student loan OR research funding OR higher education)"
+  ],
+  [
+    "美国",
+    "International higher education",
+    "(federal OR Congress OR Trump OR Education Department) (international students OR student visas OR F-1 OR higher education)"
+  ],
+  [
+    "美国",
+    "National higher education trends",
+    "(colleges OR universities OR higher education) (national report OR nationwide survey OR steep deficits OR enrollment decline OR funding cuts)"
+  ],
+  [
+    "美国",
+    "University leadership official",
+    "site:edu (provost OR chancellor OR university president OR board of trustees) (appointed OR named OR resigns OR selected OR steps down OR contract extension)"
+  ],
+  [
+    "美国",
+    "Major technology and science",
+    "(site:science.org OR site:nature.com OR site:nsf.gov OR site:nih.gov OR site:energy.gov) (breakthrough OR landmark discovery OR first ever OR breakthrough of the year)"
+  ],
+  [
+    "美国",
+    "Caltech science",
+    "site:caltech.edu (breakthrough OR first OR quantum OR discovery OR president OR provost)"
+  ],
+  [
+    "美国",
+    "Scientific American",
+    "site:scientificamerican.com (breakthrough OR landmark discovery OR world first)"
+  ],
+  [
+    "美国",
+    "AAAS",
+    "site:aaas.org (breakthrough OR award OR fellows OR research)"
+  ],
+  [
+    "美国",
+    "Federal education reports",
+    "(site:ed.gov OR site:whitehouse.gov OR site:congress.gov) (higher education OR university OR accreditation OR Pell Grant OR student aid OR research)"
+  ],
+  [
+    "美国",
+    "ACE",
+    "site:acenet.edu (Congress OR funding OR higher education OR policy OR report)"
+  ],
+  [
+    "美国",
+    "The Hill education",
+    "site:thehill.com (higher education OR education department OR student loans OR research funding)"
+  ],
+  [
+    "美国",
+    "National Academy of Sciences",
+    "site:nasonline.org (elected OR medal OR award OR major report)"
+  ],
+  [
+    "美国",
+    "National Academy of Engineering",
+    "site:nae.edu (elected OR award OR medal)"
   ]
 ]

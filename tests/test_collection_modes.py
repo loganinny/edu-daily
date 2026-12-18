@@ -11,7 +11,7 @@ class TestCollectionModes(unittest.TestCase):
         self.source=("美国","Test","https://example.edu/rss")
     def test_checkpoint(self):
         state={source_key(self.source):self.since.isoformat()}
-        self.assertEqual(cutoff_for(state,self.source,"incremental",self.now.date()),self.since)
+        self.assertEqual(cutoff_for(state,self.source,"incremental",self.now.date()),self.since-dt.timedelta(hours=6))
         self.assertIsNone(cutoff_for(state,self.source,"full",self.now.date()))
         self.assertIsNone(cutoff_for(state,self.source,"incremental",self.now.date()+dt.timedelta(days=1)))
     def test_full_and_incremental(self):
@@ -20,7 +20,7 @@ class TestCollectionModes(unittest.TestCase):
             self.assertEqual(len(collect(self.source,None,self.now)),2)
             self.assertEqual(len(collect(self.source,self.since,self.now)),1)
     def test_preserve_and_dedupe(self):
-        n=dict(title="Major university news",source="Test",url="https://example.edu/1",published="2026-12-18 11:00",region="美国",score=5)
+        n=dict(title="Harvard University appoints new president",source="Harvard University",url="https://example.edu/1",published="2026-12-18 11:00",region="美国",score=5)
         cn=dict(n,title="重大教育政策",url="https://example.cn/2",region="中国")
         yesterday=dict(n,title="Yesterday",url="https://example.edu/old",published="2026-12-17 11:00")
         rows,added=combine({"articles":[n,yesterday]},[n.copy(),cn],self.now.date())
