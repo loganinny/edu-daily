@@ -1,25 +1,85 @@
 {
-  "updated": "2026-12-18 14:26 ET",
+  "updated": "2026-12-18 14:42 ET",
   "articles": [
     {
-      "title": "长安大学校长李树涛院士来校交流",
-      "source": "西北农林科技大学",
-      "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTFBjeW5ia0JzZ3V1RFN4YmpFMTRKSTZUaUY3ekhIdGRtaUxrNkJmVUZUTnpGM192Q3dKc1JtRDUwUm0tZzl3RENTYnRSRUE1UFJkZDJRVU9OOVhtdDBGTkRDTVNRM0NGc0pieVFQWTRiMTJySjZ3MnRR?oc=5",
-      "published": "2026-12-18 02:18",
+      "title": "祝贺！电气领域专家，当选2026年度院士！",
+      "source": "电子工程专辑EE Times China",
+      "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE0yOUhtU3pORExBd09BT2dXSkItcE8xYUJoV05uMzFsdnpLZ2VsZHlHN2dyMXpvVEZEVXg5REpRR3l6SnZhSHM5M1lLanIwVGtIUmRv?oc=5",
+      "published": "2026-12-18 05:58",
       "region": "中国",
-      "category": "人事变动",
+      "category": "教育要闻",
       "summary": "",
-      "score": 5
+      "score": 95
     },
     {
-      "title": "Chancellor Green Trustees' room interior, undated",
-      "source": "Princeton University",
-      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE9xTEhvVUpuZXRQOHNhdzFVVnBMX1FMX1dfSTZDRC1lZlBHSEkzeG03Zk1zLS0xV01KeTNseHFKQ3Y0MTl2VzVqczl0eUM2Rkxha2haLXNhYW1NVDlUQlJ1ZXBEdzJsNUVYWFl1VA?oc=5",
-      "published": "2026-12-18 12:57",
+      "title": "清华大学发布讣告：中国工程院首批院士、光学泰斗金国藩逝世，享年97岁 追光七十载",
+      "source": "中华网",
+      "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE95UW9WeHhHdG04STl5M1lrWkhaX2xBQzJvZGdMYUJtVEFXUGhxYThPNXRETU1hN0NpQzlTQ0NidVZVVGE0dFZ2bzhxQWhHWS0zMWdHODNHRE91bkd4MHdTWTZrMmlta0EyTTBTX1p5OFA?oc=5",
+      "published": "2026-12-18 00:51",
+      "region": "中国",
+      "category": "教育要闻",
+      "summary": "",
+      "score": 95
+    },
+    {
+      "title": "Charlie Barron Of Chattanooga Named To Western Carolina University's Chancellor's List",
+      "source": "Chattanoogan.com Breaking News",
+      "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxQLWlDOEQ1TG9PYk1QNkc4YVRTOTh6WU9CVTFVM2ItV1ZiTXRwM3JPOHJQRjFHeUo2eGpERFNST29tUWhKYXNHZ1JFLTNUV3lucWJkcXBnMVRMN21LQjVncEpfRFQ5YktqWEtjaVFoemhYbWZtMUVjWWFZRDg1SDJZYzlyb3RoSkI4UllJMi1QcmE?oc=5",
+      "published": "2026-12-18 14:11",
       "region": "美国",
       "category": "人事变动",
       "summary": "",
-      "score": 3
+      "score": 90
+    },
+    {
+      "title": "Bhavesh Gupta, Former President & COO of Paytm, Appointed President of Rishihood University’s Innovation Council",
+      "source": "ANI News",
+      "url": "https://news.google.com/rss/articles/CBMi-wFBVV95cUxOajBwSDdqSmNFMVI4RDVIZkNLWU4wRnR5V2g3SzlqYk84bjUyY19aWG53NXI2SkdKR2tlRnU4T3A4X0FzN2pSUDBIN0J4MzFhYkk0OWpndGxHOGt4RXBzM19MLUZKWUNYczRENW9ocXVNa2g2a3FuajZGR2U5WXAzWnNwWldMN180SFlxT1c3YnhUSUxCQ1dYdG9SZDJkX013VUxhNFJyUlVRdmtTa0FGWXpCQ19Ca3VlcVROSlBjdnBrWERUYTZBQVMzMUZZaTd5S2RqWURCbU1IbTgtZHIxZVhSSVEyajYzVWxJb3lRZTBfZmpRajZCVnlaVQ?oc=5",
+      "published": "2026-12-18 13:44",
+      "region": "美国",
+      "category": "人事变动",
+      "summary": "",
+      "score": 90
+    },
+    {
+      "title": "‘Like coming home’: Former dean appointed as next president of College of Alameda",
+      "source": "Local News Matters",
+      "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNSE0xWWxGTC1DVHVUSzFCUTJnYVRBWWRhVGJDbmdQLWcxb3lxX2hJS3g2VWxiMXp5dFpVV285YnhGYjJEb3pPeFRuMkhITGstMkJ3UHZUN2d0SXp1WExRY0N5OXhyOW8zLTFURUFyRGJjLUJlMDIzUXpMOXkzX3hnQ2M0OUtkNGJIS2dDT3NNTDdxVGhDdDBoX1FlQWh5a3FoMVRBVk1uaHNWUUt5UHJ3YUQ2T3NFclJoWXJn?oc=5",
+      "published": "2026-12-18 13:00",
+      "region": "美国",
+      "category": "人事变动",
+      "summary": "",
+      "score": 90
+    },
+    {
+      "title": "Utah Board of Higher Education names Lisa Moon President of Bridgerland Technical College",
+      "source": "KVNU News Talk",
+      "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxQMk1VbjFZcjk1ZUVPLUtJQU9jaTd0NzVWakRWcTJZTHN2QU1SQ3ZwbWlaaHFLczZ0RVZOakM0ZFVCZ08yMERES0c2Z0o5VV8zOVFocUpFMm5LZ0lqSjdUaFVoQXB0SmhSZTk3T05KT1Y4endad0s2bzhrdTdVd3llYk5RNW9GeXVubHRqeHBZLXlaSExtdlhVcVpudVQwU3Q2Q3A1eEh1aFlXcVlhUmprNQ?oc=5",
+      "published": "2026-12-18 12:39",
+      "region": "美国",
+      "category": "教育要闻",
+      "summary": "",
+      "score": 90
+    },
+    {
+      "title": "CDC Dean K. Srinivasan appointed as Vice-Chancellor In-Charge of Bharathiar University",
+      "source": "The Hindu",
+      "url": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxOaUM4UGFzdWEwODZxXzRnWlk5Y1YwZWpIdHZGNWZwMnhvcHYtY2stWlFxeFdONTk2ZEdLdWZDT0dzSk9ua3cxUTJZWFk5bmV5WDY1bFpSZHFUVm4xUUxsa0xYcWpsejBtQXRwNTBGb0NJaTEzMGZTUHpDQ0V2bGRoaVZiVGNoSW4tM2NuaGxpc3JKb1o4Vmxmc2FQVFhhODVzeEhTR2ttSGtrZFlsa2dxbE9DME5JaEFrcmZvTkFkeHl0SGNOYjVXWTl2SFBNbVYzSG8tUHl6a29kLVp3bWI5SWxDYU96b2ZE0gHvAUFVX3lxTE9LWjhneGxsUXY0bHFpZWJmaUgtYVNvcFhmTUtlZkdCZTlIZWtaNmE4RGtvZW5KdkdwcGt1TjM2cmdjX3V1WWN4Nl94dzRza0JtTkQ3SUU2R3d0QnFZVkRBbnBBX2FmQlBXMGZLeGFpMG1qXzA5cC1abUIzY0NPTEtpSWsyX1JiNklFNWFmLTVvc1g2TEJkdHF0d0JOZV9ydVg0RF8xSDZmX3VrS3BJTUhCWW9IYXRWRHpTYmdjaVZUeE1mV1FTemdDMWd2dUtFeFZ3ay1mTXNxNG5SSFhnb2pBUmJEWU9NejZVNElBaUNv?oc=5",
+      "published": "2026-12-18 09:52",
+      "region": "美国",
+      "category": "人事变动",
+      "summary": "",
+      "score": 90
+    },
+    {
+      "title": "Rutgers Researcher Named President of National Gun Violence Prevention Research Society",
+      "source": "Rutgers University",
+      "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQR0o0NDZlbXhmZllTYWZUSENMZ0ZFanBnWmhINWZrc1dpYnFVTF9nRE5MQktFSEQxS0Q3Z0JaZi11emtRLTV4Y3FpZzdsbElzOXZ3LVZfV21hWHB1QkxNYjVCdzY3QWRtYkxYY3ZfN0piSlZDQ2Z5RzNaMHA5ZHlieXAyTlQ3VnV5c0VVMW93YnYzcVU2Y21aR1ctZWpFNHZrU1J3bWJxSlNkZ296QWdVRGhncw?oc=5",
+      "published": "2026-12-18 09:21",
+      "region": "美国",
+      "category": "人事变动",
+      "summary": "",
+      "score": 90
     },
     {
       "title": "Toronto Metropolitan University - TMU appoints John Shiga as interim vice-provost, faculty affairs",
@@ -29,27 +89,17 @@
       "region": "美国",
       "category": "人事变动",
       "summary": "",
-      "score": 3
+      "score": 90
     },
     {
-      "title": "雒建斌院士率团访澳门理工大学促进先进制造学术交流与人才培养– 澳门特别行政区政府入口网站",
-      "source": "澳門特別行政區政府入口網站",
-      "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE9XVDRYLVd4bmNscV9kRW01aElnaFloOUN6M0hqVTJMTlFCSXM2QjB3NU1FcVRoOFBLelpfMllZLWl6dWJYckt5YlFpNWc5UlJH?oc=5",
-      "published": "2026-12-18 09:22",
-      "region": "中国",
-      "category": "教育要闻",
-      "summary": "",
-      "score": 2
-    },
-    {
-      "title": "Subject: Daily Briefing: Rise of the short-term presidents",
-      "source": "The Chronicle of Higher Education",
-      "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE8xal9jU1VpNlFnZG9YWHVQZU0xZHA4VV84bzFJck5SM0F6S2picVN6WFNmRlZITnJCTk96Q1VZa283UTYzbTZXcnZEWE44Z2pvTVJTTmdSV0loVjRCbjJsa1ZicmpUbFo5ZTE1bWxvWQ?oc=5",
-      "published": "2026-12-18 09:05",
+      "title": "Dr. David Heath Named President Emeritus of SUNY College of Optometry",
+      "source": "VisionMonday.com",
+      "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNQkRFLU1HUU1PZUNQZEg4M2M1c0ZjNDJ6ajZ4bDJkc0kzWjR6ZnBudWxTd2FmVEZ1X1labGNaR25UazNxdVNmeWNQa1ZOZmdqZ2hMNXdFa3Z6UGFlSTFzRERUYzNJdll4VWZaM2w0TWRuMTNmTGVfcFlRM3k0QUlxRTdWamJiN1hWNTBITV8yU3Eycmp0Zl9KUy1LellQWlEzV19ReUlDVm53X01HZEZpRm5oWUo?oc=5",
+      "published": "2026-12-18 00:18",
       "region": "美国",
-      "category": "教育要闻",
+      "category": "人事变动",
       "summary": "",
-      "score": 0
+      "score": 90
     }
   ]
 }
