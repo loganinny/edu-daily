@@ -17,10 +17,26 @@ sources=[
 ("美国","Higher Ed Dive","site:highereddive.com"),
 ("美国","Education policy","site:ed.gov OR site:reuters.com university higher education"),
 ("美国","University news","site:mit.edu OR site:harvard.edu OR site:princeton.edu research university"),
-("美国","University leadership","university president provost appointment higher education")]
+("美国","University leadership","university president OR provost OR chancellor appointed OR resigns OR named"),
+("美国","Federal education","White House OR Secretary of Education OR Department of Education higher education executive order OR report OR policy"),
+("美国","Major awards","Nobel Prize OR Fields Medal OR Turing Award OR National Medal of Science"),
+("美国","Academies","National Academy of Sciences OR National Academy of Engineering OR Highly Cited Researchers elected OR award"),
+("美国","East coast leadership","Harvard OR Yale OR Princeton OR Columbia OR Cornell OR Rutgers OR Ohio State OR Dartmouth OR Brown OR MIT president OR provost appointed OR resigns"),
+("美国","Major science","university research world first OR landmark discovery OR major breakthrough")]
 elite=r"北京大学|清华大学|中国人民大学|北京航空航天大学|北京理工大学|中国农业大学|北京师范大学|中央民族大学|南开大学|天津大学|大连理工大学|东北大学|吉林大学|哈尔滨工业大学|复旦大学|同济大学|上海交通大学|华东师范大学|南京大学|东南大学|浙江大学|中国科学技术大学|厦门大学|山东大学|中国海洋大学|武汉大学|华中科技大学|湖南大学|中南大学|中山大学|华南理工大学|四川大学|重庆大学|电子科技大学|西安交通大学|西北工业大学|西北农林科技大学|兰州大学|国防科技大学|国防科学技术大学"
+def us_editorial(n):
+    t=n["title"]
+    if re.search(r"\bintern(ship|s)?\b|summer research program|job opening|job posting|apply now|career fair|student spotlight|campus event|webinar|workshop|football|basketball|game recap|scholarship application|admissions deadline|obituary",t,re.I): return -1
+    if re.search(r"Nobel Prize|Fields Medal|Turing Award|Lasker Award|Wolf Prize|Breakthrough Prize|National Medal of Science|National Medal of Technology",t,re.I) and re.search(r"win|award|receive|honor|announce|laureate|recipient",t,re.I): return 100
+    if re.search(r"White House|Trump|U\.S\. President|US President|Department of Education|Education Secretary|Secretary of Education|Deputy Secretary of Education|Congress|Supreme Court",t,re.I) and re.search(r"higher education|universit|college|student aid|student loan|education funding|research funding|education policy|education department",t,re.I) and re.search(r"executive order|major|national|federal|signs|announc|rule|legislation|budget|report|speech|ruling|abolish|overhaul|reform|bill|ban|cut|funding",t,re.I): return 98
+    if re.search(r"president|vice president|provost|chancellor|vice chancellor|board chair|chair of the board|chair of trustees|trustees chair|regents chair",t,re.I) and re.search(r"appoint|elect|names? |named|select|resign|retir|step[s]? down|departure|inaugurat|interim|succeed|oust",t,re.I) and re.search(r"universit|college|MIT\b|Harvard|Yale|Princeton|Stanford|Dartmouth|Caltech|Cornell|Columbia|Brown|Penn State|Rutgers|Ohio State|Purdue|Georgia Tech|UCLA|UC Berkeley|NYU|Carnegie Mellon|Duke|Notre Dame|Johns Hopkins",t,re.I): return 90
+    if re.search(r"National Academy of Sciences|National Academy of Engineering|National Academy of Medicine|Highly Cited Researcher|Clarivate",t,re.I) and re.search(r"elect|appoint|award|honor|named|induct|breakthrough|list|announce",t,re.I): return 90
+    if re.search(r"world.first|first.ever|first in the world|landmark discovery|major breakthrough|historic breakthrough|unprecedented discovery|national research initiative",t,re.I) and re.search(r"research|scientist|universit|discover|science|technology|medical|physics|quantum|fusion|genome|education",t,re.I): return 88
+    if re.search(r"national report|nationwide study|national survey|national assessment|landmark report",t,re.I) and re.search(r"higher education|universit|college|postsecondary|research funding",t,re.I): return 85
+    return -1
+
 def editorial(n):
-    if n["region"]!="中国": return n.get("score",0)
+    if n["region"]!="中国": return us_editorial(n)
     t=n["title"]
     if re.search(r"候选人|曾.*入围|校友风采|招聘|招生简章|讲座|交流平台|供需对接|签约仪式|校园活动",t): return -1
     if re.search(r"诺贝尔奖|菲尔兹奖|图灵奖|国家最高科学技术奖|国家自然科学奖|国家技术发明奖|国家科学技术进步奖",t) and re.search(r"获|颁|揭晓|公布|授予",t): return 100
