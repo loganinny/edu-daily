@@ -1,9 +1,15 @@
 name: EDU DAILY
 on:
   workflow_dispatch:
+    inputs:
+      region:
+        description: 'Region to collect'
+        type: choice
+        options: [all, '美国', '中国']
+        default: all
   push:
     branches: [main]
-    paths: ['collect.py', 'index.html', '.github/workflows/daily.yml']
+    paths: ['collect.py', 'scripts/**', 'config/**', 'tests/**', 'index.html', '.github/workflows/daily.yml']
   schedule:
     - cron: '0 12,13,23,0 * * *'
 permissions:
@@ -24,12 +30,19 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - name: Validate collection modules
+        run: python -m compileall -q collect.py scripts && python -m unittest discover -s tests
       - name: Collect current edition
         env:
           EVENT: ${{ github.event_name }}
+          REQUEST_REGION: ${{ inputs.region || 'all' }}
         run: |
           HOUR=$(TZ=America/New_York date +%H)
           if [ "$EVENT" != schedule ] || [ "$HOUR" = 08 ] || [ "$HOUR" = 19 ]; then
+            export COLLECT_REGION="$REQUEST_REGION"
+            if [ "$EVENT" = schedule ]; then
+              if [ "$HOUR" = 08 ]; then export COLLECT_REGION='美国'; else export COLLECT_REGION='中国'; fi
+            fi
             python collect.py
             git config user.name github-actions
             git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
