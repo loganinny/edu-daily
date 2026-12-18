@@ -9,13 +9,27 @@ sources=[
 ("中国","高等教育","site:moe.gov.cn OR site:gov.cn 高校"),
 ("中国","高校新闻","site:news.cn OR site:people.com.cn OR site:gmw.cn 高校"),
 ("中国","高校人事","大学 校长 任命 OR 院士"),
-("中国","高校科研","清华 OR 北大 OR 复旦 OR 浙大 OR 上海交大 OR 南京大学 重大 科研"),
+("中国","高校科研","高校 全球首次 OR 世界首次 OR 国家科学技术奖"),
+("中国","高层次人才","院士 OR 长江学者 OR 杰青 OR 千人计划 任命 OR 当选 OR 入选 OR 获奖"),
+("中国","985高校领导","985 OR 清华大学 OR 北京大学 OR 复旦大学 OR 浙江大学 校长 OR 党委书记 任命 OR 履新"),
 ("美国","Inside Higher Ed","site:insidehighered.com"),
 ("美国","Chronicle","site:chronicle.com higher education"),
 ("美国","Higher Ed Dive","site:highereddive.com"),
 ("美国","Education policy","site:ed.gov OR site:reuters.com university higher education"),
 ("美国","University news","site:mit.edu OR site:harvard.edu OR site:princeton.edu research university"),
 ("美国","University leadership","university president provost appointment higher education")]
+elite=r"北京大学|清华大学|中国人民大学|北京航空航天大学|北京理工大学|中国农业大学|北京师范大学|中央民族大学|南开大学|天津大学|大连理工大学|东北大学|吉林大学|哈尔滨工业大学|复旦大学|同济大学|上海交通大学|华东师范大学|南京大学|东南大学|浙江大学|中国科学技术大学|厦门大学|山东大学|中国海洋大学|武汉大学|华中科技大学|湖南大学|中南大学|中山大学|华南理工大学|四川大学|重庆大学|电子科技大学|西安交通大学|西北工业大学|西北农林科技大学|兰州大学|国防科技大学|国防科学技术大学"
+def editorial(n):
+    if n["region"]!="中国": return n.get("score",0)
+    t=n["title"]
+    if re.search(r"候选人|曾.*入围|校友风采|招聘|招生简章|讲座|交流平台|供需对接|签约仪式|校园活动",t): return -1
+    if re.search(r"诺贝尔奖|菲尔兹奖|图灵奖|国家最高科学技术奖|国家自然科学奖|国家技术发明奖|国家科学技术进步奖",t) and re.search(r"获|颁|揭晓|公布|授予",t): return 100
+    if re.search(r"院士|长江学者|杰青|国家杰出青年科学基金|千人计划",t) and re.search(r"当选|增选|任命|履新|卸任|获奖|入选|名单|公布|逝世|突破|发现|担任|出任",t): return 95
+    if re.search(elite,t) and re.search(r"党委书记|校长|党委副书记|副校长",t) and re.search(r"任命|履新|卸任|出任|任职|调整|任免|不再担任|新任|担任",t): return 90
+    if re.search(r"全球首次|世界首次|国际首次|人类首次|世界首个|全球首个|国家重大科技|国家重大科学|国际重大科学",t) and re.search(r"发现|突破|研制|实现|发布|建成|成果",t): return 90
+    if re.search(r"国务院|教育部|中共中央|中央办公厅",t) and re.search(r"高等教育|高校|大学|学位|研究生",t) and re.search(r"印发|发布|出台|决定|意见|方案|条例|改革",t): return 85
+    return -1
+
 def collect(s):
     region,source,q=s
     en=region=="美国"
@@ -48,7 +62,8 @@ p=Path("news.json")
 old=json.loads(p.read_text()).get("articles",[]) if p.exists() else []
 rows.extend(n for n in old if n["published"].startswith(str(today)))
 unique={}
-for n in sorted(rows,key=lambda n:(n.get("score",0),n["published"]),reverse=True):
+for n in rows: n["score"]=editorial(n)
+for n in sorted((n for n in rows if n["score"]>=0),key=lambda n:(n["score"],n["published"]),reverse=True):
     key=re.sub(r"[^\w]","",n["title"].lower())
     if key not in unique: unique[key]=n
 p.write_text(json.dumps({"updated":now.strftime("%Y-%m-%d %H:%M ET"),"articles":list(unique.values())[:100]},ensure_ascii=False,indent=2))
