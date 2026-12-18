@@ -1,4 +1,5 @@
 name: EDU DAILY
+run-name: EDU DAILY ${{ inputs.mode || 'scheduled' }} ${{ inputs.request_id || github.run_id }}
 on:
   workflow_dispatch:
     inputs:
@@ -7,6 +8,15 @@ on:
         type: choice
         options: [all, '美国', '中国']
         default: all
+      mode:
+        description: Full day or incremental since last successful collection
+        type: choice
+        options: [full, incremental]
+        default: full
+      request_id:
+        description: Website request identifier (optional)
+        type: string
+        required: false
   push:
     branches: [main]
     paths: ['collect.py', 'scripts/**', 'config/**', 'tests/**', 'index.html', '.github/workflows/daily.yml']
@@ -27,6 +37,8 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -36,6 +48,8 @@ jobs:
         env:
           EVENT: ${{ github.event_name }}
           REQUEST_REGION: ${{ inputs.region || 'all' }}
+          COLLECT_MODE: ${{ inputs.mode || 'incremental' }}
+          REQUEST_ID: ${{ inputs.request_id || '' }}
         run: |
           HOUR=$(TZ=America/New_York date +%H)
           if [ "$EVENT" != schedule ] || [ "$HOUR" = 08 ] || [ "$HOUR" = 19 ]; then
