@@ -1,0 +1,441 @@
+[
+  [
+    "Massachusetts Institute of Technology",
+    "MIT"
+  ],
+  [
+    "Princeton University",
+    "Princeton"
+  ],
+  [
+    "Harvard University",
+    "Harvard"
+  ],
+  [
+    "Yale University",
+    "Yale"
+  ],
+  [
+    "Stanford University",
+    "Stanford"
+  ],
+  [
+    "California Institute of Technology",
+    "Caltech"
+  ],
+  [
+    "University of Pennsylvania",
+    "UPenn",
+    "Penn"
+  ],
+  [
+    "Duke University",
+    "Duke"
+  ],
+  [
+    "University of Chicago",
+    "UChicago"
+  ],
+  [
+    "Northwestern University",
+    "Northwestern"
+  ],
+  [
+    "Johns Hopkins University",
+    "Johns Hopkins"
+  ],
+  [
+    "Columbia University",
+    "Columbia"
+  ],
+  [
+    "Dartmouth College",
+    "Dartmouth"
+  ],
+  [
+    "Cornell University",
+    "Cornell"
+  ],
+  [
+    "Carnegie Mellon University",
+    "Carnegie Mellon",
+    "CMU"
+  ],
+  [
+    "Rice University"
+  ],
+  [
+    "Vanderbilt University",
+    "Vanderbilt"
+  ],
+  [
+    "Brown University"
+  ],
+  [
+    "Washington University in St. Louis",
+    "WashU"
+  ],
+  [
+    "University of Notre Dame",
+    "Notre Dame"
+  ],
+  [
+    "University of California Berkeley",
+    "UC Berkeley"
+  ],
+  [
+    "University of California Los Angeles",
+    "UCLA"
+  ],
+  [
+    "Georgetown University",
+    "Georgetown"
+  ],
+  [
+    "Emory University",
+    "Emory"
+  ],
+  [
+    "University of Michigan Ann Arbor",
+    "University of Michigan",
+    "UMich"
+  ],
+  [
+    "University of Virginia",
+    "UVA"
+  ],
+  [
+    "University of Southern California",
+    "USC"
+  ],
+  [
+    "University of North Carolina at Chapel Hill",
+    "UNC Chapel Hill"
+  ],
+  [
+    "Georgia Institute of Technology",
+    "Georgia Tech"
+  ],
+  [
+    "University of California San Diego",
+    "UC San Diego",
+    "UCSD"
+  ],
+  [
+    "Tufts University",
+    "Tufts"
+  ],
+  [
+    "New York University",
+    "NYU"
+  ],
+  [
+    "Boston College"
+  ],
+  [
+    "Wake Forest University",
+    "Wake Forest"
+  ],
+  [
+    "Boston University"
+  ],
+  [
+    "University of Florida"
+  ],
+  [
+    "University of California Irvine",
+    "UC Irvine"
+  ],
+  [
+    "University of California Davis",
+    "UC Davis"
+  ],
+  [
+    "University of Wisconsin Madison",
+    "UW Madison",
+    "UW-Madison"
+  ],
+  [
+    "University of Illinois Urbana Champaign",
+    "UIUC",
+    "Illinois Urbana-Champaign"
+  ],
+  [
+    "University of Texas at Austin",
+    "UT Austin"
+  ],
+  [
+    "Northeastern University",
+    "Northeastern"
+  ],
+  [
+    "Villanova University",
+    "Villanova"
+  ],
+  [
+    "Case Western Reserve University",
+    "Case Western Reserve"
+  ],
+  [
+    "University of California Santa Barbara",
+    "UC Santa Barbara",
+    "UCSB"
+  ],
+  [
+    "Lehigh University",
+    "Lehigh"
+  ],
+  [
+    "Ohio State University Columbus",
+    "Ohio State University",
+    "Ohio State"
+  ],
+  [
+    "Rutgers University - New Brunswick",
+    "Rutgers New Brunswick",
+    "Rutgers"
+  ],
+  [
+    "University of Rochester"
+  ],
+  [
+    "University of Washington"
+  ],
+  [
+    "University of Maryland College Park",
+    "University of Maryland"
+  ],
+  [
+    "College of William & Mary",
+    "William & Mary",
+    "William and Mary"
+  ],
+  [
+    "University of Georgia"
+  ],
+  [
+    "Virginia Tech"
+  ],
+  [
+    "University of Miami"
+  ],
+  [
+    "Pennsylvania State University University Park",
+    "Penn State",
+    "Pennsylvania State University"
+  ],
+  [
+    "Purdue University West Lafayette",
+    "Purdue University",
+    "Purdue"
+  ],
+  [
+    "Santa Clara University"
+  ],
+  [
+    "Brandeis University",
+    "Brandeis"
+  ],
+  [
+    "Tulane University",
+    "Tulane"
+  ],
+  [
+    "George Washington University"
+  ],
+  [
+    "University of Pittsburgh",
+    "Pitt"
+  ],
+  [
+    "Texas A&M University",
+    "Texas A&M"
+  ],
+  [
+    "Stevens Institute of Technology",
+    "Stevens Institute"
+  ],
+  [
+    "University of Minnesota Twin Cities",
+    "University of Minnesota"
+  ],
+  [
+    "University of Massachusetts Amherst",
+    "UMass Amherst"
+  ],
+  [
+    "Florida State University"
+  ],
+  [
+    "Stony Brook University SUNY",
+    "Stony Brook University",
+    "Stony Brook"
+  ],
+  [
+    "Rensselaer Polytechnic Institute",
+    "RPI"
+  ],
+  [
+    "Michigan State University",
+    "Michigan State"
+  ],
+  [
+    "University of California Merced",
+    "UC Merced"
+  ],
+  [
+    "Syracuse University",
+    "Syracuse"
+  ],
+  [
+    "University of Connecticut",
+    "UConn"
+  ],
+  [
+    "Worcester Polytechnic Institute",
+    "WPI"
+  ],
+  [
+    "North Carolina State University Raleigh",
+    "North Carolina State University",
+    "NC State"
+  ],
+  [
+    "Binghamton University SUNY",
+    "Binghamton University"
+  ],
+  [
+    "Indiana University Bloomington",
+    "Indiana University"
+  ],
+  [
+    "Howard University"
+  ],
+  [
+    "Rutgers University - Newark",
+    "Rutgers Newark"
+  ],
+  [
+    "Pepperdine University",
+    "Pepperdine"
+  ],
+  [
+    "Clemson University",
+    "Clemson"
+  ],
+  [
+    "Colorado School of Mines"
+  ],
+  [
+    "Drexel University",
+    "Drexel"
+  ],
+  [
+    "University of California--Riverside",
+    "UC Riverside"
+  ],
+  [
+    "Southern Methodist University",
+    "SMU"
+  ],
+  [
+    "Fordham University",
+    "Fordham"
+  ],
+  [
+    "University of Delaware"
+  ],
+  [
+    "University at Buffalo SUNY",
+    "University at Buffalo",
+    "SUNY Buffalo"
+  ],
+  [
+    "New Jersey Institute of Technology",
+    "NJIT"
+  ],
+  [
+    "Baylor University",
+    "Baylor"
+  ],
+  [
+    "Texas Christian University",
+    "TCU"
+  ],
+  [
+    "Marquette University",
+    "Marquette"
+  ],
+  [
+    "Yeshiva University",
+    "Yeshiva"
+  ],
+  [
+    "Gonzaga University",
+    "Gonzaga"
+  ],
+  [
+    "American University"
+  ],
+  [
+    "Rochester Institute of Technology",
+    "RIT"
+  ],
+  [
+    "University of Missouri",
+    "Mizzou"
+  ],
+  [
+    "University of Illinois Chicago",
+    "UIC"
+  ],
+  [
+    "Rutgers University - Camden",
+    "Rutgers Camden"
+  ],
+  [
+    "University of Iowa"
+  ],
+  [
+    "University of San Diego"
+  ],
+  [
+    "Saint Louis University"
+  ],
+  [
+    "Chapman University",
+    "Chapman"
+  ],
+  [
+    "Auburn University",
+    "Auburn"
+  ],
+  [
+    "Elon University",
+    "Elon"
+  ],
+  [
+    "University of South Florida",
+    "USF"
+  ],
+  [
+    "Creighton University",
+    "Creighton"
+  ],
+  [
+    "Florida International University",
+    "FIU"
+  ],
+  [
+    "University of California Santa Cruz",
+    "UC Santa Cruz"
+  ],
+  [
+    "University of Colorado Boulder",
+    "CU Boulder"
+  ],
+  [
+    "Temple University",
+    "Temple"
+  ]
+]
