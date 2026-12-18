@@ -8,6 +8,7 @@ scholars=json.loads((ROOT/'config/scholars.json').read_text()).get('scholars',[]
 extra_east=[["Seton Hall University","Seton Hall"],["University of Scranton"],["Siena University"],["Fordham University"],["St. John's University"],["Drexel University"],["Rowan University"],["Montclair State University"],["The College of New Jersey"],["Stockton University"],["Buffalo State University"],["University of Massachusetts Boston","UMass Boston"],["University of New Hampshire","UNH"],["University of Maine"],["University of Vermont","UVM"],["University of Rhode Island","URI"],["Ohio University"],["University of Cincinnati"],["University of Toledo"],["Kent State University"],["Miami University"],["Cleveland State University"],["Bowling Green State University"],["Wright State University"],["Youngstown State University"],["Dartmouth College"],["Amherst College"],["Williams College"],["Swarthmore College"],["Wellesley College"],["Wesleyan University"],["Middlebury College"],["Bowdoin College"],["Bates College"],["Colby College"],["Haverford College"],["Bryn Mawr College"],["Vassar College"],["Hamilton College"],["Colgate University"],["Barnard College"]]
 AMBIGUOUS={"Penn","Duke","Columbia","Temple","Chapman","Rutgers"}
 def school_match(t,include_extra=True):
+    if re.search(r"\bIU Bloomington\b",t,re.I): return True
     for school in us_schools+(extra_east if include_extra else []):
         for a in school:
             if a in AMBIGUOUS and a!="Rutgers":
@@ -43,7 +44,7 @@ def classify(n):
     edu=re.search(r"higher ed|universit|college|postsecondary|student aid|student loan|research funding|Pell Grant|GI Bill|law school|accredit|international student|student visa|F-1 visa|academic freedom",alltext,re.I)
     if is_trusted and gov and edu and re.search(r"executive order|major|national|federal|signs|announc|rule|legislation|budget|report|speech|ruling|abolish|overhaul|reform|bill|ban|cut|funding|appeal|revoke|retain|accredit|passes|opens|strike|blocks|restore|lawsuit|sue",t,re.I):return result(95,"教育政策","联邦高教重大政策、立法或诉讼")
     leadership=r"\b(?:president|vice president|provost|chancellor|vice chancellor|board chair|chair of (?:the )?board|chair of (?:the )?trustees|trustees chair|regents chair|chief academic officer)\b"
-    movement=r"appoint|elect|names?\b|named|select|resign|retir|steps? down|departure|inaugurat|interim|succeed|oust|contract extension|continue to lead|conclude tenure|leadership transition|to lead"
+    movement=r"appoint|elect|names?\b|named|select|resign|retir|steps? down|stepping down|departure|inaugurat|interim|succeed|oust|contract extension|continue to lead|conclude tenure|leadership transition|to lead"
     if re.search(leadership,t,re.I) and re.search(movement,t,re.I) and school_match(t+" "+s) and (re.search(r"university|college|provost|chancellor|trustees|regents|academic affairs",t,re.I) or h.endswith(".edu")) and not re.search(r"researcher named president|professor (?:named|elected) president|president of (?:a|an|the) (?!university|college)",t,re.I):return result(92,"人事变动","重点高校校级人事")
     if is_trusted and re.search(r"elected|appointed|named|receives|wins|awarded|laureate|inducted|resigns|retires|breakthrough|highly cited",t,re.I):
         for person in scholars:

@@ -1,0 +1,81 @@
+{
+  "minimum_total": 15,
+  "regional_target": 6,
+  "supplemental_sources": [
+    [
+      "美国",
+      "校级人事补采",
+      "site:edu (\"interim chancellor\" OR \"interim president\" OR \"executive vice president\" OR \"chief academic officer\") (\"named\" OR \"appointed\" OR \"step down\" OR \"resignation\")"
+    ],
+    [
+      "美国",
+      "校级人事补采（媒体）",
+      "(site:insidehighered.com OR site:chronicle.com OR site:highereddive.com) (president OR provost OR chancellor) (appointed OR elected OR stepping down OR resigns)"
+    ],
+    [
+      "美国",
+      "联邦教育政策补采",
+      "(site:ed.gov OR site:justice.gov OR site:congress.gov) (universities OR accreditation OR student aid OR academic research) (rule OR legislation OR report OR decision OR funding)"
+    ],
+    [
+      "美国",
+      "主流媒体教育补采",
+      "(site:reuters.com OR site:apnews.com OR site:nytimes.com OR site:wsj.com OR site:washingtonpost.com) (college OR universities OR research funding) (lawsuit OR ruling OR federal OR nationwide OR report)"
+    ],
+    [
+      "美国",
+      "国家级研究资金补采",
+      "(site:nsf.gov OR site:nih.gov OR site:energy.gov OR site:science.org) (major breakthrough OR national research initiative OR record breaking OR first ever OR landmark discovery)"
+    ],
+    [
+      "美国",
+      "全美高校趋势补采",
+      "(site:insidehighered.com OR site:highereddive.com OR site:chronicle.com OR site:aau.edu) (nationwide OR national report OR enrollment decline OR federal funding OR institutional neutrality)"
+    ],
+    [
+      "美国",
+      "东部名校人事补采",
+      "(Harvard OR Princeton OR Yale OR Cornell OR Columbia OR Rutgers OR UConn OR \"IU Bloomington\" OR \"Ohio State\" OR MIT OR Penn) (chancellor OR provost OR president OR board chair) (\"step down\" OR named OR appointed OR resigns OR elected)"
+    ],
+    [
+      "美国",
+      "重大荣誉补采",
+      "(site:edu OR site:nasonline.org OR site:nae.edu OR site:nam.edu) (National Academy of Sciences OR National Academy of Engineering OR National Academy of Medicine OR Turing Award OR Nobel Prize) (elected OR awarded OR named OR wins)"
+    ],
+    [
+      "美国",
+      "顶尖高校科学补采",
+      "(site:mit.edu OR site:caltech.edu OR site:stanford.edu OR site:harvard.edu OR site:princeton.edu OR site:berkeley.edu) (world first OR landmark discovery OR first ever OR record breaking OR major breakthrough)"
+    ],
+    [
+      "中国",
+      "国家教育政策补采",
+      "(site:moe.gov.cn OR site:gov.cn OR site:news.cn) (学位 OR 研究生 OR 高等教育 OR 高校 OR 基础研究) (条例 OR 改革 OR 规划 OR 方案 OR 意见 OR 指示 OR 报告)"
+    ],
+    [
+      "中国",
+      "重点高校领导补采",
+      "(site:edu.cn OR site:moe.gov.cn OR site:people.com.cn) (985 OR 清华大学 OR 北京大学 OR 浙江大学 OR 上海交通大学 OR 复旦大学 OR 中国科学技术大学) (校长 OR 党委书记 OR 副校长) (任命 OR 卸任 OR 履新 OR 任职)"
+    ],
+    [
+      "中国",
+      "高层次人才补采",
+      "(site:cas.cn OR site:cae.cn OR site:edu.cn OR site:sciencenet.cn) (院士 OR 长江学者 OR 杰青 OR 高被引学者) (当选 OR 履新 OR 获奖 OR 入选 OR 逝世 OR 辞任)"
+    ],
+    [
+      "中国",
+      "重大科学进展补采",
+      "(site:cas.cn OR site:news.cn OR site:stdaily.com OR site:edu.cn) (国际首次 OR 全球首次 OR 重大突破 OR 突破性成果 OR 年度科学突破)"
+    ],
+    [
+      "中国",
+      "教育趋势补采",
+      "(site:eol.cn OR site:gmw.cn OR site:people.com.cn OR site:news.cn) (高等教育 OR 高校 OR 大学) (全国性 OR 发展报告 OR 重大改革 OR 十大事件)"
+    ],
+    [
+      "中国",
+      "高水平研究补采",
+      "(site:edu.cn OR site:cas.cn) (Nature OR Science OR Cell OR 物理评论快报) (重大突破 OR 世界首次 OR 国际首次 OR 全球首个 OR 重大成果)"
+    ]
+  ]
+}

@@ -32,6 +32,7 @@ def event_key(n):
     if re.search(r"科学[》\)]|Science|《科学》",text,re.I) and re.search(r"十大.*突破|年度.*突破|头号突破|breakthrough of the year",text,re.I):return "science-annual-breakthrough"
     if re.search(r"金国藩",text) and re.search(r"逝世|讣告|悼念",text):return "jin-guofan-obituary"
     if re.search(r"笼目量子磁体|笼目反铁磁体",text) and re.search(r"5\s*/\s*9",text):return "kagome-magnet-5-9"
+    if re.search(r"Abra(?: K\.)? Bush|David Reingold",text,re.I) and re.search(r"chancellor|校长",text,re.I):return "iu-bloomington-chancellor-transition-2026-12"
     return ""
 def same_story(a,b):
     key=event_key(a)

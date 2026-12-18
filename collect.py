@@ -30,6 +30,17 @@ def combine(old, rows, today):
     added=sum(not any(same_story(n,m) for m in retained) for n in selected)
     return selected, added
 
+def coverage_for(selected, rules):
+    counts={r:sum(n["region"]==r for n in selected) for r in ("中国","美国")}
+    target=rules["minimum_total"]
+    return {"target":target,"actual":len(selected),"shortfall":max(0,target-len(selected)),
+            "met":len(selected)>=target,"by_region":counts}
+
+def supplement_regions(selected, rules, region="all"):
+    coverage=coverage_for(selected,rules)
+    allowed=("中国","美国") if region=="all" else (region,)
+    return [r for r in allowed if coverage["shortfall"] or coverage["by_region"][r]<rules["regional_target"]]
+
 def main():
     now=dt.datetime.now(TZ)
     today=now.date()
@@ -40,7 +51,7 @@ def main():
     sources=json.loads(Path("config/sources.json").read_text())
     for school in us_schools+extra_east:
         name=school[0]
-        sources.append(("美国",name,'"'+name+'" (president OR provost OR chancellor OR trustees) (appointed OR names OR elected OR resigns OR retires OR "steps down" OR "contract extension" OR selected)'))
+        sources.append(("美国",name,'"'+name+'" (president OR provost OR chancellor OR trustees) (appointed OR names OR named OR elected OR resigns OR retires OR "step down" OR "steps down" OR "stepping down" OR "contract extension" OR selected)'))
     for start in range(0,len(scholars),3):
         group=scholars[start:start+3]
         names=" OR ".join('"'+s["name"].replace('"','')+'"' for s in group)
@@ -53,29 +64,47 @@ def main():
     old=json.loads(p.read_text()) if p.exists() else {}
     state=dict(old.get("checkpoints",{}))
     rows=[];success=0;failures=[];region_stats={}
-    with concurrent.futures.ThreadPoolExecutor(max_workers=5) as pool:
-        futures={pool.submit(collect,s,cutoff_for(state,s,mode,today),now):s for s in sources}
-        for f in concurrent.futures.as_completed(futures):
-            s=futures[f]
-            try:
-                found=f.result();rows.extend(found);success+=1
-                stats=region_stats.setdefault(s[0],{"successful":0,"failed":0,"candidates":0});stats["successful"]+=1;stats["candidates"]+=len(found)
-                state[source_key(s)]=now.isoformat()
-            except Exception as e:
-                print("Feed error:",s[1],e)
-                failures.append({"region":s[0],"source":s[1],"error":str(e)[:140]})
-                region_stats.setdefault(s[0],{"successful":0,"failed":0,"candidates":0})["failed"]+=1
-    if not success: raise SystemExit("All feeds failed; preserving existing edition")
+    def run_batch(batch, full_day=False):
+        nonlocal success
+        with concurrent.futures.ThreadPoolExecutor(max_workers=5) as pool:
+            futures={pool.submit(collect,s,None if full_day else cutoff_for(state,s,mode,today),now):s for s in batch}
+            for f in concurrent.futures.as_completed(futures):
+                s=futures[f]
+                try:
+                    found=f.result();rows.extend(found);success+=1
+                    stats=region_stats.setdefault(s[0],{"successful":0,"failed":0,"candidates":0});stats["successful"]+=1;stats["candidates"]+=len(found)
+                    state[source_key(s)]=now.isoformat()
+                except Exception as e:
+                    print("Feed error:",s[1],e)
+                    failures.append({"region":s[0],"source":s[1],"error":str(e)[:140]})
+                    region_stats.setdefault(s[0],{"successful":0,"failed":0,"candidates":0})["failed"]+=1
+    run_batch(sources)
     for n in rows: n["score"],n["category"],n["reason"]=classify(n)
     curated=Path("config/editor-curated.json")
     if curated.exists():
         rows.extend(n for n in json.loads(curated.read_text()) if n.get("edition_date")==str(today) and n.get("editor_verified") and (region=="all" or n["region"]==region))
     selected,added=combine(old,rows,today)
-    result={"updated":dt.datetime.now(TZ).strftime("%Y-%m-%d %H:%M ET"),"edition_date":str(today),"articles":selected,"checkpoints":state,"last_collection":{"mode":mode,"region":region,"request_id":os.environ.get("REQUEST_ID",""),"started_at":now.isoformat(),"added":added,"succeeded":success,"total":len(sources),"candidates":len(rows),"eligible":sum(n["score"]>=0 for n in rows),"region_stats":region_stats,"failed_sources":failures}}
+    rules=json.loads(Path("config/coverage.json").read_text())
+    coverage_region="all" if os.environ.get("COVERAGE_FINAL_CHECK")=="1" else region
+    needed=supplement_regions(selected,rules,coverage_region)
+    initial_count=len(selected)
+    already={source_key(s) for s in sources}
+    supplemental=list({source_key(s):s for s in rules["supplemental_sources"] if s[0] in needed and source_key(s) not in already}.values())
+    if supplemental:
+        initial_rows=len(rows)
+        print("Coverage supplement:",needed,"initial:",initial_count,"queries:",len(supplemental))
+        run_batch(supplemental,full_day=True)
+        for n in rows[initial_rows:]: n["score"],n["category"],n["reason"]=classify(n)
+        selected,added=combine(old,rows,today)
+    if not success: raise SystemExit("All feeds failed; preserving existing edition")
+    coverage=coverage_for(selected,rules)
+    coverage.update({"before_supplement":initial_count,"supplemental_queries":len(supplemental),"supplemented_regions":needed})
+    if coverage["shortfall"]: print("::warning::Daily coverage below target after supplemental search:",coverage["shortfall"])
+    result={"updated":dt.datetime.now(TZ).strftime("%Y-%m-%d %H:%M ET"),"edition_date":str(today),"articles":selected,"coverage":coverage,"checkpoints":state,"last_collection":{"mode":mode,"region":region,"request_id":os.environ.get("REQUEST_ID",""),"started_at":now.isoformat(),"added":added,"succeeded":success,"total":len(sources)+len(supplemental),"candidates":len(rows),"eligible":sum(n["score"]>=0 for n in rows),"region_stats":region_stats,"failed_sources":failures}}
     tmp=p.with_suffix(".tmp")
     tmp.write_text(json.dumps(result,ensure_ascii=False,indent=2))
     tmp.replace(p)
-    print("Mode:",mode,"Successful feeds:",success,"/",len(sources),"New:",added,"Selected:",len(selected))
+    print("Mode:",mode,"Successful feeds:",success,"/",len(sources)+len(supplemental),"New:",added,"Selected:",len(selected))
 
 if __name__=="__main__":
     main()
