@@ -13,6 +13,8 @@ def canonical(url):
     return urlunsplit((p.scheme.lower(),p.netloc.lower(),p.path.rstrip("/"),urlencode(sorted((k,v) for k,v in parse_qsl(p.query) if not k.startswith("utm_") and k not in ("fbclid","gclid"))),""))
 def primary(n):
     s=n.get("source","")
+    host=(urlsplit(n.get("source_url") or "").hostname or "").lower()
+    if host.endswith((".edu",".edu.cn",".gov",".gov.cn")) or host in ("edu.cn","gov.cn"): return 4
     if re.search(r"Newswise|EurekAlert|Phys\.org|ScienceDaily",s,re.I): return 0
     if re.search(r"university|college|institute of technology|\.edu\b|大学|学院|教育部|White House",s,re.I): return 3
     if re.search(r"Reuters|Associated Press|New York Times|Washington Post|Wall Street Journal|Inside Higher Ed|Chronicle",s,re.I): return 2
