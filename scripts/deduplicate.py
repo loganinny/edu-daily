@@ -32,12 +32,24 @@ def event_key(n):
     if re.search(r"科学[》\)]|Science|《科学》",text,re.I) and re.search(r"十大.*突破|年度.*突破|头号突破|breakthrough of the year",text,re.I):return "science-annual-breakthrough"
     if re.search(r"金国藩",text) and re.search(r"逝世|讣告|悼念",text):return "jin-guofan-obituary"
     if re.search(r"笼目量子磁体|笼目反铁磁体",text) and re.search(r"5\s*/\s*9",text):return "kagome-magnet-5-9"
-    if re.search(r"Abra(?: K\.)? Bush|David Reingold",text,re.I) and re.search(r"chancellor|校长",text,re.I):return "iu-bloomington-chancellor-transition-2026-12"
+    if re.search(r"Abra(?: K\.)? Bush|(?:IU Bloomington|Indiana University).*Reingold|David Reingold|Reingold.*(?:chancellor|Jacobs)",text,re.I) and re.search(r"chancellor|校长",text,re.I):return "iu-bloomington-chancellor-transition-2026-12"
+    if re.search(r"Harvard|哈佛",text,re.I) and re.search(r"foreign students|international students|foreign nationals|国际学生|外国学生",text,re.I) and re.search(r"appeals court|court.*(?:setback|ban)|上诉法院|禁令",text,re.I): return "harvard-foreign-students-appeal"
+    if re.search(r"分子筛",text) and re.search(r"原子尺度|吸附|极微观",text):return "molecular-sieve-atomic-adsorption"
+    if re.search(r"超导.*单光子|单光子.*超导",text) and re.search(r"探测|计数",text):return "superconducting-single-photon-detection"
     return ""
 def same_story(a,b):
     key=event_key(a)
     url=canonical(a.get("url"))
     return bool((key and key==event_key(b)) or (url and url==canonical(b.get("url"))) or similar(a["title"],b["title"]))
+def related(winner, other):
+    links=[]
+    seen={canonical(winner.get("url"))}
+    for item in [*winner.get("related_sources",[]),{"source":other.get("source",""),"url":other.get("url","")},*other.get("related_sources",[])]:
+        u=canonical(item.get("url"))
+        if u and u not in seen and item.get("source") and item["source"]!=winner.get("source"):
+            seen.add(u);links.append(item)
+    return links[:4]
+
 def merge(rows):
     out=[]
     for n in rows:
@@ -49,8 +61,10 @@ def merge(rows):
         if (bool(n.get("editor_verified")),primary(n))>(bool(m.get("editor_verified")),primary(m)):
             n["score"]=max(n["score"],m["score"])
             if not n.get("summary"):n["summary"]=m.get("summary","")
+            n["related_sources"]=related(n,m)
             out[hit]=n
         else:
             m["score"]=max(n["score"],m["score"])
             if not m.get("summary"):m["summary"]=n.get("summary","")
+            m["related_sources"]=related(m,n)
     return sorted(out,key=lambda n:(n["score"],primary(n),n["published"]),reverse=True)

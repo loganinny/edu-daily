@@ -293,5 +293,25 @@
     "美国",
     "美国大学协会报告",
     "site:aau.edu (research funding OR higher education OR national report OR university research)"
+  ],
+  [
+    "美国",
+    "国际学生联邦裁决",
+    "(site:reuters.com OR site:apnews.com OR site:insidehighered.com OR site:nytimes.com) (Harvard OR university OR universities OR colleges) (appeals court OR court ruling OR injunction OR international students OR accreditation)"
+  ],
+  [
+    "美国",
+    "高校治理联邦立法",
+    "(site:ed.gov OR site:senate.gov OR site:congress.gov OR site:insidehighered.com) (higher education OR universities OR student aid OR college transparency) (passed OR rule OR legislation OR accreditation OR court)"
+  ],
+  [
+    "中国",
+    "中科院重大成果追踪",
+    "site:cas.cn (突破 OR 世界纪录 OR 国际领先 OR 全球首次 OR 原子尺度) (科学 OR 自然 OR Science OR Nature OR 研究)"
+  ],
+  [
+    "中国",
+    "985顶刊成果",
+    "site:edu.cn (发表于 OR 刊发 OR 发表) (Nature OR Science OR Cell OR 自然 OR 科学) (首次 OR 突破 OR 纪录 OR 新证据)"
   ]
 ]

@@ -1,9 +1,20 @@
-import datetime as dt, re, urllib.request, urllib.parse, xml.etree.ElementTree as ET
+import datetime as dt, re, urllib.request, urllib.parse, urllib.error, time, random, xml.etree.ElementTree as ET
 from email.utils import parsedate_to_datetime
 from zoneinfo import ZoneInfo
 from scripts.deduplicate import clean_title
 from scripts.summarize import extract
 tz=ZoneInfo('America/New_York')
+def read_feed(req):
+    for attempt in range(3):
+        try:
+            with urllib.request.urlopen(req,timeout=20) as response:
+                return ET.fromstring(response.read(3_000_000))
+        except (urllib.error.HTTPError,urllib.error.URLError,TimeoutError) as exc:
+            code=getattr(exc,"code",None)
+            if attempt==2 or (code is not None and code not in (429,500,502,503,504)): raise
+            time.sleep(1.5*(2**attempt)+random.random())
+    raise RuntimeError("feed retry exhausted")
+
 def collect(s, since=None, until=None):
     until=until or dt.datetime.now(tz)
     today=until.astimezone(tz).date()
@@ -15,7 +26,7 @@ def collect(s, since=None, until=None):
     url=q if direct else "https://news.google.com/rss/search?"+urllib.parse.urlencode(args)
     req=urllib.request.Request(url,headers={"User-Agent":"Mozilla/5.0"})
     try:
-        with urllib.request.urlopen(req,timeout=25) as r: root=ET.fromstring(r.read())
+        root=read_feed(req)
         if root.tag.split("}")[-1].lower() not in ("rss","feed","rdf"): raise ValueError("Not a news feed")
     except (OSError,ValueError,ET.ParseError) as exc:
         if not direct: raise
