@@ -33,7 +33,7 @@ def event_key(n):
     if re.search(r"金国藩",text) and re.search(r"逝世|讣告|悼念",text):return "jin-guofan-obituary"
     if re.search(r"笼目量子磁体|笼目反铁磁体",text) and re.search(r"5\s*/\s*9",text):return "kagome-magnet-5-9"
     if re.search(r"Abra(?: K\.)? Bush|(?:IU Bloomington|Indiana University).*Reingold|David Reingold|Reingold.*(?:chancellor|Jacobs)",text,re.I) and re.search(r"chancellor|校长",text,re.I):return "iu-bloomington-chancellor-transition-2026-12"
-    if re.search(r"Harvard|哈佛",text,re.I) and re.search(r"foreign students|international students|foreign nationals|国际学生|外国学生",text,re.I) and re.search(r"appeals court|court.*(?:setback|ban)|上诉法院|禁令",text,re.I): return "harvard-foreign-students-appeal"
+    if re.search(r"Harvard|哈佛",text,re.I) and re.search(r"foreign students|international students|foreign nationals|国际学生|外国学生",text,re.I) and re.search(r"appeals court|court.*(?:setback|ban)|case.*dismiss|dismiss.*case|上诉法院|禁令",text,re.I): return "harvard-foreign-students-appeal"
     if re.search(r"分子筛",text) and re.search(r"原子尺度|吸附|极微观",text):return "molecular-sieve-atomic-adsorption"
     if re.search(r"超导.*单光子|单光子.*超导",text) and re.search(r"探测|计数",text):return "superconducting-single-photon-detection"
     return ""

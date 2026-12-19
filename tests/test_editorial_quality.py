@@ -10,6 +10,10 @@ class EditorialQuality(unittest.TestCase):
         self.assertTrue(same_story({"title":"Abra Bush named interim chancellor of IU Bloomington; David Reingold to return to faculty"},{"title":"IU Bloomington Chancellor Reingold steps down, Jacobs dean appointed as interim"}))
     def test_court(self):
         self.assertEqual(classify({"region":"美国","title":"Court deals Trump setback in effort to ban foreign students at Harvard","source":"Reuters","source_url":"https://www.reuters.com"})[1],"教育政策")
+    def test_harvard_variant(self):
+        self.assertTrue(same_story({"title":"Court deals Trump setback in effort to ban foreign students at Harvard"},{"title":"Harvard’s International Students Case Against Trump Is Dismissed"}))
+    def test_percentile_award(self):
+        self.assertEqual(classify({"region":"中国","title":"喜报|周惠新教授入选2026全国高被引学者TOP5%","source":"大学"})[0],-1)
     def test_false_rss_summary(self):
         item=ET.fromstring('<item><description>&lt;ol&gt;&lt;li&gt;Article title&lt;/li&gt;&lt;/ol&gt;</description></item>')
         self.assertEqual(extract(item,"Article title","Reuters"),"")

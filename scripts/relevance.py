@@ -27,6 +27,7 @@ def classify(n):
     if not t or len(t)>300 or re.search(r"facebook|instagram|linkedin|twitter|tiktok|youtube|reddit|pinterest",h+" "+s,re.I):return result(-1,"","社交媒体或异常标题")
     if re.search(r"\bintern(ship|s)?\b|summer research program|job opening|job posting|apply now|career fair|student spotlight|campus event|webinar|workshop|football|basketball|game recap|scholarship application|admissions deadline|sponsored|paid content|招聘|招生简章|讲座|交流平台|供需对接|签约仪式|校园活动|校友风采|学生风采|校名石揭幕|揭牌仪式|校内专题学习|校党委常委会.*学习|校党委.*传达学习|学校党委常委会.*学习|学校党的建设工作领导小组.*学习|热烈反响|师生热议",t,re.I):return result(-1,"","一般校园、招聘或宣传")
     if n["region"]=="中国":
+        if re.search(r"高被引(?:学者|科学家).*?(?:TOP\s*\d+\s*%|前\s*\d+\s*%|百分之)",t,re.I) and not re.search(r"科睿唯安|Clarivate",alltext,re.I):return result(-1,"","非科睿唯安高被引名单的宽泛百分位荣誉")
         if re.search(r"诺贝尔奖|菲尔兹奖|图灵奖|国家最高科学技术奖|国家自然科学奖|国家技术发明奖|国家科学技术进步奖",t) and re.search(r"获|颁|揭晓|公布|授予|入选",t):return result(100,"科研与学术","国家或国际最高奖项")
         if re.search(r"院士|长江学者|杰青|国家杰出青年科学基金|千人计划|高被引科学家|高被引学者",t) and re.search(r"当选|增选|任命|履新|卸任|获奖|入选|名单|公布|逝世|突破|发现|担任|出任|辞任",t) and not re.search(r"候选人|曾.*入围",t):
             if re.search(r"院士",t) and not re.search(r"中国科学院|中国工程院|国家科学院|国家工程院|英国皇家学会|欧洲科学院|院士逝世|院士.*逝世|逝世|院士名单|新增院士",alltext) and not is_trusted:return result(-1,"","院士层级或信源不明")
