@@ -28,6 +28,8 @@ def similar(a,b):
     return len(u&v)>=7 and len(u&v)/max(1,len(u|v))>=.82
 def event_key(n):
     text=n.get("title","")+" "+n.get("summary","")
+    if re.search(r"college sports|Protect College Sports Act",n.get("title",""),re.I) and re.search(r"Senate|Congress|Trump",n.get("title",""),re.I):return "us-college-sports-act"
+    if re.search(r"核光钟",text) and re.search(r"物理世界|年度物理突破",text) and re.search(r"清华",text):return "tsinghua-physics-world-optical-clock"
     if (re.search(r"高校思想政治工作|高校思政工作",text) and re.search(r"习近平|全国高校思想政治工作会议",text)) or (re.search(r"习近平总书记重要指示",text) and re.search(r"思政引领力|立德树人",text) and re.search(r"高校|教育战线",text)): return "cn-national-university-ideological-education"
     if re.search(r"科学[》\)]|Science|《科学》",text,re.I) and re.search(r"十大.*突破|年度.*突破|头号突破|breakthrough of the year",text,re.I):return "science-annual-breakthrough"
     if re.search(r"金国藩",text) and re.search(r"逝世|讣告|悼念",text):return "jin-guofan-obituary"

@@ -348,5 +348,35 @@
     "美国",
     "大学机构改革",
     "site:edu (university OR college) (merger OR closure OR restructuring OR major research partnership OR new campus OR largest gift OR transformative gift)"
+  ],
+  [
+    "美国",
+    "联邦高教经费及学生资助",
+    "(site:ed.gov OR site:congress.gov OR site:gao.gov OR site:insidehighered.com OR site:highereddive.com) (student aid OR Pell Grant OR graduate loans OR research funding OR college transparency OR accreditation)"
+  ],
+  [
+    "美国",
+    "美高校重组和预算",
+    "(site:insidehighered.com OR site:chronicle.com OR site:highereddive.com OR site:edu) (faculty hiring freeze OR university restructuring OR budget deficit OR program closures OR tuition freeze)"
+  ],
+  [
+    "美国",
+    "美国高校重要科研项目",
+    "(site:edu OR site:nsf.gov OR site:nih.gov) (national research center OR research grants OR major research project OR Nature OR Science OR Cell) (launch OR awarded OR discovery OR publishes OR demonstrated)"
+  ],
+  [
+    "美国",
+    "国际学生与学术交流",
+    "(site:state.gov OR site:nafsa.org OR site:iie.org OR site:ed.gov OR site:insidehighered.com) (student visa OR international enrollment OR exchange visitor OR academic mobility OR graduate students)"
+  ],
+  [
+    "美国",
+    "HBCU与高校基础设施政策",
+    "(site:uncf.org OR site:ed.gov OR site:congress.gov OR site:globenewswire.com) (HBCU OR historically Black colleges) (federal grants OR infrastructure OR debt relief OR education funding OR college funding)"
+  ],
+  [
+    "中国",
+    "全国高教改革与教育统计",
+    "(site:moe.gov.cn OR site:gov.cn OR site:eol.cn OR site:news.cn OR site:people.com.cn) (硕士研究生 OR 博士研究生 OR 高等教育 OR 高校) (招生人数 OR 发展报告 OR 学科调整 OR 培养改革 OR 科研经费 OR 国际合作)"
   ]
 ]

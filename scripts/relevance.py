@@ -20,10 +20,23 @@ def host(n):
     return (urlsplit(n.get("source_url") or n.get("url") or "").hostname or "").lower()
 def trusted(n):
     h=host(n);s=n.get("source","")
-    return bool(re.search(r"\.(edu|gov)(\.cn)?$",h) or any(h==x or h.endswith("."+x) for x in ("cas.cn","science.org","nature.com","reuters.com","apnews.com","nytimes.com","wsj.com","washingtonpost.com","insidehighered.com","chronicle.com","highereddive.com","news.cn","xinhuanet.com","people.com.cn","gmw.cn","eol.cn","stdaily.com","sciencenet.cn","ed.gov","nsf.gov","cae.cn","infzm.com","thepaper.cn","bjnews.com.cn","ce.cn","politico.com","thehill.com","bostonglobe.com","nafsa.org","iie.org","aau.edu","nasonline.org","nam.edu","nae.edu","acenet.edu")) or re.search(r"Reuters|Associated Press|Washington Post|New York Times|Wall Street Journal|Inside Higher Ed|Chronicle of Higher Education|新华社|人民日报|中国科学院|教育部|科技日报|光明日报|教育在线|加州理工",s,re.I))
+    return bool(re.search(r"\.(edu|gov)(\.cn)?$",h) or any(h==x or h.endswith("."+x) for x in ("cas.cn","science.org","nature.com","reuters.com","apnews.com","nytimes.com","wsj.com","washingtonpost.com","insidehighered.com","chronicle.com","highereddive.com","news.cn","xinhuanet.com","people.com.cn","gmw.cn","eol.cn","stdaily.com","sciencenet.cn","ed.gov","nsf.gov","cae.cn","infzm.com","thepaper.cn","bjnews.com.cn","ce.cn","politico.com","thehill.com","bostonglobe.com","nafsa.org","iie.org","aau.edu","uncf.org","nasonline.org","nam.edu","nae.edu","acenet.edu")) or re.search(r"Reuters|Associated Press|Washington Post|New York Times|Wall Street Journal|Inside Higher Ed|Chronicle of Higher Education|新华社|人民日报|中国科学院|教育部|科技日报|光明日报|教育在线|加州理工",s,re.I))
 def result(score,category,reason):return score,category,reason
+# Topic exclusions run before scoring, even for manually verified or retained items.
+SPORTS_TITLE=r"\b(?:sports?|athletics?|athletes?|NCAA|NIL|football|basketball|baseball|softball|soccer|hockey|volleyball|tennis|lacrosse|wrestling|swimming|playoffs?|bowl game|game recap|coaches?|coaching|recruiting class|touchdown|scoreboard|quarterback|championship|CFP)\b"
+def hard_exclusion(n):
+    t=n.get("title","");s=n.get("source","");u=n.get("url","")
+    if n.get("region")=="美国" and (re.search(SPORTS_TITLE,t,re.I) or re.search(r"\bThe Athletic\b|\bESPN\b|Sports Illustrated",s,re.I) or re.search(r"/(?:sports|athletics)/",urlsplit(u).path,re.I)):
+        return "体育赛事、体育产业或体育治理，不属于核心高教选题"
+    if n.get("region")=="中国":
+        if re.search(r"体育赛事|体育竞技|篮球|足球|田径赛|运动会|体育联赛|体育比赛",t):return "体育活动"
+        if re.search(r"中国知网|CNKI|全球前2%|全球前百分之二",t,re.I) and re.search(r"高被引|科学家|学者",t):return "非科睿唯安高被引榜单"
+        if re.search(r"传达学习|专题学习|集体学习|学习贯彻|学习研讨|师生热议|热烈反响",t) and re.search(r"党委|党支部|党总支|师生|学院|高校|大学|学生工作部",t):return "校内学习或传达活动"
+    return ""
 def classify(n):
     t=n["title"];s=n.get("source","");summary=n.get("summary","");alltext=" ".join([t,s,summary]);h=host(n);is_trusted=trusted(n)
+    exclusion=hard_exclusion(n)
+    if exclusion:return result(-1,"",exclusion)
     if not t or len(t)>300 or re.search(r"facebook|instagram|linkedin|twitter|tiktok|youtube|reddit|pinterest",h+" "+s,re.I):return result(-1,"","社交媒体或异常标题")
     if re.search(r"\bintern(ship|s)?\b|summer research program|job opening|job posting|apply now|career fair|student spotlight|campus event|webinar|workshop|football|basketball|game recap|scholarship application|admissions deadline|sponsored|paid content|招聘|招生简章|讲座|交流平台|供需对接|签约仪式|校园活动|校友风采|学生风采|校名石揭幕|揭牌仪式|校内专题学习|校党委常委会.*学习|校党委.*传达学习|学校党委常委会.*学习|学校党的建设工作领导小组.*学习|热烈反响|师生热议",t,re.I):return result(-1,"","一般校园、招聘或宣传")
     if n["region"]=="中国":
@@ -36,7 +49,7 @@ def classify(n):
         if re.search(r"习近平|中共中央|国务院|教育部|中央办公厅|全国人大|全国高校|十三部门|多部门|五部门",alltext) and re.search(r"高等教育|高校|大学|学位|研究生|科研|基础研究",alltext) and re.search(r"印发|发布|出台|决定|意见|方案|条例|改革|指示|重要讲话|重要会议|部署|规划|重大政策|报告|新规",t) and is_trusted:
             if re.search(r"考研.*提醒|招生考试.*准备就绪|考生.*诚信|考试.*举报|师生热议|学习贯彻",t):return result(-1,"","例行考试通知或校内学习活动")
             return result(93,"教育政策","国家级高教或科研政策")
-        if is_trusted and re.search(r"全球首次|世界首次|国际首次|人类首次|世界首个|全球首个|国家重大科技|国家重大科学|国际重大科学|十大.*突破|年度.*突破|全球.*进展|首次.*实现|首次.*发现|重大.*突破|突破性|重大.*成果",t) and re.search(r"发现|突破|研制|实现|发布|建成|成果|入选|研究|科学",alltext):return result(89,"科研与学术","国家级或世界级科研进展")
+        if is_trusted and re.search(r"大学|高校|学院|研究所|研究院|科学院|研究团队|科研团队|《科学》|《物理世界》|Nature|Science|Cell|核光钟|胶球",alltext,re.I) and re.search(r"全球首次|世界首次|国际首次|人类首次|世界首个|全球首个|国家重大科技|国家重大科学|国际重大科学|十大.*突破|年度.*突破|全球.*进展|首次.*实现|首次.*发现|重大.*突破|突破性|重大.*成果",t) and re.search(r"发现|突破|研制|实现|发布|建成|成果|入选|研究|科学",alltext):return result(89,"科研与学术","国家级或世界级科研进展")
         if is_trusted and re.search(r"高等教育|高校|大学",t) and re.search(r"全国性|全国.*报告|重大改革|高等教育.*十大事件|高等教育.*发展报告|雄安校区|高校疏解",t):return result(82,"教育要闻","全国性高等教育重大进展")
         if is_trusted and any(school in alltext for school in cn_schools):
             if re.search(r"全国重点实验室|国家重点实验室|国家重大科研平台|重大科学装置|国家实验室",t) and re.search(r"获批|揭晓|启用|建成|成立|获准|验收|启动",t):return result(84,"科研与学术","985高校国家级科研平台")
@@ -46,7 +59,7 @@ def classify(n):
     if re.search(r"obituary|in memoriam|class president|student government|police department|law enforcement|chief development officer|real estate|construction firm|president emeritus|president of (?:the )?.*(?:society|association|club|company|foundation)|presidential search committee|commencement (?:speaker|address)",t,re.I):return result(-1,"","非校级人事或例行消息")
     if re.search(r"Nobel Prize|Fields Medal|Turing Award|Lasker Award|Wolf Prize|Breakthrough Prize|National Medal of Science|National Medal of Technology",t,re.I) and re.search(r"win|award|receiv|honor|announc|laureate|recipient",t,re.I):return result(100,"科研与学术","国际重大奖项")
     gov=re.search(r"White House|Trump|U\.S\. President|US President|Department of Education|Education Secretary|Secretary of Education|Deputy Secretary of Education|Under Secretary of Education|Education Department|Congress|Supreme Court|federal court|appeals court|appeals judge|court of appeals|federal judge|Senate|House of Representatives",alltext,re.I)
-    edu=re.search(r"higher ed|universit|college|postsecondary|student aid|student loan|research funding|Pell Grant|GI Bill|law school|accredit|international student|foreign student|foreign nationals|student visa|F-1 visa|academic freedom",alltext,re.I)
+    edu=re.search(r"higher ed|universit|college|postsecondary|student aid|student loan|research funding|Pell Grant|GI Bill|law school|accredit|international student|foreign student|foreign nationals|student visa|F-1 visa|academic freedom|HBCU|research grants|faculty",t+" "+summary,re.I)
     if is_trusted and gov and edu and re.search(r"executive order|major|national|federal|setback|court|injunction|signs|announc|rule|legislation|budget|report|speech|ruling|abolish|overhaul|reform|bill|ban|cut|funding|appeal|revoke|retain|accredit|passes|opens|strike|blocks|restore|lawsuit|sue",t,re.I):return result(95,"教育政策","联邦高教重大政策、立法或诉讼")
     leadership=r"\b(?:president|vice president|provost|chancellor|vice chancellor|board chair|chair of (?:the )?board|chair of (?:the )?trustees|trustees chair|regents chair|chief academic officer)\b"
     movement=r"appoint|elect|names?\b|named|select|resign|retir|steps? down|stepping down|departure|inaugurat|interim|succeed|oust|contract extension|continue to lead|conclude tenure|leadership transition|to lead"
@@ -64,5 +77,9 @@ def classify(n):
         return result(83,"教育要闻","重点高校重大机构或资源变化")
     if is_trusted and edu and re.search(r"international (?:student|enrollment)|student visas?|study abroad|exchange programs",t,re.I) and re.search(r"national|nationwide|federal|visa policy|record|survey|report|sharp decline|new rules|halt|suspend",t,re.I):
         return result(84,"教育要闻","国际教育交流重要政策或趋势")
+    if is_trusted and re.search(r"higher education|universit|college|HBCU|research funding|NIH|NSF|student aid|academic freedom|student visa",t,re.I) and re.search(r"appropriation|funding increase|funding freeze|grant cancellation|research grants?|research funding cuts|budget deficit|tuition freeze|enrollment decline|new accreditation standards|financial aid reform|faculty hiring freeze|institutional merger|federal grant|doctoral programs?|graduate loan limits",t,re.I):
+        return result(82,"教育要闻","高等教育制度、经费或人才培养重要变化")
+    if is_trusted and school_match(t+" "+s) and re.search(r"research|scientists|researchers|team|physicists",t,re.I) and re.search(r"Nature|Science|Cell|NEJM|The Lancet|\$[0-9]+\s*(?:million|billion)|national research center|national research initiative",t+" "+summary,re.I) and re.search(r"discover|publish|launch|award|receive|establish|develop|demonstrate|find",t,re.I):
+        return result(82,"科研与学术","重点高校重要科研论文、项目或平台")
     return result(-1,"","与核心选题不符")
 def editorial(n):return classify(n)[0]

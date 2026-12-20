@@ -3,6 +3,7 @@ from email.utils import parsedate_to_datetime
 from zoneinfo import ZoneInfo
 from scripts.deduplicate import clean_title
 from scripts.summarize import extract
+from scripts.relevance import hard_exclusion
 tz=ZoneInfo('America/New_York')
 def read_feed(req):
     for attempt in range(3):
@@ -21,7 +22,7 @@ def collect(s, since=None, until=None):
     region,source,q=s
     en=region=="美国"
     local_tz=tz if en else ZoneInfo("Asia/Shanghai")
-    args={"q":q+" when:2d","hl":"en-US" if en else "zh-CN","gl":"US" if en else "CN","ceid":"US:en" if en else "CN:zh-Hans"}
+    args={"q":q+(" -sports -athletics -football -basketball -NCAA -playoffs" if en else "")+" when:2d","hl":"en-US" if en else "zh-CN","gl":"US" if en else "CN","ceid":"US:en" if en else "CN:zh-Hans"}
     direct=q.startswith("https://")
     url=q if direct else "https://news.google.com/rss/search?"+urllib.parse.urlencode(args)
     req=urllib.request.Request(url,headers={"User-Agent":"Mozilla/5.0"})
@@ -56,7 +57,7 @@ def collect(s, since=None, until=None):
             node=item.find(atom+"link")
             link=node.get("href","") if node is not None else ""
         if not link.startswith(("https://","http://")): continue
-        if not title or re.search(r"football|basketball|game recap|体育赛事|校园活动",title,re.I): continue
+        if not title or hard_exclusion(dict(title=title,source=publisher,url=link,region=region)) or re.search(r"校园活动",title): continue
         personnel=bool(re.search(r"appoint|named president|provost|chancellor|任命|履新|校长|院长",title,re.I))
         policy=bool(re.search(r"policy|regulation|legislation|federal funding|政策|教育部|规定|条例",title,re.I))
         score=3*personnel+3*policy+2*bool(re.search(r"research|funding|award|科研|院士|重大|突破",title,re.I))

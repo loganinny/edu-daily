@@ -2,7 +2,7 @@ import concurrent.futures, datetime as dt, hashlib, json, os
 from pathlib import Path
 from zoneinfo import ZoneInfo
 from scripts.fetch import collect
-from scripts.relevance import editorial, classify, us_schools, extra_east, scholars
+from scripts.relevance import editorial, classify, hard_exclusion, us_schools, extra_east, scholars
 from scripts.deduplicate import merge, canonical, similar, same_story
 
 TZ=ZoneInfo("America/New_York")
@@ -19,6 +19,7 @@ def cutoff_for(state, source, mode, today):
         return None
 
 def edition_eligible(n,today):
+    if hard_exclusion(n):return False
     if n.get("edition_date",n.get("published","")[:10])!=str(today):return False
     # Publisher dates this particular report Dec 17; Google indexed it Dec 18.
     if str(today)=="2026-12-18" and "吉林大学" in n.get("title","") and "一天2篇Nature" in n.get("title",""):return False
