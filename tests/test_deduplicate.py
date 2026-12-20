@@ -8,4 +8,5 @@ class TestDedup(unittest.TestCase):
     def test_primary(self):
         a=dict(title="Major research discovery at Rutgers University | Newswise",source="Newswise",url="https://example.org/a",score=90,published="2026-12-18 09:00")
         b=dict(a,title="Major research discovery at Rutgers University",source="Rutgers University",url="https://rutgers.edu/a")
-        self.assertEqual(merge([a,b]),[b])
+        out=merge([a,b]); self.assertEqual(len(out),1); self.assertEqual(out[0]["url"],b["url"]); self.assertEqual(out[0]["related_sources"][0]["url"],a["url"])
+        self.assertEqual(merge([b,a]),out)

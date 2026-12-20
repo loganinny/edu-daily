@@ -46,7 +46,8 @@ def collect(s, since=None, until=None):
         except Exception: continue
         if pub.astimezone(local_tz).date()!=today or pub>until or (since is not None and pub<=since): continue
         title=item.findtext("title") or item.findtext(atom+"title") or ""
-        publisher=source if direct else item.findtext("source") or source
+        publisher=source if direct else item.findtext("source")
+        if not publisher: continue
         source_url=url if direct else (item.find("source").get("url","") if item.find("source") is not None else "")
         title=clean_title(title,publisher)
         summary=extract(item,title,publisher)
@@ -59,5 +60,5 @@ def collect(s, since=None, until=None):
         personnel=bool(re.search(r"appoint|named president|provost|chancellor|任命|履新|校长|院长",title,re.I))
         policy=bool(re.search(r"policy|regulation|legislation|federal funding|政策|教育部|规定|条例",title,re.I))
         score=3*personnel+3*policy+2*bool(re.search(r"research|funding|award|科研|院士|重大|突破",title,re.I))
-        out.append(dict(title=title,source=publisher,source_url=source_url,url=link,edition_date=str(today),published=pub.strftime("%Y-%m-%d %H:%M"),published_at=pub.isoformat(),region=region,category="人事变动" if personnel else "教育政策" if policy else "教育要闻",summary=summary,score=score))
+        out.append(dict(title=title,source=publisher,source_url=source_url,url=link,edition_date=str(today),published=pub.strftime("%Y-%m-%d %H:%M"),published_at=pub.isoformat(),publication_date=pub.astimezone(local_tz).date().isoformat(),region=region,category="人事变动" if personnel else "教育政策" if policy else "教育要闻",summary=summary,summary_kind="source_excerpt" if summary else "unavailable",score=score))
     return out

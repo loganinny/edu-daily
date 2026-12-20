@@ -14,6 +14,7 @@ class CoverageTests(unittest.TestCase):
         self.assertTrue(coverage_for(self.rows(8,7),self.rules)["met"])
         self.assertEqual(supplement_regions(self.rows(8,7),self.rules),[])
     def test_imbalance(self):
+        self.assertFalse(coverage_for(self.rows(13,2),self.rules)["met"])
         self.assertEqual(supplement_regions(self.rows(13,2),self.rules),["美国"])
         self.assertEqual(supplement_regions(self.rows(13,2),self.rules,"中国"),[])
     def test_region_only(self):

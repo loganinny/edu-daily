@@ -13,7 +13,7 @@ def canonical(url):
     return urlunsplit((p.scheme.lower(),p.netloc.lower(),p.path.rstrip("/"),urlencode(sorted((k,v) for k,v in parse_qsl(p.query) if not k.startswith("utm_") and k not in ("fbclid","gclid"))),""))
 def primary(n):
     s=n.get("source","")
-    host=(urlsplit(n.get("source_url") or "").hostname or "").lower()
+    host=(urlsplit(n.get("source_url") or n.get("url") or "").hostname or "").lower()
     if host.endswith((".edu",".edu.cn",".gov",".gov.cn")) or host in ("edu.cn","gov.cn"): return 4
     if re.search(r"Newswise|EurekAlert|Phys\.org|ScienceDaily",s,re.I): return 0
     if re.search(r"university|college|institute of technology|\.edu\b|大学|学院|教育部|White House",s,re.I): return 3
@@ -40,7 +40,7 @@ def event_key(n):
 def same_story(a,b):
     key=event_key(a)
     url=canonical(a.get("url"))
-    return bool((key and key==event_key(b)) or (url and url==canonical(b.get("url"))) or similar(a["title"],b["title"]))
+    return bool((key and key==event_key(b)) or (url and url==canonical(b.get("url"))) or (a.get("region")==b.get("region") and similar(a["title"],b["title"])))
 def related(winner, other):
     links=[]
     seen={canonical(winner.get("url"))}
@@ -50,21 +50,31 @@ def related(winner, other):
             seen.add(u);links.append(item)
     return links[:4]
 
+def winner_rank(n):
+    direct=(urlsplit(n.get("url") or "").hostname or "") not in ("news.google.com","google.com")
+    return (bool(n.get("editor_verified")),primary(n),direct,bool(n.get("summary")),
+            n.get("published",""),n.get("url",""))
+
 def merge(rows):
     out=[]
-    for n in rows:
+    for original in sorted(rows,key=winner_rank,reverse=True):
+        n=original.copy()
         n["title"]=clean_title(n["title"],n.get("source",""))
         url=canonical(n.get("url"))
         hit=next((i for i,m in enumerate(out) if same_story(n,m)),None)
         if hit is None:out.append(n);continue
         m=out[hit]
-        if (bool(n.get("editor_verified")),primary(n))>(bool(m.get("editor_verified")),primary(m)):
+        if winner_rank(n)>winner_rank(m):
             n["score"]=max(n["score"],m["score"])
-            if not n.get("summary"):n["summary"]=m.get("summary","")
+            if not n.get("summary"):
+                n["summary"]=m.get("summary","")
+                if n["summary"]:n["summary_kind"]=m.get("summary_kind","source_excerpt")
             n["related_sources"]=related(n,m)
             out[hit]=n
         else:
             m["score"]=max(n["score"],m["score"])
-            if not m.get("summary"):m["summary"]=n.get("summary","")
+            if not m.get("summary"):
+                m["summary"]=n.get("summary","")
+                if m["summary"]:m["summary_kind"]=n.get("summary_kind","source_excerpt")
             m["related_sources"]=related(m,n)
     return sorted(out,key=lambda n:(n["score"],primary(n),n["published"]),reverse=True)

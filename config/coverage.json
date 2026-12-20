@@ -1,6 +1,6 @@
 {
-  "minimum_total": 15,
-  "regional_target": 6,
+  "minimum_total": 30,
+  "regional_target": 15,
   "supplemental_sources": [
     [
       "美国",
@@ -77,5 +77,6 @@
       "高水平研究补采",
       "(site:edu.cn OR site:cas.cn) (Nature OR Science OR Cell OR 物理评论快报) (重大突破 OR 世界首次 OR 国际首次 OR 全球首个 OR 重大成果)"
     ]
-  ]
+  ],
+  "maximum_total": 100
 }

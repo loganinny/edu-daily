@@ -24,7 +24,7 @@ def edition_eligible(n,today):
     if str(today)=="2026-12-18" and "吉林大学" in n.get("title","") and "一天2篇Nature" in n.get("title",""):return False
     return True
 
-def combine(old, rows, today):
+def combine(old, rows, today, regional_target=15, maximum_total=100):
     retained=[]
     for n in old.get("articles",[]):
         if not edition_eligible(n,today): continue
@@ -32,20 +32,28 @@ def combine(old, rows, today):
         if not n.get("editor_verified"):
             n["score"],n["category"],n["reason"]=classify(n)
         if n["score"]>=0: retained.append(n)
-    selected=merge(retained+[n for n in rows if n["score"]>=0 and edition_eligible(n,today)])[:100]
+    ranked=merge(retained+[n for n in rows if n["score"]>=0 and edition_eligible(n,today)])
+    # Reserve space for both regions, then fill the remaining slots by editorial rank.
+    reserved={id(n) for r in ("中国","美国") for n in [x for x in ranked if x["region"]==r][:regional_target]}
+    slots=max(0,maximum_total-len(reserved))
+    chosen=reserved|{id(n) for n in [x for x in ranked if id(x) not in reserved][:slots]}
+    selected=[n for n in ranked if id(n) in chosen][:maximum_total]
     added=sum(not any(same_story(n,m) for m in retained) for n in selected)
     return selected, added
 
 def coverage_for(selected, rules):
     counts={r:sum(n["region"]==r for n in selected) for r in ("中国","美国")}
     target=rules["minimum_total"]
-    return {"target":target,"actual":len(selected),"shortfall":max(0,target-len(selected)),
-            "met":len(selected)>=target,"by_region":counts}
+    regional_target=rules["regional_target"]
+    deficits={r:max(0,regional_target-count) for r,count in counts.items()}
+    return {"target":target,"regional_target":regional_target,"actual":len(selected),
+            "shortfall":max(0,target-len(selected),sum(deficits.values())),
+            "met":len(selected)>=target and not any(deficits.values()),"by_region":counts,"regional_shortfall":deficits}
 
 def supplement_regions(selected, rules, region="all"):
     coverage=coverage_for(selected,rules)
     allowed=("中国","美国") if region=="all" else (region,)
-    return [r for r in allowed if coverage["shortfall"] or coverage["by_region"][r]<rules["regional_target"]]
+    return [r for r in allowed if len(selected)<rules["minimum_total"] or coverage["regional_shortfall"][r]]
 
 def main():
     now=dt.datetime.now(TZ)
@@ -90,8 +98,8 @@ def main():
     curated=Path("config/editor-curated.json")
     if curated.exists():
         rows.extend(n for n in json.loads(curated.read_text()) if n.get("edition_date")==str(today) and n.get("editor_verified") and (region=="all" or n["region"]==region))
-    selected,added=combine(old,rows,today)
     rules=json.loads(Path("config/coverage.json").read_text())
+    selected,added=combine(old,rows,today,rules["regional_target"],rules["maximum_total"])
     coverage_region="all" if os.environ.get("COVERAGE_FINAL_CHECK")=="1" else region
     needed=supplement_regions(selected,rules,coverage_region)
     initial_count=len(selected)
@@ -102,8 +110,10 @@ def main():
         print("Coverage supplement:",needed,"initial:",initial_count,"queries:",len(supplemental))
         run_batch(supplemental,full_day=True)
         for n in rows[initial_rows:]: n["score"],n["category"],n["reason"]=classify(n)
-        selected,added=combine(old,rows,today)
+        selected,added=combine(old,rows,today,rules["regional_target"],rules["maximum_total"])
     if not success: raise SystemExit("All feeds failed; preserving existing edition")
+    if not selected and old.get("articles") and old.get("edition_date")!=str(today):
+        raise SystemExit("No eligible current-day articles; preserving previous edition")
     coverage=coverage_for(selected,rules)
     coverage.update({"before_supplement":initial_count,"supplemental_queries":len(supplemental),"supplemented_regions":needed})
     if coverage["shortfall"]: print("::warning::Daily coverage below target after supplemental search:",coverage["shortfall"])

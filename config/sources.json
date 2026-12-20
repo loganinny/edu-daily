@@ -313,5 +313,40 @@
     "中国",
     "985顶刊成果",
     "site:edu.cn (发表于 OR 刊发 OR 发表) (Nature OR Science OR Cell OR 自然 OR 科学) (首次 OR 突破 OR 纪录 OR 新证据)"
+  ],
+  [
+    "中国",
+    "权威媒体高教政策",
+    "(site:moe.gov.cn OR site:gov.cn OR site:news.cn OR site:people.com.cn OR site:gmw.cn) (高等教育 OR 高校 OR 大学 OR 研究生) (改革 OR 政策 OR 招生制度 OR 学科调整 OR 国际合作 OR 学位 OR 经费)"
+  ],
+  [
+    "中国",
+    "深度教育报道",
+    "(site:infzm.com OR site:thepaper.cn OR site:bjnews.com.cn OR site:ce.cn OR site:edu.cn) (高校 OR 高等教育 OR 大学) (改革 OR 政策 OR 学科 OR 国际合作 OR 重大成果 OR 人事)"
+  ],
+  [
+    "中国",
+    "985高校科研与建设",
+    "site:edu.cn (985 OR 双一流 OR 高校 OR 大学) (国家重点实验室 OR 全国重点实验室 OR 重大科研平台 OR 国际合作 OR 科研成果 OR 学科建设)"
+  ],
+  [
+    "美国",
+    "主要教育媒体政策趋势",
+    "(site:insidehighered.com OR site:chronicle.com OR site:highereddive.com) (research funding OR international enrollment OR accreditation OR faculty layoffs OR university merger OR campus closure OR governance)"
+  ],
+  [
+    "美国",
+    "国际教育与交流",
+    "(site:nafsa.org OR site:iie.org OR site:state.gov OR site:insidehighered.com) (international students OR exchange programs OR student visas OR study abroad OR international enrollment)"
+  ],
+  [
+    "美国",
+    "公共政策与高等教育",
+    "(site:politico.com OR site:thehill.com OR site:bostonglobe.com OR site:reuters.com OR site:apnews.com) (higher education OR universities OR university) (funding OR governance OR policy OR research OR international students)"
+  ],
+  [
+    "美国",
+    "大学机构改革",
+    "site:edu (university OR college) (merger OR closure OR restructuring OR major research partnership OR new campus OR largest gift OR transformative gift)"
   ]
 ]
