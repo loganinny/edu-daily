@@ -3,23 +3,6 @@
   "edition_date": "2026-12-21",
   "articles": [
     {
-      "title": "痛别!李圭白院士逝世",
-      "source": "ThePaper.cn",
-      "source_url": "https://www.thepaper.cn",
-      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE9kX2JvQ3ZDbFpWX3BteGtDVE1kNnE4WFJZcHM2ZHpaMUtfQ1VQeFdla0pDSTYzVDA2RG5vLWNZNHV1MnNPb2VrVmVkdG1rVEU0WWdOamJLd1p6YUNKWGVPTg?oc=5",
-      "edition_date": "2026-12-21",
-      "published": "2026-12-20 22:29",
-      "published_at": "2026-12-20T22:29:00-05:00",
-      "publication_date": "2026-12-21",
-      "region": "中国",
-      "category": "人事变动",
-      "summary": "",
-      "summary_kind": "unavailable",
-      "score": 94,
-      "reason": "国家级人才重要动向",
-      "related_sources": []
-    },
-    {
       "title": "市政工程与水处理技术专家李圭白院士逝世",
       "source": "ThePaper.cn",
       "source_url": "https://www.thepaper.cn",
@@ -33,24 +16,13 @@
       "summary": "",
       "summary_kind": "unavailable",
       "score": 94,
-      "reason": "国家级人才重要动向"
-    },
-    {
-      "title": "中国工程院院士李圭白逝世,享年95岁",
-      "source": "科学网",
-      "source_url": "https://wap.sciencenet.cn",
-      "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxONE52S0lXSXd0VENJdVBSQ2t3cmhCTlFjWWVrMi1OelcwVFBwaTFGUTJHUGlyMklTcVFMSjdHZXdtOWhiM1VsWE5zQi1mb0NwTTFpdlBXR0phSldXeTg4NHdtM1daTDB6cjBfb01mY1pQMC1sa1BhRWUxVXNDb3c1eHFR?oc=5",
-      "edition_date": "2026-12-21",
-      "published": "2026-12-20 21:25",
-      "published_at": "2026-12-20T21:25:00-05:00",
-      "publication_date": "2026-12-21",
-      "region": "中国",
-      "category": "人事变动",
-      "summary": "",
-      "summary_kind": "unavailable",
-      "score": 94,
       "reason": "国家级人才重要动向",
-      "related_sources": []
+      "related_sources": [
+        {
+          "source": "科学网",
+          "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxONE52S0lXSXd0VENJdVBSQ2t3cmhCTlFjWWVrMi1OelcwVFBwaTFGUTJHUGlyMklTcVFMSjdHZXdtOWhiM1VsWE5zQi1mb0NwTTFpdlBXR0phSldXeTg4NHdtM1daTDB6cjBfb01mY1pQMC1sa1BhRWUxVXNDb3c1eHFR?oc=5"
+        }
+      ]
     },
     {
       "title": "一天2篇Nature!吉林大学团队超导研究取得重大突破",
@@ -90,15 +62,15 @@
   "coverage": {
     "target": 30,
     "regional_target": 15,
-    "actual": 5,
-    "shortfall": 25,
+    "actual": 3,
+    "shortfall": 27,
     "met": false,
     "by_region": {
-      "中国": 5,
+      "中国": 3,
       "美国": 0
     },
     "regional_shortfall": {
-      "中国": 10,
+      "中国": 12,
       "美国": 15
     },
     "before_supplement": 5,
@@ -719,5 +691,11 @@
       }
     },
     "failed_sources": []
+  },
+  "editorial_review": {
+    "obituary_deduplication": {
+      "removed": 2,
+      "checked_at": "2026-12-21T08:44:40.456059-05:00"
+    }
   }
 }
