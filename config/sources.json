@@ -378,5 +378,225 @@
     "中国",
     "全国高教改革与教育统计",
     "(site:moe.gov.cn OR site:gov.cn OR site:eol.cn OR site:news.cn OR site:people.com.cn) (硕士研究生 OR 博士研究生 OR 高等教育 OR 高校) (招生人数 OR 发展报告 OR 学科调整 OR 培养改革 OR 科研经费 OR 国际合作)"
+  ],
+  [
+    "美国",
+    "Inside Higher Ed 高教动态",
+    "site:insidehighered.com (college OR university OR universities OR \"higher education\" OR \"student loans\" OR accreditation OR \"international students\")"
+  ],
+  [
+    "美国",
+    "Higher Ed Dive 高教动态",
+    "site:highereddive.com (college OR university OR universities OR \"higher education\" OR \"student loans\" OR accreditation OR \"international students\")"
+  ],
+  [
+    "美国",
+    "Chronicle of Higher Education 高教动态",
+    "site:chronicle.com (college OR university OR universities OR \"higher education\" OR \"student loans\" OR accreditation OR \"international students\")"
+  ],
+  [
+    "美国",
+    "EdSource 高教动态",
+    "site:edsource.org (college OR university OR universities OR \"higher education\" OR \"student loans\" OR accreditation OR \"international students\")"
+  ],
+  [
+    "美国",
+    "The Hechinger Report 高教动态",
+    "site:hechingerreport.org (college OR university OR universities OR \"higher education\" OR \"student loans\" OR accreditation OR \"international students\")"
+  ],
+  [
+    "美国",
+    "Education Week 高教动态",
+    "site:edweek.org (college OR university OR universities OR \"higher education\" OR \"student loans\" OR accreditation OR \"international students\")"
+  ],
+  [
+    "美国",
+    "American Council on Education 高教动态",
+    "site:acenet.edu (college OR university OR universities OR \"higher education\" OR \"student loans\" OR accreditation OR \"international students\")"
+  ],
+  [
+    "美国",
+    "Association of American Universities 高教动态",
+    "site:aau.edu (college OR university OR universities OR \"higher education\" OR \"student loans\" OR accreditation OR \"international students\")"
+  ],
+  [
+    "美国",
+    "NAFSA 高教动态",
+    "site:nafsa.org (college OR university OR universities OR \"higher education\" OR \"student loans\" OR accreditation OR \"international students\")"
+  ],
+  [
+    "美国",
+    "Institute of International Education 高教动态",
+    "site:iie.org (college OR university OR universities OR \"higher education\" OR \"student loans\" OR accreditation OR \"international students\")"
+  ],
+  [
+    "美国",
+    "Politico 高教动态",
+    "site:politico.com (college OR university OR universities OR \"higher education\" OR \"student loans\" OR accreditation OR \"international students\")"
+  ],
+  [
+    "美国",
+    "The Boston Globe 高教动态",
+    "site:bostonglobe.com (college OR university OR universities OR \"higher education\" OR \"student loans\" OR accreditation OR \"international students\")"
+  ],
+  [
+    "美国",
+    "The Hill 高教动态",
+    "site:thehill.com (college OR university OR universities OR \"higher education\" OR \"student loans\" OR accreditation OR \"international students\")"
+  ],
+  [
+    "美国",
+    "Reuters 高教动态",
+    "site:reuters.com (college OR university OR universities OR \"higher education\" OR \"student loans\" OR accreditation OR \"international students\")"
+  ],
+  [
+    "美国",
+    "Associated Press 高教动态",
+    "site:apnews.com (college OR university OR universities OR \"higher education\" OR \"student loans\" OR accreditation OR \"international students\")"
+  ],
+  [
+    "中国",
+    "教育部 高教动态",
+    "site:moe.gov.cn (高校 OR 大学 OR 高等教育 OR 研究生 OR 科研 OR 学位)"
+  ],
+  [
+    "中国",
+    "新华社 高教动态",
+    "site:news.cn (高校 OR 大学 OR 高等教育 OR 研究生 OR 科研 OR 学位)"
+  ],
+  [
+    "中国",
+    "人民日报 高教动态",
+    "site:people.com.cn (高校 OR 大学 OR 高等教育 OR 研究生 OR 科研 OR 学位)"
+  ],
+  [
+    "中国",
+    "光明日报 高教动态",
+    "site:gmw.cn (高校 OR 大学 OR 高等教育 OR 研究生 OR 科研 OR 学位)"
+  ],
+  [
+    "中国",
+    "中国教育在线 高教动态",
+    "site:eol.cn (高校 OR 大学 OR 高等教育 OR 研究生 OR 科研 OR 学位)"
+  ],
+  [
+    "中国",
+    "中国科学报 高教动态",
+    "site:sciencenet.cn (高校 OR 大学 OR 高等教育 OR 研究生 OR 科研 OR 学位)"
+  ],
+  [
+    "中国",
+    "科技日报 高教动态",
+    "site:stdaily.com (高校 OR 大学 OR 高等教育 OR 研究生 OR 科研 OR 学位)"
+  ],
+  [
+    "中国",
+    "澎湃 高教动态",
+    "site:thepaper.cn (高校 OR 大学 OR 高等教育 OR 研究生 OR 科研 OR 学位)"
+  ],
+  [
+    "中国",
+    "新京报 高教动态",
+    "site:bjnews.com.cn (高校 OR 大学 OR 高等教育 OR 研究生 OR 科研 OR 学位)"
+  ],
+  [
+    "美国",
+    "Princeton higher education",
+    "site:princeton.edu (\"research grant\" OR \"new research center\" OR \"new dean\" OR \"new provost\" OR \"new program\" OR \"research partnership\" OR \"international students\" OR \"faculty\" OR \"enrollment\")"
+  ],
+  [
+    "美国",
+    "Rutgers higher education",
+    "site:rutgers.edu (\"research grant\" OR \"new research center\" OR \"new dean\" OR \"new provost\" OR \"new program\" OR \"research partnership\" OR \"international students\" OR \"faculty\" OR \"enrollment\")"
+  ],
+  [
+    "美国",
+    "Columbia higher education",
+    "site:columbia.edu (\"research grant\" OR \"new research center\" OR \"new dean\" OR \"new provost\" OR \"new program\" OR \"research partnership\" OR \"international students\" OR \"faculty\" OR \"enrollment\")"
+  ],
+  [
+    "美国",
+    "Harvard higher education",
+    "site:harvard.edu (\"research grant\" OR \"new research center\" OR \"new dean\" OR \"new provost\" OR \"new program\" OR \"research partnership\" OR \"international students\" OR \"faculty\" OR \"enrollment\")"
+  ],
+  [
+    "美国",
+    "Yale higher education",
+    "site:yale.edu (\"research grant\" OR \"new research center\" OR \"new dean\" OR \"new provost\" OR \"new program\" OR \"research partnership\" OR \"international students\" OR \"faculty\" OR \"enrollment\")"
+  ],
+  [
+    "美国",
+    "Cornell higher education",
+    "site:cornell.edu (\"research grant\" OR \"new research center\" OR \"new dean\" OR \"new provost\" OR \"new program\" OR \"research partnership\" OR \"international students\" OR \"faculty\" OR \"enrollment\")"
+  ],
+  [
+    "美国",
+    "MIT higher education",
+    "site:mit.edu (\"research grant\" OR \"new research center\" OR \"new dean\" OR \"new provost\" OR \"new program\" OR \"research partnership\" OR \"international students\" OR \"faculty\" OR \"enrollment\")"
+  ],
+  [
+    "美国",
+    "University of Pennsylvania higher education",
+    "site:upenn.edu (\"research grant\" OR \"new research center\" OR \"new dean\" OR \"new provost\" OR \"new program\" OR \"research partnership\" OR \"international students\" OR \"faculty\" OR \"enrollment\")"
+  ],
+  [
+    "美国",
+    "Ohio State higher education",
+    "site:osu.edu (\"research grant\" OR \"new research center\" OR \"new dean\" OR \"new provost\" OR \"new program\" OR \"research partnership\" OR \"international students\" OR \"faculty\" OR \"enrollment\")"
+  ],
+  [
+    "美国",
+    "Case Western Reserve higher education",
+    "site:case.edu (\"research grant\" OR \"new research center\" OR \"new dean\" OR \"new provost\" OR \"new program\" OR \"research partnership\" OR \"international students\" OR \"faculty\" OR \"enrollment\")"
+  ],
+  [
+    "美国",
+    "Brown higher education",
+    "site:brown.edu (\"research grant\" OR \"new research center\" OR \"new dean\" OR \"new provost\" OR \"new program\" OR \"research partnership\" OR \"international students\" OR \"faculty\" OR \"enrollment\")"
+  ],
+  [
+    "美国",
+    "Dartmouth higher education",
+    "site:dartmouth.edu (\"research grant\" OR \"new research center\" OR \"new dean\" OR \"new provost\" OR \"new program\" OR \"research partnership\" OR \"international students\" OR \"faculty\" OR \"enrollment\")"
+  ],
+  [
+    "美国",
+    "Stanford higher education",
+    "site:stanford.edu (\"research grant\" OR \"new research center\" OR \"new dean\" OR \"new provost\" OR \"new program\" OR \"research partnership\" OR \"international students\" OR \"faculty\" OR \"enrollment\")"
+  ],
+  [
+    "美国",
+    "UC Berkeley higher education",
+    "site:berkeley.edu (\"research grant\" OR \"new research center\" OR \"new dean\" OR \"new provost\" OR \"new program\" OR \"research partnership\" OR \"international students\" OR \"faculty\" OR \"enrollment\")"
+  ],
+  [
+    "美国",
+    "U Chicago higher education",
+    "site:uchicago.edu (\"research grant\" OR \"new research center\" OR \"new dean\" OR \"new provost\" OR \"new program\" OR \"research partnership\" OR \"international students\" OR \"faculty\" OR \"enrollment\")"
+  ],
+  [
+    "美国",
+    "Duke higher education",
+    "site:duke.edu (\"research grant\" OR \"new research center\" OR \"new dean\" OR \"new provost\" OR \"new program\" OR \"research partnership\" OR \"international students\" OR \"faculty\" OR \"enrollment\")"
+  ],
+  [
+    "美国",
+    "University of Michigan higher education",
+    "site:umich.edu (\"research grant\" OR \"new research center\" OR \"new dean\" OR \"new provost\" OR \"new program\" OR \"research partnership\" OR \"international students\" OR \"faculty\" OR \"enrollment\")"
+  ],
+  [
+    "美国",
+    "Johns Hopkins higher education",
+    "site:jhu.edu (\"research grant\" OR \"new research center\" OR \"new dean\" OR \"new provost\" OR \"new program\" OR \"research partnership\" OR \"international students\" OR \"faculty\" OR \"enrollment\")"
+  ],
+  [
+    "美国",
+    "NYU higher education",
+    "site:nyu.edu (\"research grant\" OR \"new research center\" OR \"new dean\" OR \"new provost\" OR \"new program\" OR \"research partnership\" OR \"international students\" OR \"faculty\" OR \"enrollment\")"
+  ],
+  [
+    "美国",
+    "University of Pittsburgh higher education",
+    "site:pitt.edu (\"research grant\" OR \"new research center\" OR \"new dean\" OR \"new provost\" OR \"new program\" OR \"research partnership\" OR \"international students\" OR \"faculty\" OR \"enrollment\")"
   ]
 ]

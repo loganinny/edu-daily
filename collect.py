@@ -1,4 +1,5 @@
 import concurrent.futures, datetime as dt, hashlib, json, os
+from collections import Counter
 from pathlib import Path
 from zoneinfo import ZoneInfo
 from scripts.fetch import collect
@@ -80,10 +81,10 @@ def main():
     old=json.loads(p.read_text()) if p.exists() else {}
     state=dict(old.get("checkpoints",{}))
     rows=[];success=0;failures=[];region_stats={}
-    def run_batch(batch, full_day=False):
+    def run_batch(batch, full_day=False, lookback_hours=24):
         nonlocal success
         with concurrent.futures.ThreadPoolExecutor(max_workers=5) as pool:
-            futures={pool.submit(collect,s,None if full_day else cutoff_for(state,s,mode,today),now):s for s in batch}
+            futures={pool.submit(collect,s,None if full_day else cutoff_for(state,s,mode,today),now,lookback_hours):s for s in batch}
             for f in concurrent.futures.as_completed(futures):
                 s=futures[f]
                 try:
@@ -100,6 +101,9 @@ def main():
     if curated.exists():
         rows.extend(n for n in json.loads(curated.read_text()) if n.get("edition_date")==str(today) and n.get("editor_verified") and (region=="all" or n["region"]==region))
     rules=json.loads(Path("config/coverage.json").read_text())
+    if region!="all":
+        # The other language's last edition stays available until its own refresh.
+        old=dict(old,articles=[dict(n,edition_date=str(today)) if n["region"]!=region else n for n in old.get("articles",[])])
     selected,added=combine(old,rows,today,rules["regional_target"],rules["maximum_total"])
     coverage_region="all" if os.environ.get("COVERAGE_FINAL_CHECK")=="1" else region
     needed=supplement_regions(selected,rules,coverage_region)
@@ -112,17 +116,50 @@ def main():
         run_batch(supplemental,full_day=True)
         for n in rows[initial_rows:]: n["score"],n["category"],n["reason"]=classify(n)
         selected,added=combine(old,rows,today,rules["regional_target"],rules["maximum_total"])
+    # A quiet morning/weekend may have too few articles indexed in the past 24h.
+    # Only deficit regions gain an explicitly dated 72h catch-up; never relax hard exclusions.
+    catchup_regions=[r for r in (("中国","美国") if coverage_region=="all" else (coverage_region,)) if coverage_for(selected,rules)["regional_shortfall"][r]]
+    catchup=[]
+    if catchup_regions:
+        catchup=[s for s in sources+supplemental if s[0] in catchup_regions]
+        before=len(rows)
+        run_batch(catchup,full_day=True,lookback_hours=72)
+        for n in rows[before:]:
+            n["score"],n["category"],n["reason"]=classify(n)
+        # Fill only the missing regional quota, preserving the normal 24h edition.
+        candidates=merge([n for n in rows[before:] if n["score"]>=0 and edition_eligible(n,today)])
+        extras=[]
+        for r in catchup_regions:
+            missing=coverage_for(selected,rules)["regional_shortfall"][r]
+            for n in candidates:
+                if missing<=0: break
+                if n["region"]==r and not any(same_story(n,m) for m in selected+extras):
+                    n["catchup"]=True
+                    extras.append(n);missing-=1
+        selected,added=combine(old,selected+extras,today,rules["regional_target"],rules["maximum_total"])
+    # Keep auditable screening totals, not just HTTP success counts.
+    for r,stats in region_stats.items():
+        candidates={n["title"]:n for n in rows if n["region"]==r}
+        stats["unique_titles"]=len(candidates)
+        stats["eligible_titles"]=sum(n["score"]>=0 for n in candidates.values())
+        stats["rejections"]=dict(Counter(n["reason"] for n in candidates.values() if n["score"]<0))
+        print("Screening:",r,json.dumps(stats,ensure_ascii=False))
+        rejected=[n for n in candidates.values() if n["score"]<0 and n["reason"]=="与核心选题不符"]
+        print("Rejected sample:",r,json.dumps([{"title":n["title"],"source":n["source"]} for n in rejected[:35]],ensure_ascii=False))
     if not success: raise SystemExit("All feeds failed; preserving existing edition")
     if not selected and old.get("articles") and old.get("edition_date")!=str(today):
         raise SystemExit("No eligible current-day articles; preserving previous edition")
     coverage=coverage_for(selected,rules)
-    coverage.update({"before_supplement":initial_count,"supplemental_queries":len(supplemental),"supplemented_regions":needed})
+    coverage.update({"before_supplement":initial_count,"supplemental_queries":len(supplemental),"supplemented_regions":needed,"lookback_hours":24,"catchup_regions":catchup_regions,"catchup_hours":72 if catchup else 0})
     if coverage["shortfall"]: print("::warning::Daily coverage below target after supplemental search:",coverage["shortfall"])
-    result={"updated":dt.datetime.now(TZ).strftime("%Y-%m-%d %H:%M ET"),"edition_date":str(today),"articles":selected,"coverage":coverage,"checkpoints":state,"last_collection":{"mode":mode,"profile":"core" if quick else "full","region":region,"request_id":os.environ.get("REQUEST_ID",""),"started_at":now.isoformat(),"added":added,"succeeded":success,"total":len(sources)+len(supplemental),"candidates":len(rows),"eligible":sum(n["score"]>=0 for n in rows),"region_stats":region_stats,"failed_sources":failures}}
+    regional_updates=dict(old.get("regional_updates",{}))
+    for r in region_stats:
+        regional_updates[r]={"updated":now.isoformat(),"count":sum(n["region"]==r for n in selected),"target":rules["regional_target"],"met":sum(n["region"]==r for n in selected)>=rules["regional_target"]}
+    result={"regional_updates":regional_updates,"updated":dt.datetime.now(TZ).strftime("%Y-%m-%d %H:%M ET"),"edition_date":str(today),"articles":selected,"coverage":coverage,"checkpoints":state,"last_collection":{"mode":mode,"profile":"core" if quick else "full","region":region,"request_id":os.environ.get("REQUEST_ID",""),"started_at":now.isoformat(),"added":added,"succeeded":success,"total":len(sources)+len(supplemental)+len(catchup),"candidates":len(rows),"eligible":sum(n["score"]>=0 for n in rows),"region_stats":region_stats,"failed_sources":failures}}
     tmp=p.with_suffix(".tmp")
     tmp.write_text(json.dumps(result,ensure_ascii=False,indent=2))
     tmp.replace(p)
-    print("Mode:",mode,"Successful feeds:",success,"/",len(sources)+len(supplemental),"New:",added,"Selected:",len(selected))
+    print("Mode:",mode,"Successful feeds:",success,"/",len(sources)+len(supplemental)+len(catchup),"New:",added,"Selected:",len(selected))
 
 if __name__=="__main__":
     main()

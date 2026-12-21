@@ -26,3 +26,14 @@ class TestCollectionModes(unittest.TestCase):
         rows,added=combine({"articles":[n,yesterday]},[n.copy(),cn],self.now.date())
         self.assertEqual(len(rows),2)
         self.assertEqual(added,1)
+
+    def test_previous_evening_and_china_next_local_day(self):
+        now=dt.datetime(2026,12,21,8,0,tzinfo=TZ)
+        rss=b'<rss><channel><item><title>Federal university grant</title><pubDate>Sun, 20 Dec 2026 22:00:00 GMT</pubDate><link>https://example.edu/previous</link></item><item><title>Earlier research report</title><pubDate>Fri, 18 Dec 2026 20:00:00 GMT</pubDate><link>https://example.edu/friday</link></item></channel></rss>'
+        with patch("scripts.fetch.urllib.request.urlopen",side_effect=lambda *a,**k:BytesIO(rss)):
+            self.assertEqual(len(collect(self.source,None,now)),1)
+            self.assertEqual(len(collect(self.source,None,now,72)),2)
+        now=dt.datetime(2026,12,21,19,0,tzinfo=TZ)
+        rss=b'<rss><channel><item><title>University policy announcement</title><pubDate>Mon, 21 Dec 2026 22:00:00 GMT</pubDate><link>https://example.edu/china</link></item></channel></rss>'
+        with patch("scripts.fetch.urllib.request.urlopen",side_effect=lambda *a,**k:BytesIO(rss)):
+            self.assertEqual(collect(("中国","Test","https://example.edu/rss"),None,now)[0]["publication_date"],"2026-12-22")

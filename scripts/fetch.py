@@ -16,13 +16,13 @@ def read_feed(req):
             time.sleep(1.5*(2**attempt)+random.random())
     raise RuntimeError("feed retry exhausted")
 
-def collect(s, since=None, until=None):
+def collect(s, since=None, until=None, lookback_hours=24):
     until=until or dt.datetime.now(tz)
     today=until.astimezone(tz).date()
     region,source,q=s
     en=region=="美国"
     local_tz=tz if en else ZoneInfo("Asia/Shanghai")
-    args={"q":q+(" -sports -athletics -football -basketball -NCAA -playoffs" if en else "")+" when:2d","hl":"en-US" if en else "zh-CN","gl":"US" if en else "CN","ceid":"US:en" if en else "CN:zh-Hans"}
+    args={"q":q+(" -sports -athletics -football -basketball -NCAA -playoffs" if en else "")+(" when:4d" if lookback_hours>24 else " when:2d"),"hl":"en-US" if en else "zh-CN","gl":"US" if en else "CN","ceid":"US:en" if en else "CN:zh-Hans"}
     direct=q.startswith("https://")
     url=q if direct else "https://news.google.com/rss/search?"+urllib.parse.urlencode(args)
     req=urllib.request.Request(url,headers={"User-Agent":"Mozilla/5.0"})
@@ -34,7 +34,7 @@ def collect(s, since=None, until=None):
         domain=urllib.parse.urlsplit(url).hostname
         print("Direct feed fallback:",source,str(exc)[:100])
         query="site:"+domain+" (president OR provost OR chancellor OR research OR breakthrough OR award OR policy)" if en else "site:"+domain+" (校长 OR 院士 OR 重大 OR 突破 OR 政策)"
-        return collect((region,source,query),since,until)
+        return collect((region,source,query),since,until,lookback_hours)
     out=[]
     for item in root.findall(".//item")+root.findall(".//{http://www.w3.org/2005/Atom}entry"):
         atom="{http://www.w3.org/2005/Atom}"
@@ -45,7 +45,7 @@ def collect(s, since=None, until=None):
             if pub.tzinfo is None: continue
             pub=pub.astimezone(tz)
         except Exception: continue
-        if pub.astimezone(local_tz).date()!=today or pub>until or (since is not None and pub<=since): continue
+        if pub < until - dt.timedelta(hours=lookback_hours) or pub>until or (since is not None and pub<=since): continue
         title=item.findtext("title") or item.findtext(atom+"title") or ""
         publisher=source if direct else item.findtext("source")
         if not publisher: continue
@@ -61,5 +61,5 @@ def collect(s, since=None, until=None):
         personnel=bool(re.search(r"appoint|named president|provost|chancellor|任命|履新|校长|院长",title,re.I))
         policy=bool(re.search(r"policy|regulation|legislation|federal funding|政策|教育部|规定|条例",title,re.I))
         score=3*personnel+3*policy+2*bool(re.search(r"research|funding|award|科研|院士|重大|突破",title,re.I))
-        out.append(dict(title=title,source=publisher,source_url=source_url,url=link,edition_date=str(today),published=pub.strftime("%Y-%m-%d %H:%M"),published_at=pub.isoformat(),publication_date=pub.astimezone(local_tz).date().isoformat(),region=region,category="人事变动" if personnel else "教育政策" if policy else "教育要闻",summary=summary,summary_kind="source_excerpt" if summary else "unavailable",score=score))
+        out.append(dict(title=title,source=publisher,source_url=source_url,url=link,edition_date=str(today),published=pub.strftime("%Y-%m-%d %H:%M"),published_at=pub.isoformat(),publication_date=pub.astimezone(local_tz).date().isoformat(),region=region,lookback_hours=lookback_hours,category="人事变动" if personnel else "教育政策" if policy else "教育要闻",summary=summary,summary_kind="source_excerpt" if summary else "unavailable",score=score))
     return out
