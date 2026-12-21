@@ -488,5 +488,74 @@
     "editor_verified": true,
     "reason": "编辑补采：公开报道，保留刊发日期",
     "catchup": true
+  },
+  {
+    "region": "中国",
+    "category": "教育要闻",
+    "title": "厦门大学人工智能学院成立大会举行",
+    "source": "厦门大学",
+    "url": "https://news.xmu.edu.cn/info/1003/544352.htm",
+    "source_url": "https://news.xmu.edu.cn",
+    "published": "2026-12-20",
+    "publication_date": "2026-12-20",
+    "edition_date": "2026-12-21",
+    "summary": "厦门大学12月19日成立人工智能学院，优化学科布局，探索人工智能与优势学科交叉融合。",
+    "score": 87,
+    "editor_verified": true,
+    "reason": "编辑补采：公开来源核验",
+    "catchup": false
+  },
+  {
+    "region": "中国",
+    "category": "科研与学术",
+    "title": "我院在Nature、Science系列期刊发表多项重要研究成果",
+    "source": "南京中医药大学",
+    "url": "https://huli.njucm.edu.cn/2026/1218/c5219a175000/page.htm",
+    "source_url": "https://huli.njucm.edu.cn",
+    "published": "2026-12-20",
+    "publication_date": "2026-12-20",
+    "edition_date": "2026-12-21",
+    "summary": "护理学院团队发表认知障碍智能评估、认知衰老及神经精神疾病机制等方向的研究成果，推动医工交叉。",
+    "score": 79,
+    "editor_verified": true,
+    "reason": "编辑补采：公开来源核验",
+    "catchup": false
+  },
+  {
+    "region": "中国",
+    "category": "科研与学术",
+    "title": "两部公共安全蓝皮书在山东科技大学发布",
+    "source": "科技日报",
+    "url": "https://www.stdaily.com/web/gdxw/2026-12/20/content_633259.html",
+    "source_url": "https://www.stdaily.com",
+    "published": "2026-12-20",
+    "publication_date": "2026-12-20",
+    "edition_date": "2026-12-21",
+    "summary": "国家级新区及城市公共安全治理两部年度研究报告在山东科技大学发布，聚焦安全应急智库和城市治理。",
+    "score": 80,
+    "editor_verified": true,
+    "reason": "编辑补采：公开来源核验",
+    "catchup": false
+  },
+  {
+    "region": "中国",
+    "category": "科研与学术",
+    "title": "一天2篇Nature！吉林大学团队超导研究取得重大突破",
+    "source": "吉林大学新闻中心",
+    "url": "https://news.jlu.edu.cn/info/1211/62475.htm",
+    "source_url": "https://news.jlu.edu.cn",
+    "published": "2026-12-21",
+    "publication_date": "2026-12-21",
+    "edition_date": "2026-12-21",
+    "summary": "吉林大学两个团队的高温超导研究同期发表于Nature；相关实验在超高压条件下获得接近零摄氏度的超导转变结果。",
+    "score": 89,
+    "editor_verified": true,
+    "reason": "编辑核验：12月21日校方报道；12月17日研究发表",
+    "related_sources": [
+      {
+        "source": "吉林大学转载MIT科技评论",
+        "url": "https://news.jlu.edu.cn/info/1211/62474.htm"
+      }
+    ]
   }
 ]

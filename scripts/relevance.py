@@ -30,7 +30,7 @@ def hard_exclusion(n):
     # even when a source is reputable; these are not news.
     if re.search(r"\b(?:job with|job listing|job opening|job posting|faculty position|open[- ]rank|tenure[- ]track|adjunct faculty|apply now|career opportunities|assistant director of|director of interprofessional|employment opportunities|EJ\d{6,}|ERIC number)\b",t,re.I) or re.search(r"jobs\.|careers\.|eric\.ed\.gov",host(n),re.I) or re.search(r"/(?:jobs?|careers|employment|vacancies)/",urlsplit(u).path,re.I):
         return "招聘或文献数据库"
-    if re.fullmatch(r"\s*(?:International Students?|Admissions?|Faculty|Research|Research Results|Study Abroad|Student Services|International Education|研究成果|科研成果|[^，。！？]{2,30}国际合作(?:与)?交流处)[\s.!。]*",t,re.I):
+    if re.fullmatch(r"\s*(?:International Students?|Admissions?|Faculty|Research|Research Results|Study Abroad|Student Services|International Education|研究成果|科研成果|院士增选|院士名单|[^，。！？]{2,30}国际合作(?:与)?交流处)[\s.!。]*",t,re.I):
         return "栏目或静态页面"
     if n.get("region")=="美国" and (re.search(SPORTS_TITLE,t,re.I) or re.search(r"\bThe Athletic\b|\bESPN\b|Sports Illustrated",s,re.I) or re.search(r"/(?:sports|athletics)/",urlsplit(u).path,re.I)):
         return "体育赛事、体育产业或体育治理，不属于核心高教选题"
@@ -65,7 +65,7 @@ def classify(n):
         # Secondary tier: concrete sector developments, not generic campus promotion.
         if is_trusted and re.search(r"高等教育|高校|大学|研究生|博士生|留学生|学位",alltext) and re.search(r"招生计划|博士招生|研究生招生|学位授权|学科专业|师资队伍|学费调整|教育经费|科研经费|国际学生|国际合作|联合培养|合作办学|人才培养改革|人才引进|就业报告|新增专业|撤销专业|课程改革|办学许可|办学资格",t) and re.search(r"发布|公布|调整|改革|获批|启动|新增|撤销|签署|建立|实施|扩大|减少|报告|数据|计划|政策|提升|推动|合作|招生|成立",t):
             return result(76,"教育要闻","高教制度、人才培养或国际合作新进展")
-        if is_trusted and any(school in alltext for school in cn_schools) and re.search(r"Nature|Science|Cell|柳叶刀|顶刊|研究成果|科研成果|科研团队|研究团队",alltext,re.I) and re.search(r"发表|发现|揭示|研发|研制|突破|成果|提出|实现",t):
+        if is_trusted and any(school in alltext for school in cn_schools) and re.search(r"Nature|Science|Cell|柳叶刀|顶刊|研究成果|科研成果|院士增选|院士名单|科研团队|研究团队",alltext,re.I) and re.search(r"发表|发现|揭示|研发|研制|突破|成果|提出|实现",t):
             return result(77,"科研与学术","重点高校实质性科研成果")
         return result(-1,"","与核心选题不符")
     if re.search(r"\b(?:European|UK|British|Canadian|Australian|New Zealand|Irish|German|French|India|Indian) (?:research funding|universit(?:y|ies)|higher education|colleges|student visas?)\b",t,re.I) and not re.search(r"\b(?:US|U\.S\.|United States|American)\b",t):
