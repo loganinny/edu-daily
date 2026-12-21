@@ -19,10 +19,15 @@ class QualityTests(unittest.TestCase):
         ("Harvard University names new provost","Harvard University","美国","","https://harvard.edu/news")]:
             self.assertGreaterEqual(classify(dict(title=title,source=source,summary=summary,source_url=url,region=region))[0],80,title)
     def test_china_local_date(self):
-        xml=b'<rss><channel><item><title>Research</title><pubDate>Fri, 18 Dec 2026 01:00:00 GMT</pubDate><link>https://example.edu.cn/1</link></item></channel></rss>'
+        xml=b'<rss><channel><item><title>New research on university education</title><pubDate>Fri, 18 Dec 2026 01:00:00 GMT</pubDate><link>https://example.edu.cn/1</link></item></channel></rss>'
         now=dt.datetime(2026,12,18,10,tzinfo=tz)
         with patch("scripts.fetch.urllib.request.urlopen",side_effect=lambda *a,**k:BytesIO(xml)):
             results=collect(("中国","Test","https://example.edu.cn/rss"),None,now)
             self.assertEqual(len(results),1)
             self.assertEqual(results[0]["edition_date"],"2026-12-18")
             self.assertEqual(results[0]["published"],"2026-12-17 20:00")
+    def test_reject_quota_padding(self):
+        for title in ["International Students", "Director of Interprofessional and Community Education - Faculty - Open Rank", "Adjunct Faculty - Public Policy and Urban Affairs - Oakland, CA job with Northeastern University | 38080998", "EJ1525503 - A Study on the Effectiveness of Music Literacy Training", "Faculty position, Infectious Diseases - Open Rank Clinician-Scientist Faculty"]:
+            self.assertLess(classify(dict(title=title,source="Inside Higher Ed",source_url="https://insidehighered.com",region="美国"))[0],0,title)
+        for title in ["研究成果","首都医科大学国际合作交流处","南京理工大学圆满完成2027年全国硕士研究生招生考试考点工作","国际合作与交流处举办青海师范大学留学生工作会议"]:
+            self.assertLess(classify(dict(title=title,source="中国教育在线",source_url="https://eol.cn",region="中国"))[0],0,title)

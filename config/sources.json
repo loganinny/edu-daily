@@ -598,5 +598,90 @@
     "美国",
     "University of Pittsburgh higher education",
     "site:pitt.edu (\"research grant\" OR \"new research center\" OR \"new dean\" OR \"new provost\" OR \"new program\" OR \"research partnership\" OR \"international students\" OR \"faculty\" OR \"enrollment\")"
+  ],
+  [
+    "美国",
+    "MIT News 科研及重大校务",
+    "site:news.mit.edu (researchers OR scientists OR discovery OR faculty OR policy OR grant OR funding OR academic OR international)"
+  ],
+  [
+    "美国",
+    "Harvard Gazette 科研及重大校务",
+    "site:news.harvard.edu (researchers OR scientists OR discovery OR faculty OR policy OR grant OR funding OR academic OR international)"
+  ],
+  [
+    "美国",
+    "Yale News 科研及重大校务",
+    "site:news.yale.edu (researchers OR scientists OR discovery OR faculty OR policy OR grant OR funding OR academic OR international)"
+  ],
+  [
+    "美国",
+    "Cornell Chronicle 科研及重大校务",
+    "site:news.cornell.edu (researchers OR scientists OR discovery OR faculty OR policy OR grant OR funding OR academic OR international)"
+  ],
+  [
+    "美国",
+    "Princeton University 科研及重大校务",
+    "site:princeton.edu (researchers OR scientists OR discovery OR faculty OR policy OR grant OR funding OR academic OR international)"
+  ],
+  [
+    "美国",
+    "Stanford Report 科研及重大校务",
+    "site:news.stanford.edu (researchers OR scientists OR discovery OR faculty OR policy OR grant OR funding OR academic OR international)"
+  ],
+  [
+    "美国",
+    "Columbia News 科研及重大校务",
+    "site:news.columbia.edu (researchers OR scientists OR discovery OR faculty OR policy OR grant OR funding OR academic OR international)"
+  ],
+  [
+    "美国",
+    "Rutgers Today 科研及重大校务",
+    "site:rutgers.edu (researchers OR scientists OR discovery OR faculty OR policy OR grant OR funding OR academic OR international)"
+  ],
+  [
+    "美国",
+    "Ohio State News 科研及重大校务",
+    "site:news.osu.edu (researchers OR scientists OR discovery OR faculty OR policy OR grant OR funding OR academic OR international)"
+  ],
+  [
+    "美国",
+    "Penn Today 科研及重大校务",
+    "site:penntoday.upenn.edu (researchers OR scientists OR discovery OR faculty OR policy OR grant OR funding OR academic OR international)"
+  ],
+  [
+    "美国",
+    "Brown News 科研及重大校务",
+    "site:brown.edu (researchers OR scientists OR discovery OR faculty OR policy OR grant OR funding OR academic OR international)"
+  ],
+  [
+    "美国",
+    "Dartmouth 科研及重大校务",
+    "site:home.dartmouth.edu (researchers OR scientists OR discovery OR faculty OR policy OR grant OR funding OR academic OR international)"
+  ],
+  [
+    "美国",
+    "Berkeley News 科研及重大校务",
+    "site:news.berkeley.edu (researchers OR scientists OR discovery OR faculty OR policy OR grant OR funding OR academic OR international)"
+  ],
+  [
+    "美国",
+    "Duke Today 科研及重大校务",
+    "site:today.duke.edu (researchers OR scientists OR discovery OR faculty OR policy OR grant OR funding OR academic OR international)"
+  ],
+  [
+    "美国",
+    "UChicago News 科研及重大校务",
+    "site:news.uchicago.edu (researchers OR scientists OR discovery OR faculty OR policy OR grant OR funding OR academic OR international)"
+  ],
+  [
+    "美国",
+    "Johns Hopkins Hub 科研及重大校务",
+    "site:hub.jhu.edu (researchers OR scientists OR discovery OR faculty OR policy OR grant OR funding OR academic OR international)"
+  ],
+  [
+    "美国",
+    "University of Michigan News 科研及重大校务",
+    "site:news.umich.edu (researchers OR scientists OR discovery OR faculty OR policy OR grant OR funding OR academic OR international)"
   ]
 ]

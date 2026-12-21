@@ -26,9 +26,16 @@ def result(score,category,reason):return score,category,reason
 SPORTS_TITLE=r"\b(?:sports?|athletics?|athletes?|NCAA|NIL|football|basketball|baseball|softball|soccer|hockey|volleyball|tennis|lacrosse|wrestling|swimming|playoffs?|bowl game|game recap|coaches?|coaching|recruiting class|touchdown|scoreboard|quarterback|championship|CFP)\b"
 def hard_exclusion(n):
     t=n.get("title","");s=n.get("source","");u=n.get("url","")
+    # Search indexes return job advertisements, databases and evergreen landing pages
+    # even when a source is reputable; these are not news.
+    if re.search(r"\b(?:job with|job listing|job opening|job posting|faculty position|open[- ]rank|tenure[- ]track|adjunct faculty|apply now|career opportunities|assistant director of|director of interprofessional|employment opportunities|EJ\d{6,}|ERIC number)\b",t,re.I) or re.search(r"jobs\.|careers\.|eric\.ed\.gov",host(n),re.I) or re.search(r"/(?:jobs?|careers|employment|vacancies)/",urlsplit(u).path,re.I):
+        return "招聘或文献数据库"
+    if re.fullmatch(r"\s*(?:International Students?|Admissions?|Faculty|Research|Research Results|Study Abroad|Student Services|International Education|研究成果|科研成果|[^，。！？]{2,30}国际合作(?:与)?交流处)[\s.!。]*",t,re.I):
+        return "栏目或静态页面"
     if n.get("region")=="美国" and (re.search(SPORTS_TITLE,t,re.I) or re.search(r"\bThe Athletic\b|\bESPN\b|Sports Illustrated",s,re.I) or re.search(r"/(?:sports|athletics)/",urlsplit(u).path,re.I)):
         return "体育赛事、体育产业或体育治理，不属于核心高教选题"
     if n.get("region")=="中国":
+        if re.search(r"考点工作|考试现场|初试顺利结束|全力保障.*考试|考生参加.*招生考试|口语强化培训班|留学生工作会议|开班式|考试服务|考试保障",t):return "例行校园考务或培训"
         if re.search(r"体育赛事|体育竞技|篮球|足球|田径赛|运动会|体育联赛|体育比赛",t):return "体育活动"
         if re.search(r"中国知网|CNKI|全球前2%|全球前百分之二",t,re.I) and re.search(r"高被引|科学家|学者",t):return "非科睿唯安高被引榜单"
         if re.search(r"传达学习|专题学习|集体学习|学习贯彻|学习研讨|师生热议|热烈反响",t) and re.search(r"党委|党支部|党总支|师生|学院|高校|大学|学生工作部",t):return "校内学习或传达活动"
@@ -61,6 +68,8 @@ def classify(n):
         if is_trusted and any(school in alltext for school in cn_schools) and re.search(r"Nature|Science|Cell|柳叶刀|顶刊|研究成果|科研成果|科研团队|研究团队",alltext,re.I) and re.search(r"发表|发现|揭示|研发|研制|突破|成果|提出|实现",t):
             return result(77,"科研与学术","重点高校实质性科研成果")
         return result(-1,"","与核心选题不符")
+    if re.search(r"\b(?:European|UK|British|Canadian|Australian|New Zealand|Irish|German|French|India|Indian) (?:research funding|universit(?:y|ies)|higher education|colleges|student visas?)\b",t,re.I) and not re.search(r"\b(?:US|U\.S\.|United States|American)\b",t):
+        return result(-1,"","非美国高等教育动态")
     if re.search(r"obituary|in memoriam|class president|student government|police department|law enforcement|chief development officer|real estate|construction firm|president emeritus|president of (?:the )?.*(?:society|association|club|company|foundation)|presidential search committee|commencement (?:speaker|address)",t,re.I):return result(-1,"","非校级人事或例行消息")
     if re.search(r"Nobel Prize|Fields Medal|Turing Award|Lasker Award|Wolf Prize|Breakthrough Prize|National Medal of Science|National Medal of Technology",t,re.I) and re.search(r"win|award|receiv|honor|announc|laureate|recipient",t,re.I):return result(100,"科研与学术","国际重大奖项")
     gov=re.search(r"White House|Trump|U\.S\. President|US President|Department of Education|Education Secretary|Secretary of Education|Deputy Secretary of Education|Under Secretary of Education|Education Department|Congress|Supreme Court|federal court|appeals court|appeals judge|court of appeals|federal judge|Senate|House of Representatives",alltext,re.I)
@@ -88,9 +97,11 @@ def classify(n):
         return result(82,"科研与学术","重点高校重要科研论文、项目或平台")
     # Secondary editorial tier for concrete higher-ed developments.
     # Require trusted source plus sector and event evidence, never a quota-only admission.
-    if is_trusted and edu and re.search(r"\b(?:enrollment|admissions|tuition|student debt|student loans?|financial aid|accreditation|faculty|tenure|academic freedom|research funding|research grants?|international students?|student visas?|graduate education|doctoral education|higher education|college access|campus safety)\b",t,re.I) and re.search(r"\b(?:new|change[sd]?|launch(?:es|ed)?|expand(?:s|ed)?|cut[s]?|raise[sd]?|drop[s]?|declin\w*|rise[sn]?|increase[sd]?|decrease[sd]?|fund\w*|reform\w*|report\w*|survey\w*|study|data|rule\w*|regulat\w*|policy|law|bill|court|ruling|lawsuit|ban\w*|halt\w*|restor\w*|budget|decision|vote|approv\w*|announc\w*|strike|union|layoff\w*|freeze|close[sd]?|open[sd]?|merg\w*|restrict\w*|overhaul|challenge\w*)\b",t,re.I):
+    if is_trusted and edu and re.search(r"\b(?:enrollment|admissions|tuition|student debt|student loans?|financial aid|accreditation|faculty|tenure|academic freedom|research funding|research grants?|international students?|student visas?|graduate education|doctoral education|higher education|college access|campus safety)\b",t,re.I) and re.search(r"\b(?:change[sd]?|launch(?:es|ed)?|expand(?:s|ed)?|cut[s]?|raise[sd]?|drop[s]?|declin\w*|rise[sn]?|increase[sd]?|decrease[sd]?|fund\w*|reform\w*|report\w*|survey\w*|study|data|rule\w*|regulat\w*|policy|law|bill|court|ruling|lawsuit|ban\w*|halt\w*|restor\w*|budget|decision|vote|approv\w*|announc\w*|strike|union|layoff\w*|freeze|close[sd]?|open[sd]?|merg\w*|restrict\w*|overhaul|challenge\w*)\b",t,re.I):
         return result(76,"教育政策" if gov or re.search(r"\b(?:law|rule|policy|court|legislation|regulation)\b",t,re.I) else "教育要闻","高等教育制度、经费、招生或学术治理新进展")
     if is_trusted and school_match(alltext) and re.search(r"\b(?:university|college|provost|faculty|researchers?|scientists?)\b",alltext,re.I) and re.search(r"\b(?:new (?:research|academic|doctoral|graduate|degree) (?:center|program|institute)|research partnership|international partnership|research grant|million grant|million gift|research institute|academic partnership|research collaboration|new dean|named dean|appoints dean|dean appointed|new provost|new president)\b",t,re.I):
         return result(77,"人事变动" if re.search(r"dean|provost|president",t,re.I) else "教育要闻","重点高校院级人事或实质性教育科研合作")
+    if is_trusted and h.endswith(".edu") and school_match(alltext) and re.search(r"\b(?:researchers?|scientists?|study|research|engineers?|physicists?|new discovery)\b",t,re.I) and re.search(r"\b(?:discover\w*|finds?|identified?|develop\w*|reveal\w*|demonstrat\w*|uncover\w*|publish\w*|explain\w*|award\w*|receive\w*|establish\w*|launch\w*|map\w*)\b",t,re.I):
+        return result(75,"科研与学术","重点高校实质性科研发现")
     return result(-1,"","与核心选题不符")
 def editorial(n):return classify(n)[0]
