@@ -142,17 +142,17 @@
   [
     "美国",
     "Yale News",
-    "https://news.yale.edu/rss.xml"
+    "https://news.yale.edu/news-rss"
   ],
   [
     "美国",
     "Cornell Chronicle",
-    "https://news.cornell.edu/rss"
+    "https://news.cornell.edu/"
   ],
   [
     "美国",
     "Princeton University",
-    "https://www.princeton.edu/news/rss.xml"
+    "https://www.princeton.edu/news"
   ],
   [
     "美国",
@@ -683,5 +683,35 @@
     "美国",
     "University of Michigan News 科研及重大校务",
     "site:news.umich.edu (researchers OR scientists OR discovery OR faculty OR policy OR grant OR funding OR academic OR international)"
+  ],
+  [
+    "美国",
+    "Harvard Medical School",
+    "https://hms.harvard.edu/news/search"
+  ],
+  [
+    "美国",
+    "Brown University",
+    "https://www.brown.edu/news"
+  ],
+  [
+    "美国",
+    "Columbia News",
+    "https://news.columbia.edu/content/all-news"
+  ],
+  [
+    "美国",
+    "Dartmouth News",
+    "https://home.dartmouth.edu/news"
+  ],
+  [
+    "美国",
+    "Penn Today",
+    "https://penntoday.upenn.edu/"
+  ],
+  [
+    "美国",
+    "UC Berkeley Haas",
+    "https://newsroom.haas.berkeley.edu/feed/"
   ]
 ]

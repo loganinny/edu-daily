@@ -20,7 +20,7 @@ class QualityTests(unittest.TestCase):
             self.assertGreaterEqual(classify(dict(title=title,source=source,summary=summary,source_url=url,region=region))[0],80,title)
     def test_china_local_date(self):
         xml=b'<rss><channel><item><title>New research on university education</title><pubDate>Fri, 18 Dec 2026 01:00:00 GMT</pubDate><link>https://example.edu.cn/1</link></item></channel></rss>'
-        now=dt.datetime(2026,12,18,10,tzinfo=tz)
+        now=dt.datetime(2026,12,19,10,tzinfo=tz)
         with patch("scripts.fetch.urllib.request.urlopen",side_effect=lambda *a,**k:BytesIO(xml)):
             results=collect(("中国","Test","https://example.edu.cn/rss"),None,now)
             self.assertEqual(len(results),1)

@@ -67,6 +67,12 @@ def event_key(n):
     if re.search(r"超导.*单光子|单光子.*超导",text) and re.search(r"探测|计数",text):return "superconducting-single-photon-detection"
     return ""
 def same_story(a,b):
+    if a.get("research_doi") and a["research_doi"] == b.get("research_doi"):
+        return True
+    for one, other in ((a, b), (b, a)):
+        if other.get("url") and any(canonical(link.get("url")) == canonical(other["url"])
+                                    for link in one.get("related_sources", [])):
+            return True
     pa,pb=obituary_person(a),obituary_person(b)
     url=canonical(a.get("url"))
     if url and url==canonical(b.get("url")):return True

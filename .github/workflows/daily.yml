@@ -9,7 +9,7 @@ on:
         options: [all, '美国', '中国']
         default: all
       mode:
-        description: Full day or incremental since last successful collection
+        description: Recheck the previous publication day or add newly indexed reports
         type: choice
         options: [full, incremental]
         default: full
@@ -23,6 +23,8 @@ on:
   # UTC alternatives cover Eastern standard/daylight time. The ET guard below
   # selects the intended local hour; backup runs retry only when coverage is short.
   schedule:
+    - cron: '12 4 * * *'
+    - cron: '12 5 * * *'
     - cron: '0 0 * * *'
     - cron: '0 1 * * *'
     - cron: '0 2 * * *'
@@ -66,10 +68,11 @@ jobs:
             UTC_HOUR=$(echo "$CRON" | cut -d' ' -f2)
             HOUR=$(python -c 'import datetime as d,sys; from zoneinfo import ZoneInfo; print(d.datetime.now(d.timezone.utc).replace(hour=int(sys.argv[1]),minute=0).astimezone(ZoneInfo("America/New_York")).strftime("%H"))' "$UTC_HOUR")
           fi
-          if [ "$EVENT" != schedule ] || [[ "$HOUR" =~ ^(08|09|10|19|20|21)$ ]]; then
+          if [ "$EVENT" != schedule ] || [[ "$HOUR" =~ ^(00|08|09|10|19|20|21)$ ]]; then
             export COLLECT_REGION="$REQUEST_REGION"
             if [ "$EVENT" = schedule ]; then
               case "$HOUR" in
+                00) export COLLECT_REGION=all; export COLLECT_MODE=full ;;
                 08|09|10) export COLLECT_REGION='美国'; export COLLECT_MODE=full ;;
                 19|20|21) export COLLECT_REGION='中国'; export COLLECT_MODE=full ;;
               esac

@@ -1,0 +1,438 @@
+{
+  "ranking": "2027 U.S. News National Universities, ranks 1–100 including ties",
+  "reference": "https://poetsandquantsforundergrads.com/news/u-s-news-best-colleges-ranking-2027-mit-ends-princetons-long-run-at-the-top/2/",
+  "universities": {
+    "Massachusetts Institute of Technology": [
+      "mit.edu",
+      "麻省理工学院"
+    ],
+    "Princeton University": [
+      "princeton.edu",
+      "普林斯顿大学"
+    ],
+    "Harvard University": [
+      "harvard.edu",
+      "哈佛大学"
+    ],
+    "Yale University": [
+      "yale.edu",
+      "耶鲁大学"
+    ],
+    "Stanford University": [
+      "stanford.edu",
+      "斯坦福大学"
+    ],
+    "California Institute of Technology": [
+      "caltech.edu",
+      "加州理工学院"
+    ],
+    "University of Pennsylvania": [
+      "upenn.edu",
+      "宾夕法尼亚大学"
+    ],
+    "Duke University": [
+      "duke.edu",
+      "杜克大学"
+    ],
+    "University of Chicago": [
+      "uchicago.edu",
+      "芝加哥大学"
+    ],
+    "Northwestern University": [
+      "northwestern.edu",
+      "西北大学"
+    ],
+    "Johns Hopkins University": [
+      "jhu.edu",
+      "约翰斯·霍普金斯大学"
+    ],
+    "Columbia University": [
+      "columbia.edu",
+      "哥伦比亚大学"
+    ],
+    "Dartmouth College": [
+      "dartmouth.edu",
+      "达特茅斯学院"
+    ],
+    "Cornell University": [
+      "cornell.edu",
+      "康奈尔大学"
+    ],
+    "Carnegie Mellon University": [
+      "cmu.edu",
+      "卡内基梅隆大学"
+    ],
+    "Rice University": [
+      "rice.edu",
+      "莱斯大学"
+    ],
+    "Vanderbilt University": [
+      "vanderbilt.edu",
+      "范德堡大学"
+    ],
+    "Brown University": [
+      "brown.edu",
+      "布朗大学"
+    ],
+    "Washington University in St. Louis": [
+      "washu.edu,wustl.edu",
+      "圣路易斯华盛顿大学"
+    ],
+    "University of Notre Dame": [
+      "nd.edu",
+      "圣母大学"
+    ],
+    "University of California Berkeley": [
+      "berkeley.edu",
+      "加州大学伯克利分校"
+    ],
+    "University of California Los Angeles": [
+      "ucla.edu",
+      "加州大学洛杉矶分校"
+    ],
+    "Georgetown University": [
+      "georgetown.edu",
+      "乔治城大学"
+    ],
+    "Emory University": [
+      "emory.edu",
+      "埃默里大学"
+    ],
+    "University of Michigan Ann Arbor": [
+      "umich.edu",
+      "密歇根大学安娜堡分校"
+    ],
+    "University of Virginia": [
+      "virginia.edu",
+      "弗吉尼亚大学"
+    ],
+    "University of Southern California": [
+      "usc.edu",
+      "南加州大学"
+    ],
+    "University of North Carolina at Chapel Hill": [
+      "unc.edu",
+      "北卡罗来纳大学教堂山分校"
+    ],
+    "Georgia Institute of Technology": [
+      "gatech.edu",
+      "佐治亚理工学院"
+    ],
+    "University of California San Diego": [
+      "ucsd.edu",
+      "加州大学圣迭戈分校"
+    ],
+    "Tufts University": [
+      "tufts.edu",
+      "塔夫茨大学"
+    ],
+    "New York University": [
+      "nyu.edu",
+      "纽约大学"
+    ],
+    "Boston College": [
+      "bc.edu",
+      "波士顿学院"
+    ],
+    "Wake Forest University": [
+      "wfu.edu",
+      "维克森林大学"
+    ],
+    "Boston University": [
+      "bu.edu",
+      "波士顿大学"
+    ],
+    "University of Florida": [
+      "ufl.edu",
+      "佛罗里达大学"
+    ],
+    "University of California Irvine": [
+      "uci.edu",
+      "加州大学欧文分校"
+    ],
+    "University of California Davis": [
+      "ucdavis.edu",
+      "加州大学戴维斯分校"
+    ],
+    "University of Wisconsin Madison": [
+      "wisc.edu",
+      "威斯康星大学麦迪逊分校"
+    ],
+    "University of Illinois Urbana Champaign": [
+      "illinois.edu",
+      "伊利诺伊大学厄巴纳-香槟分校"
+    ],
+    "University of Texas at Austin": [
+      "utexas.edu",
+      "得克萨斯大学奥斯汀分校"
+    ],
+    "Northeastern University": [
+      "northeastern.edu",
+      "东北大学"
+    ],
+    "Villanova University": [
+      "villanova.edu",
+      "维拉诺瓦大学"
+    ],
+    "Case Western Reserve University": [
+      "case.edu",
+      "凯斯西储大学"
+    ],
+    "University of California Santa Barbara": [
+      "ucsb.edu",
+      "加州大学圣巴巴拉分校"
+    ],
+    "Lehigh University": [
+      "lehigh.edu",
+      "利哈伊大学"
+    ],
+    "Ohio State University Columbus": [
+      "osu.edu",
+      "俄亥俄州立大学"
+    ],
+    "Rutgers University - New Brunswick": [
+      "newbrunswick.rutgers.edu",
+      "罗格斯大学新布朗斯维克分校"
+    ],
+    "University of Rochester": [
+      "rochester.edu",
+      "罗切斯特大学"
+    ],
+    "University of Washington": [
+      "washington.edu",
+      "华盛顿大学"
+    ],
+    "University of Maryland College Park": [
+      "umd.edu",
+      "马里兰大学帕克分校"
+    ],
+    "College of William & Mary": [
+      "wm.edu",
+      "威廉与玛丽学院"
+    ],
+    "University of Georgia": [
+      "uga.edu",
+      "佐治亚大学"
+    ],
+    "Virginia Tech": [
+      "vt.edu",
+      "弗吉尼亚理工大学"
+    ],
+    "University of Miami": [
+      "miami.edu",
+      "迈阿密大学"
+    ],
+    "Pennsylvania State University University Park": [
+      "psu.edu",
+      "宾夕法尼亚州立大学"
+    ],
+    "Purdue University West Lafayette": [
+      "purdue.edu",
+      "普渡大学"
+    ],
+    "Santa Clara University": [
+      "scu.edu",
+      "圣克拉拉大学"
+    ],
+    "Brandeis University": [
+      "brandeis.edu",
+      "布兰迪斯大学"
+    ],
+    "Tulane University": [
+      "tulane.edu",
+      "杜兰大学"
+    ],
+    "George Washington University": [
+      "gwu.edu",
+      "乔治·华盛顿大学"
+    ],
+    "University of Pittsburgh": [
+      "pitt.edu",
+      "匹兹堡大学"
+    ],
+    "Texas A&M University": [
+      "tamu.edu",
+      "得克萨斯农工大学"
+    ],
+    "Stevens Institute of Technology": [
+      "stevens.edu",
+      "史蒂文斯理工学院"
+    ],
+    "University of Minnesota Twin Cities": [
+      "umn.edu",
+      "明尼苏达大学双城分校"
+    ],
+    "University of Massachusetts Amherst": [
+      "umass.edu",
+      "马萨诸塞大学阿默斯特分校"
+    ],
+    "Florida State University": [
+      "fsu.edu",
+      "佛罗里达州立大学"
+    ],
+    "Stony Brook University SUNY": [
+      "stonybrook.edu",
+      "石溪大学"
+    ],
+    "Rensselaer Polytechnic Institute": [
+      "rpi.edu",
+      "伦斯勒理工学院"
+    ],
+    "Michigan State University": [
+      "msu.edu",
+      "密歇根州立大学"
+    ],
+    "University of California Merced": [
+      "ucmerced.edu",
+      "加州大学默塞德分校"
+    ],
+    "Syracuse University": [
+      "syracuse.edu,syr.edu",
+      "雪城大学"
+    ],
+    "University of Connecticut": [
+      "uconn.edu",
+      "康涅狄格大学"
+    ],
+    "Worcester Polytechnic Institute": [
+      "wpi.edu",
+      "伍斯特理工学院"
+    ],
+    "North Carolina State University Raleigh": [
+      "ncsu.edu",
+      "北卡罗来纳州立大学"
+    ],
+    "Binghamton University SUNY": [
+      "binghamton.edu",
+      "宾汉姆顿大学"
+    ],
+    "Indiana University Bloomington": [
+      "bloomington.iu.edu",
+      "印第安纳大学布卢明顿分校"
+    ],
+    "Howard University": [
+      "howard.edu",
+      "霍华德大学"
+    ],
+    "Rutgers University - Newark": [
+      "newark.rutgers.edu",
+      "罗格斯大学纽瓦克分校"
+    ],
+    "Pepperdine University": [
+      "pepperdine.edu",
+      "佩珀代因大学"
+    ],
+    "Clemson University": [
+      "clemson.edu",
+      "克莱姆森大学"
+    ],
+    "Colorado School of Mines": [
+      "mines.edu",
+      "科罗拉多矿业学院"
+    ],
+    "Drexel University": [
+      "drexel.edu",
+      "德雷塞尔大学"
+    ],
+    "University of California--Riverside": [
+      "ucr.edu",
+      "加州大学河滨分校"
+    ],
+    "Southern Methodist University": [
+      "smu.edu",
+      "南卫理公会大学"
+    ],
+    "Fordham University": [
+      "fordham.edu",
+      "福特汉姆大学"
+    ],
+    "University of Delaware": [
+      "udel.edu",
+      "特拉华大学"
+    ],
+    "University at Buffalo SUNY": [
+      "buffalo.edu",
+      "纽约州立大学布法罗分校"
+    ],
+    "New Jersey Institute of Technology": [
+      "njit.edu",
+      "新泽西理工学院"
+    ],
+    "Baylor University": [
+      "baylor.edu",
+      "贝勒大学"
+    ],
+    "Texas Christian University": [
+      "tcu.edu",
+      "得克萨斯基督教大学"
+    ],
+    "Marquette University": [
+      "marquette.edu",
+      "马凯特大学"
+    ],
+    "Yeshiva University": [
+      "yu.edu",
+      "叶史瓦大学"
+    ],
+    "Gonzaga University": [
+      "gonzaga.edu",
+      "冈萨加大学"
+    ],
+    "American University": [
+      "american.edu",
+      "美利坚大学"
+    ],
+    "Rochester Institute of Technology": [
+      "rit.edu",
+      "罗切斯特理工学院"
+    ],
+    "University of Missouri": [
+      "missouri.edu",
+      "密苏里大学"
+    ],
+    "University of Illinois Chicago": [
+      "uic.edu",
+      "伊利诺伊大学芝加哥分校"
+    ],
+    "Rutgers University - Camden": [
+      "camden.rutgers.edu",
+      "罗格斯大学卡姆登分校"
+    ],
+    "University of Iowa": [
+      "uiowa.edu",
+      "爱荷华大学"
+    ],
+    "University of San Diego": [
+      "sandiego.edu",
+      "圣迭戈大学"
+    ],
+    "Saint Louis University": [
+      "slu.edu",
+      "圣路易斯大学"
+    ],
+    "Chapman University": [
+      "chapman.edu",
+      "查普曼大学"
+    ],
+    "Auburn University": [
+      "auburn.edu",
+      "奥本大学"
+    ],
+    "Elon University": [
+      "elon.edu",
+      "依隆大学"
+    ],
+    "University of South Florida": [
+      "usf.edu",
+      "南佛罗里达大学"
+    ],
+    "Creighton University": [
+      "creighton.edu",
+      "克雷顿大学"
+    ],
+    "Florida International University": [
+      "fiu.edu",
+      "佛罗里达国际大学"
+    ]
+  }
+}

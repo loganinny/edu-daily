@@ -1,39 +1,60 @@
-import datetime as dt, unittest
-from collect import cutoff_for, combine, source_key, TZ
-from scripts.fetch import collect
-from unittest.mock import patch
+import datetime as dt
+import unittest
 from io import BytesIO
+from unittest.mock import patch
+
+from collect import combine, cutoff_for, source_key, TZ
+from scripts.campuses import SCHOOLS, IVY, campus_sources, campus_tags
+from scripts.edition import target_day
+from scripts.fetch import collect
+from scripts.newsrooms import Page
+from scripts.relevance import classify
+
 
 class TestCollectionModes(unittest.TestCase):
-    def setUp(self):
-        self.now=dt.datetime(2026,12,18,13,0,tzinfo=TZ)
-        self.since=self.now-dt.timedelta(hours=1)
-        self.source=("美国","Test","https://example.edu/rss")
-    def test_checkpoint(self):
-        state={source_key(self.source):self.since.isoformat()}
-        self.assertEqual(cutoff_for(state,self.source,"incremental",self.now.date()),self.since-dt.timedelta(hours=6))
+    source = ("美国", "Test", "https://example.edu/rss")
+    now = dt.datetime(2026, 12, 24, 12, tzinfo=TZ)
+
+    def test_closed_day_includes_both_edges_even_after_incremental_checkpoint(self):
+        times = ["Wed, 23 Dec 2026 04:59:59 GMT", "Wed, 23 Dec 2026 05:00:00 GMT",
+                 "Thu, 24 Dec 2026 04:59:59 GMT", "Thu, 24 Dec 2026 05:00:00 GMT"]
+        xml = '<rss><channel>'+''.join(f'<item><title>Study reveals finding {i}</title><pubDate>{t}</pubDate><link>https://example.edu/{i}</link></item>' for i,t in enumerate(times))+'</channel></rss>'
+        since = self.now - dt.timedelta(minutes=10)
+        with patch("scripts.fetch.urllib.request.urlopen",side_effect=lambda *a,**k:BytesIO(xml.encode())):
+            for cp in (None, since):
+                self.assertEqual([a['url'][-1] for a in collect(self.source,cp,self.now)],['1','2'])
+        state={source_key(self.source):since.isoformat()}
+        self.assertEqual(cutoff_for(state,self.source,"incremental",self.now.date()),since)
         self.assertIsNone(cutoff_for(state,self.source,"full",self.now.date()))
         self.assertIsNone(cutoff_for(state,self.source,"incremental",self.now.date()+dt.timedelta(days=1)))
-    def test_full_and_incremental(self):
-        rss=b'<rss><channel><item><title>Major research news</title><pubDate>Fri, 18 Dec 2026 16:00:00 GMT</pubDate><link>https://example.edu/1</link></item><item><title>Major award news</title><pubDate>Fri, 18 Dec 2026 17:30:00 GMT</pubDate><link>https://example.edu/2</link></item><item><title>Future news</title><pubDate>Fri, 18 Dec 2026 19:00:00 GMT</pubDate><link>https://example.edu/3</link></item></channel></rss>'
-        with patch("scripts.fetch.urllib.request.urlopen",side_effect=lambda *a,**k:BytesIO(rss)):
-            self.assertEqual(len(collect(self.source,None,self.now)),2)
-            self.assertEqual(len(collect(self.source,self.since,self.now)),1)
-    def test_preserve_and_dedupe(self):
-        n=dict(title="Harvard University appoints new president",source="Harvard University",url="https://example.edu/1",published="2026-12-18 11:00",region="美国",score=5)
-        cn=dict(n,title="重大教育政策",url="https://example.cn/2",region="中国")
-        yesterday=dict(n,title="Yesterday",url="https://example.edu/old",published="2026-12-17 11:00")
-        rows,added=combine({"articles":[n,yesterday]},[n.copy(),cn],self.now.date())
-        self.assertEqual(len(rows),2)
-        self.assertEqual(added,1)
 
-    def test_previous_evening_and_china_next_local_day(self):
-        now=dt.datetime(2026,12,21,8,0,tzinfo=TZ)
-        rss=b'<rss><channel><item><title>Federal university grant</title><pubDate>Sun, 20 Dec 2026 22:00:00 GMT</pubDate><link>https://example.edu/previous</link></item><item><title>Earlier research report</title><pubDate>Fri, 18 Dec 2026 20:00:00 GMT</pubDate><link>https://example.edu/friday</link></item></channel></rss>'
-        with patch("scripts.fetch.urllib.request.urlopen",side_effect=lambda *a,**k:BytesIO(rss)):
-            self.assertEqual(len(collect(self.source,None,now)),1)
-            self.assertEqual(len(collect(self.source,None,now,72)),2)
-        now=dt.datetime(2026,12,21,19,0,tzinfo=TZ)
-        rss=b'<rss><channel><item><title>University policy announcement</title><pubDate>Mon, 21 Dec 2026 22:00:00 GMT</pubDate><link>https://example.edu/china</link></item></channel></rss>'
-        with patch("scripts.fetch.urllib.request.urlopen",side_effect=lambda *a,**k:BytesIO(rss)):
-            self.assertEqual(collect(("中国","Test","https://example.edu/rss"),None,now)[0]["publication_date"],"2026-12-22")
+    def test_new_york_dst_rollover(self):
+        for instant, day in [('2026-03-09T03:30:00+00:00','2026-03-07'),
+                             ('2026-11-02T04:30:00+00:00','2026-10-31')]:
+            self.assertEqual(target_day(dt.datetime.fromisoformat(instant)).isoformat(),day)
+
+    def test_atom_updated_and_renamed_edition_cannot_revive_old_reports(self):
+        feed=b'<feed xmlns="http://www.w3.org/2005/Atom"><entry><title>Study finds changes</title><updated>2026-12-23T15:00:00Z</updated><link href="https://example.edu/news"/></entry></feed>'
+        with patch("scripts.fetch.urllib.request.urlopen",return_value=BytesIO(feed)):
+            self.assertEqual(collect(self.source,None,self.now),[])
+        target=target_day(self.now)
+        n=dict(title="Yale appoints new provost",source="Yale University",url="https://yale.edu/a",
+               published="2026-12-18",edition_date=str(target),region="美国",editor_verified=True,score=90)
+        valid=dict(n,url="https://yale.edu/b",published="2026-12-23",edition_date="2026-12-24")
+        rows,_=combine({"articles":[n,valid]},[],target)
+        self.assertEqual([a['url'] for a in rows],[valid['url']])
+        self.assertTrue(rows[0]['campuses'][0]['ivy'])
+
+    def test_domain_scan_and_editorial_gate(self):
+        self.assertEqual(len(list(campus_sources())),108)
+        self.assertTrue(IVY.issubset(SCHOOLS))
+        story=dict(region="美国",title="New study reveals why peer review misses fabricated citations",source="Haas News",url="https://newsroom.haas.berkeley.edu/study")
+        self.assertGreaterEqual(classify(story)[0],75)
+        self.assertEqual(campus_tags(story)[0]['label'],'加州大学伯克利分校')
+        for title in ('Dissertation Proposal Announcement: Education Policy','CAPS/ISSS International Students Support Space'):
+            self.assertLess(classify(dict(story,title=title))[0],0)
+
+    def test_publisher_metadata(self):
+        page=Page('<meta property="article:modified_time" content="2026-12-24"><script type="application/ld+json">{"@graph":[{"@type":"NewsArticle","datePublished":"2026-12-23","headline":"First title"}]}</script><h1>Original <i>title</i></h1>')
+        self.assertEqual(page.article_fields()[:2],('Original title','2026-12-23'))
+        self.assertFalse(Page('<meta property="article:modified_time" content="2026-12-23">').article_fields()[1])

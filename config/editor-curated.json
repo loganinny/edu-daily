@@ -557,5 +557,72 @@
         "url": "https://news.jlu.edu.cn/info/1211/62474.htm"
       }
     ]
+  },
+  {
+    "region": "美国",
+    "category": "科研与学术",
+    "published": "2026-12-23",
+    "publication_date": "2026-12-23",
+    "edition_date": "2026-12-23",
+    "editor_verified": true,
+    "reason": "编辑核验：校方原文及原发日期",
+    "score": 84,
+    "source": "Cornell Chronicle",
+    "source_url": "https://news.cornell.edu",
+    "url": "https://news.cornell.edu/stories/2026/12/ai-sometimes-gives-credit-where-its-not-due-research-citations",
+    "title": "AI sometimes gives credit where it’s not due in research citations",
+    "summary": "康奈尔大学与加州大学伯克利分校团队发现，学术论文中出现了大量由人工智能编造的参考文献，同行评议也未能识别其中近半数。研究发表于《自然》。",
+    "research_doi": "10.1038/s41586-026-11457-9",
+    "related_sources": [
+      {
+        "source": "UC Berkeley Haas",
+        "url": "https://newsroom.haas.berkeley.edu/fake-citations-are-spreading-through-academic-research-and-peer-review-misses-nearly-half-of-them/"
+      }
+    ]
+  },
+  {
+    "region": "美国",
+    "category": "科研与学术",
+    "published": "2026-12-23",
+    "publication_date": "2026-12-23",
+    "edition_date": "2026-12-23",
+    "editor_verified": true,
+    "reason": "编辑核验：校方原文及原发日期",
+    "score": 84,
+    "source": "Harvard Medical School",
+    "source_url": "https://hms.harvard.edu",
+    "url": "https://hms.harvard.edu/news/what-makes-human-brain-plasticity-maturation-unique",
+    "title": "What Makes Human Brain Plasticity and Maturation Unique?",
+    "summary": "哈佛医学院团队比较人与黑猩猩神经元的基因调控，发现部分调控序列的差异会改变神经活动后被激活的基因，为理解人脑发育与可塑性的差异提供了线索。"
+  },
+  {
+    "region": "美国",
+    "category": "科研与学术",
+    "published": "2026-12-23",
+    "publication_date": "2026-12-23",
+    "edition_date": "2026-12-23",
+    "editor_verified": true,
+    "reason": "编辑核验：校方原文及原发日期",
+    "score": 84,
+    "source": "MIT News",
+    "source_url": "https://news.mit.edu",
+    "url": "https://news.mit.edu/2026/physicists-use-light-to-see-atom-without-illuminating-it-1223",
+    "title": "Physicists use light to “see” an atom, without actually illuminating it",
+    "summary": "麻省理工学院物理学家演示了一种非破坏性读取原子量子状态的方法。团队利用光与原子的相互作用获取信息，这项工作有望缩短量子测量的读取时间。"
+  },
+  {
+    "region": "美国",
+    "category": "科研与学术",
+    "published": "2026-12-23",
+    "publication_date": "2026-12-23",
+    "edition_date": "2026-12-23",
+    "editor_verified": true,
+    "reason": "编辑核验：校方原文及原发日期",
+    "score": 84,
+    "source": "MIT News",
+    "source_url": "https://news.mit.edu",
+    "url": "https://news.mit.edu/2026/study-may-explain-how-adult-brain-can-learn-new-information-quickly-1223",
+    "title": "Study may explain how the adult brain can learn new information quickly",
+    "summary": "麻省理工学院团队在成年大脑的新皮层中观察到一种可快速改变连接强度的突触机制，提出了成年大脑如何快速学习新信息的一种可能解释。"
   }
 ]
