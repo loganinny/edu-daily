@@ -6,6 +6,8 @@ from urllib.parse import urljoin, urlsplit
 
 # The path expressions select story links and exclude section, event and search pages.
 INDEXES = {
+    "https://news.nankai.edu.cn/zhxw/index.shtml": r"/zhxw/system/\d{4}/\d{2}/\d{2}/\d+\.shtml",
+    "https://www.moe.gov.cn/jyb_xwfb/gzdt_gzdt/": r"/jyb_xwfb/(?:gzdt_gzdt|s271)/\d{6}/t\d{8}_\d+\.html",
     "https://hms.harvard.edu/news/search": r"/news/[\w-]+-[\w-]+/?",
     "https://www.princeton.edu/news": r"/news/\d{4}/\d{2}/\d{2}/[\w-]+/?",
     "https://news.columbia.edu/content/all-news": r"/news/[\w-]+-[\w-]+/?",
@@ -26,6 +28,7 @@ class Page(HTMLParser):
         self.heading = []
         self.in_heading = False
         self.public_time = ""
+        self.byline_date = ""
         self.feed(document)
         self.close()
 
@@ -51,6 +54,9 @@ class Page(HTMLParser):
             self.ld_buffer.append(value)
         if self.in_heading:
             self.heading.append(value)
+        stamp = re.search(r"(?:发布日期|发布时间|发稿时间|发表时间)\s*[：:]\s*(\d{4})[-年/](\d{1,2})[-月/](\d{1,2})", value)
+        if stamp:
+            self.byline_date = "-".join([stamp[1], stamp[2].zfill(2), stamp[3].zfill(2)])
 
     def handle_endtag(self, tag):
         if tag == "h1":
@@ -79,7 +85,8 @@ class Page(HTMLParser):
         title = "".join(self.heading).strip() or schema.get("headline") or self.meta.get("og:title")
         date = (self.meta.get("article:published_time") or schema.get("datePublished")
                 or self.meta.get("datepublished") or self.meta.get("citation_publication_date")
-                or self.public_time)
+                or self.meta.get("publishdate") or self.meta.get("pubdate") or self.meta.get("publishdateformat")
+                or self.meta.get("articlepublishdate") or self.public_time or self.byline_date)
         summary = self.meta.get("og:description") or schema.get("description") or self.meta.get("description", "")
         dois = {urlsplit(link).path.strip("/") for link in self.links
                 if urlsplit(link).hostname in {"doi.org", "dx.doi.org"} and urlsplit(link).path.startswith("/10.")}

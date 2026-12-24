@@ -86,7 +86,7 @@ function health(d){
   '美国前百逐校检索成功 '+successes+' / '+(c.ranked_schools||108)+' 所，其中藤校 '+(c.ivy_checked||0)+' / 8 所。检索成功表示已查到响应，入选仍取决于日期和内容。',
   '本期重点高校报道 '+data.filter(n=>n.campuses?.length).length+' 条，其中藤校 '+data.filter(n=>n.campuses?.some(c=>c.ivy)).length+' 条。',
  ];
- if(x.total)lines.push('本轮候选 '+x.candidates+' 条，新增 '+x.added+' 条。');
+ if(x.total)lines.push('本轮新增 '+x.added+' 条。另有 '+(c.unconfirmed_index_titles||0)+' 个索引标题未能核实原文发布日期。');
  $('#healthContent').innerHTML=lines.map(v=>'<p>'+esc(v)+'</p>').join('')+(x.failed_sources?.length?'<p>本轮有 '+x.failed_sources.length+' 组信源读取失败。</p><ul>'+x.failed_sources.slice(0,8).map(f=>'<li>'+esc(f.source)+' · '+esc(f.error)+'</li>').join('')+'</ul>':'');
 }
 function applyEdition(d){

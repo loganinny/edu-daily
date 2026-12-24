@@ -624,5 +624,35 @@
     "url": "https://news.mit.edu/2026/study-may-explain-how-adult-brain-can-learn-new-information-quickly-1223",
     "title": "Study may explain how the adult brain can learn new information quickly",
     "summary": "麻省理工学院团队在成年大脑的新皮层中观察到一种可快速改变连接强度的突触机制，提出了成年大脑如何快速学习新信息的一种可能解释。"
+  },
+  {
+    "region": "中国",
+    "published": "2026-12-23",
+    "publication_date": "2026-12-23",
+    "edition_date": "2026-12-23",
+    "editor_verified": true,
+    "reason": "编辑核验：发布机构原文和发布日期",
+    "category": "教育政策",
+    "score": 95,
+    "title": "国务院学位委员会公布《博士硕士学位授予点合格评估办法》",
+    "source": "教育部",
+    "source_url": "https://www.moe.gov.cn",
+    "url": "https://www.moe.gov.cn/srcsite/A22/yjss_xwgl/moe_818/202612/t20261223_1463439.html",
+    "summary": "教育部网站于12月23日公布国务院学位委员会印发的评估办法。文件规定博士、硕士学位授予点的合格评估要求，将评估与学科专业设置调整、人才培养质量保障衔接起来。"
+  },
+  {
+    "region": "中国",
+    "published": "2026-12-23",
+    "publication_date": "2026-12-23",
+    "edition_date": "2026-12-23",
+    "editor_verified": true,
+    "reason": "编辑核验：发布机构原文和发布日期",
+    "category": "科研与学术",
+    "score": 88,
+    "title": "南开团队研究成果入选美国光学学会2026年度全球光学突破性进展",
+    "source": "南开大学新闻网",
+    "source_url": "https://news.nankai.edu.cn",
+    "url": "https://news.nankai.edu.cn/zhxw/system/2026/12/23/030076029.shtml",
+    "summary": "南开大学与澳大利亚皇家墨尔本理工大学合作，在单片铌酸锂芯片上实现太赫兹分子指纹识别和手性分辨。美国光学学会会刊将这项研究选为本年度30项光学进展之一。"
   }
 ]

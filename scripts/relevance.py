@@ -33,6 +33,17 @@ def hard_exclusion(n):
         return "招聘或文献数据库"
     if re.fullmatch(r"\s*(?:International Students?|Admissions?|Faculty|Research|Research Results|Study Abroad|Student Services|International Education|研究成果|科研成果|院士增选|院士名单|[^，。！？]{2,30}国际合作(?:与)?交流处)[\s.!。]*",t,re.I):
         return "栏目或静态页面"
+    if n.get("region") == "美国":
+        source_host = host(n)
+        if re.search(r"(?:^|\.)(?:guides|libguides|researchguides|careers|jobs|muse)\.", source_host) or re.search(
+                r"Library Research Guides|Project MUSE", s, re.I):
+            return "图书馆指南、目录或职位页面"
+        if re.search(r"\b(?:research funding database training|database training|travel fund for|"
+                     r"reception and awards ceremony|software engineer [–-]|Mintel Reports|"
+                     r"hosts? .*conference|team up at .*summit|faculty and alumni discuss)\b", t, re.I):
+            return "例行活动、个人机会或数据库"
+        if re.search(r"^[A-Za-z.' -]{3,45}\s*\|\s*[^|]+\s*\|", t) and not re.search(r"appoint|elected|award", t, re.I):
+            return "个人目录页面"
     if n.get("region") == "美国" and re.search(
             r"dissertation (?:proposal|defen[cs]e)|thesis (?:proposal|defen[cs]e)|support space|"
             r"office hours|information session|open house|taxation of international students|"

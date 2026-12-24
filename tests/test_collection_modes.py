@@ -58,3 +58,18 @@ class TestCollectionModes(unittest.TestCase):
         page=Page('<meta property="article:modified_time" content="2026-12-24"><script type="application/ld+json">{"@graph":[{"@type":"NewsArticle","datePublished":"2026-12-23","headline":"First title"}]}</script><h1>Original <i>title</i></h1>')
         self.assertEqual(page.article_fields()[:2],('Original title','2026-12-23'))
         self.assertFalse(Page('<meta property="article:modified_time" content="2026-12-23">').article_fields()[1])
+
+    def test_search_index_date_is_not_publisher_evidence(self):
+        from scripts.verify_publication import verify_index_rows
+        target=target_day(self.now)
+        article=dict(region="美国",title="University study reveals new findings",source="Penn Today",
+                     source_url="https://upenn.edu",url="https://news.google.com/rss/articles/wrapped",
+                     publication_date=str(target),published=str(target),score=80)
+        self.assertEqual(combine({"articles":[article]},[article],target)[0],[])
+        feed=b'<rss><channel><item><title>University study reveals new findings</title><link>https://www.bing.com/news/apiclick.aspx?url=https%3A%2F%2Fpenntoday.upenn.edu%2Fnews%2Fstudy</link></item></channel></rss>'
+        for date, count in [('2026-12-23',1),('2025-12-23',0)]:
+            doc=('<h1>University study reveals new findings</h1><meta property="article:published_time" content="'+date+'">').encode()
+            with patch('scripts.verify_publication.read_url',side_effect=[feed,doc]):
+                rows,skipped=verify_index_rows([article],target,[])
+                self.assertEqual((len(rows),skipped),(count,1-count))
+                if rows:self.assertEqual(rows[0]['url'],'https://penntoday.upenn.edu/news/study')

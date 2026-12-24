@@ -4,6 +4,7 @@ from pathlib import Path
 from scripts.edition import EASTERN as TZ, publication_day, target_day
 from scripts.campuses import SCHOOLS, IVY, campus_sources, campus_tags
 from scripts.fetch import collect
+from scripts.verify_publication import publisher_host, verify_index_rows
 from scripts.relevance import classify, hard_exclusion, us_schools, extra_east, scholars
 from scripts.deduplicate import merge, same_story
 
@@ -23,7 +24,7 @@ def cutoff_for(state, source, mode, today):
 
 def edition_eligible(n,today):
     if hard_exclusion(n):return False
-    if publication_day(n) != today: return False
+    if publication_day(n) != today or publisher_host(n.get("url")) == "news.google.com": return False
     # Publisher dates this particular report Dec 17; Google indexed it Dec 18.
     if str(today)=="2026-12-18" and "吉林大学" in n.get("title","") and "一天2篇Nature" in n.get("title",""):return False
     return True
@@ -127,6 +128,8 @@ def main():
     if curated.exists():
         rows.extend(n for n in json.loads(curated.read_text()) if n.get("editor_verified")
                     and publication_day(n) == target and (region == "all" or n["region"] == region))
+    known = [n for n in old.get("articles", []) if edition_eligible(n, target)]
+    rows, unverified = verify_index_rows(rows, target, known)
     rules = json.loads(Path("config/coverage.json").read_text())
     selected, added = combine(old, rows, target, rules["regional_target"], rules["maximum_total"])
     initial_count = len(selected)
@@ -134,7 +137,11 @@ def main():
     already = {source_key(s) for s in sources}
     supplemental = [s for s in rules["supplemental_sources"] if s[0] in needed and source_key(s) not in already]
     if supplemental:
+        start = len(rows)
         run_batch(supplemental)
+        verified, skipped = verify_index_rows(rows[start:], target, rows[:start] + known)
+        unverified += skipped
+        rows[start:] = verified
         selected, added = combine(old, rows, target, rules["regional_target"], rules["maximum_total"])
     for r, stats in region_stats.items():
         candidates = {n["title"]: n for n in rows if n["region"] == r}
@@ -146,7 +153,7 @@ def main():
         print("::warning::All feeds failed. Only previously verified stories from the target day may be shown.")
     coverage = coverage_for(selected, rules)
     coverage.update({"before_supplement": initial_count, "supplemental_queries": len(supplemental),
-                     "supplemented_regions": needed, "campus_checks": campus_status,
+                     "unconfirmed_index_titles": unverified, "supplemented_regions": needed, "campus_checks": campus_status,
                      "ranked_schools": len(SCHOOLS), "ivy_checked": sum(campus_status.get(n, {}).get("ok", False) for n in IVY)})
     regional_updates = dict(old.get("regional_updates", {})) if same_edition else {}
     for r, stats in region_stats.items():
