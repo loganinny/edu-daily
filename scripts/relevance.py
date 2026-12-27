@@ -126,6 +126,17 @@ def classify(n):
         return result(77,"人事变动" if re.search(r"dean|provost|president",t,re.I) else "教育要闻","重点高校院级人事或实质性教育科研合作")
     if is_trusted and h.endswith(".edu") and school_match(alltext) and re.search(r"\b(?:researchers?|scientists?|study|research|engineers?|physicists?|new discovery)\b",t,re.I) and re.search(r"\b(?:discover\w*|finds?|identified?|develop\w*|reveal\w*|demonstrat\w*|uncover\w*|publish\w*|explain\w*|award\w*|receive\w*|establish\w*|launch\w*|map\w*)\b",t,re.I):
         return result(75,"科研与学术","重点高校实质性科研发现")
+    # Independent coverage of campus oversight often names the school only in the headline.
+    if is_trusted and (school or school_match(t+" "+s)):
+        court_or_inquiry = re.search(
+            r"\b(?:sues?|sued|suing|lawsuits?|legal action|settles?|settlements?|indictments?|"
+            r"investigat(?:e[ds]?|ing|ions?)|inquir(?:y|ies)|violations?|court orders?)\b", t, re.I)
+        governance = re.search(
+            r"\b(?:fraternit(?:y|ies)|sororit(?:y|ies)|hazing|title ix|campus safety|"
+            r"campus sexual (?:assault|misconduct)|student safety|financial aid|admissions policies|"
+            r"academic freedom|research misconduct|civil rights)\b", t+" "+summary, re.I)
+        if court_or_inquiry and governance:
+            return result(81, "教育要闻", "重点高校校园治理、安全或学生权益相关诉讼与调查")
     if school:
         # A research headline need not repeat the university's name or use a superlative.
         study = re.search(r"\b(stud(?:y|ies)|research(?:ers)?|scientists?|physicists?|engineers?|"

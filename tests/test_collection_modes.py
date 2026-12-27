@@ -74,6 +74,19 @@ class TestCollectionModes(unittest.TestCase):
                 self.assertEqual((len(rows),skipped),(count,1-count))
                 if rows:self.assertEqual(rows[0]['url'],'https://penntoday.upenn.edu/news/study')
 
+    def test_campus_oversight_from_media_is_not_a_routine_club_story(self):
+        n = dict(region="美国", source="NYT Education",
+                 source_url="https://rss.nytimes.com/services/xml/rss/nyt/Education.xml",
+                 url="https://www.nytimes.com/2026/12/26/nyregion/cornell-jane-doe-chi-phi-adviser.html",
+                 title="Chi Phi Fraternity Sued by Cornell’s Jane Doe Had an Adviser. Where Was He?")
+        self.assertEqual(classify(n)[1], "教育要闻")
+        self.assertEqual(campus_tags(n)[0]["name"], "Cornell University")
+        self.assertGreaterEqual(classify(dict(n, title="Cornell settles financial aid lawsuit"))[0], 0)
+        for title in ("Cornell fraternity welcomes new members", "Cornell fraternity hosts football game",
+                      "Business sued by Cornell graduate", "What I Hate Most About A.I."):
+            self.assertLess(classify(dict(n, title=title))[0], 0)
+        self.assertLess(classify(dict(n, source="Anonymous", source_url="https://example.org"))[0], 0)
+
     def test_bu_index_excludes_navigation_and_old_stories(self):
         source = ("美国", "Boston University Today", "https://www.bu.edu/today/")
         index = b'<a href="/today/about">About</a><a href="/articles/2026/new-findings/">News</a>'
