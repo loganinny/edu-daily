@@ -1,12 +1,11 @@
 """Match indexed headlines to a dated original before they may enter an edition."""
 import concurrent.futures
-import re
 import urllib.parse
 import xml.etree.ElementTree as ET
 
 from scripts.deduplicate import clean_title, similar
 from scripts.fetch import date_fields, read_url
-from scripts.newsrooms import Page
+from scripts.newsrooms import publisher_page
 
 
 def publisher_host(url):
@@ -39,9 +38,7 @@ def confirm(row, day):
         url = original_link(item.findtext("link") or "", publisher)
         if not url:
             continue
-        doc = read_url(url)
-        encoding = "gb18030" if re.search(br"charset\s*=\s*[\"']?(?:gb2312|gbk|gb18030)", doc[:7000], re.I) else "utf-8"
-        page = Page(doc.decode(encoding, "replace"))
+        page = publisher_page(read_url(url))
         title, raw, summary, doi = page.article_fields()
         if not isinstance(title, str) or not similar(row["title"], clean_title(title, row["source"])):
             continue
@@ -59,7 +56,7 @@ def confirm(row, day):
     return None
 
 
-def verify_index_rows(rows, day, known):
+def verify_index_rows(rows, day, known, stats=None):
     direct, pending = [], {}
     for row in rows:
         if publisher_host(row.get("url")) != "news.google.com":
@@ -71,12 +68,16 @@ def verify_index_rows(rows, day, known):
     items = [row for row in pending.values() if row["title"] not in known_titles]
     unverified = 0
     with concurrent.futures.ThreadPoolExecutor(max_workers=8) as pool:
-        futures = [pool.submit(confirm, row, day) for row in items]
+        futures = {pool.submit(confirm, row, day): row for row in items}
         for future in concurrent.futures.as_completed(futures):
             try:
                 verified = future.result()
             except (OSError, ValueError, ET.ParseError):
                 verified = None
+            if stats is not None:
+                region = futures[future]["region"]
+                stage = "confirmed_index_titles" if verified else "unconfirmed_index_titles"
+                stats[region][stage] += 1
             if verified:
                 direct.append(verified)
             else:

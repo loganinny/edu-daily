@@ -73,3 +73,29 @@ class TestCollectionModes(unittest.TestCase):
                 rows,skipped=verify_index_rows([article],target,[])
                 self.assertEqual((len(rows),skipped),(count,1-count))
                 if rows:self.assertEqual(rows[0]['url'],'https://penntoday.upenn.edu/news/study')
+
+    def test_dated_chinese_index_preserves_original_date(self):
+        source = ("中国", "科学网", "https://news.sciencenet.cn/")
+        index = b'<a href="/htmlnews/2026/12/123.shtm">item</a>'
+        for stamp, count in [("2026/12/23", 1), ("2026/12/22", 0), ("", 0)]:
+            doc = ('<meta charset="gbk"><title>大学科研团队取得重大突破—新闻—科学网</title>'
+                   '<div>发布时间：' + stamp + '</div>').encode('gbk')
+            with patch("scripts.fetch.read_url", side_effect=[index, doc]):
+                rows = collect(source, None, self.now)
+                self.assertEqual(len(rows), count)
+                if count:
+                    self.assertEqual(rows[0]["title"], "大学科研团队取得重大突破")
+                    self.assertEqual(rows[0]["publication_date"], "2026-12-23")
+
+    def test_counts_are_separate_for_each_region(self):
+        from scripts.verify_publication import verify_index_rows
+        stats = {region: {"confirmed_index_titles": 0, "unconfirmed_index_titles": 0}
+                 for region in ("中国", "美国")}
+        index = [dict(region=r, source_url="https://example.edu", url="https://news.google.com/a",
+                      title=r+" university research", score=81) for r in stats]
+        with patch("scripts.verify_publication.confirm", side_effect=lambda row, day:
+                   dict(row, url="https://example.edu/a") if row["region"]=="美国" else None):
+            verified, missed = verify_index_rows(index + index, target_day(self.now), [], stats)
+        self.assertEqual((len(verified), missed), (1, 1))
+        self.assertEqual(stats["中国"], {"confirmed_index_titles": 0, "unconfirmed_index_titles": 1})
+        self.assertEqual(stats["美国"], {"confirmed_index_titles": 1, "unconfirmed_index_titles": 0})

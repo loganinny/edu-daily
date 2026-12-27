@@ -104,7 +104,9 @@ def main():
             for future in concurrent.futures.as_completed(futures):
                 s = futures[future]
                 key = source_key(s)
-                stats = region_stats.setdefault(s[0], {"successful": 0, "failed": 0, "candidates": 0})
+                stats = region_stats.setdefault(s[0], {"successful": 0, "failed": 0, "candidates": 0,
+                                                       "confirmed_index_titles": 0, "unconfirmed_index_titles": 0,
+                                                       "direct_candidates": 0, "rejected_before_verification": 0})
                 try:
                     found = future.result()
                 except Exception as error:
@@ -117,6 +119,8 @@ def main():
                     campus_status[campus_keys[key]] = {"ok": True, "candidates": len(found)}
                 for n in found:
                     n["score"], n["category"], n["reason"] = classify(n)
+                    stats["direct_candidates"] += int(publisher_host(n.get("url")) != "news.google.com")
+                    stats["rejected_before_verification"] += int(n["score"] < 0)
                 rows.extend(found)
                 stats["successful"] += 1
                 stats["candidates"] += len(found)
@@ -129,7 +133,7 @@ def main():
         rows.extend(n for n in json.loads(curated.read_text()) if n.get("editor_verified")
                     and publication_day(n) == target and (region == "all" or n["region"] == region))
     known = [n for n in old.get("articles", []) if edition_eligible(n, target)]
-    rows, unverified = verify_index_rows(rows, target, known)
+    rows, unverified = verify_index_rows(rows, target, known, region_stats)
     rules = json.loads(Path("config/coverage.json").read_text())
     selected, added = combine(old, rows, target, rules["regional_target"], rules["maximum_total"])
     initial_count = len(selected)
@@ -139,7 +143,7 @@ def main():
     if supplemental:
         start = len(rows)
         run_batch(supplemental)
-        verified, skipped = verify_index_rows(rows[start:], target, rows[:start] + known)
+        verified, skipped = verify_index_rows(rows[start:], target, rows[:start] + known, region_stats)
         unverified += skipped
         rows[start:] = verified
         selected, added = combine(old, rows, target, rules["regional_target"], rules["maximum_total"])
