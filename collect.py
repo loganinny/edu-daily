@@ -153,6 +153,10 @@ def main():
         stats["eligible_titles"] = sum(n["score"] >= 0 for n in candidates.values())
         stats["rejections"] = dict(Counter(n["reason"] for n in candidates.values() if n["score"] < 0))
         print("Screening:", r, stats)
+        # Sample primary stories in the collection log only. No rejected rows enter the edition.
+        for article in [n for n in candidates.values() if n["score"] < 0][:10]:
+            sample = [r, article["source"], article["reason"], article["title"][:160]]
+            print("Editorial sample", json.dumps(sample, ensure_ascii=False).replace("##[", "# ["))
     if not success:
         print("::warning::All feeds failed. Only previously verified stories from the target day may be shown.")
     coverage = coverage_for(selected, rules)

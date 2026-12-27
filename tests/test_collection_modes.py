@@ -74,6 +74,15 @@ class TestCollectionModes(unittest.TestCase):
                 self.assertEqual((len(rows),skipped),(count,1-count))
                 if rows:self.assertEqual(rows[0]['url'],'https://penntoday.upenn.edu/news/study')
 
+    def test_bu_index_excludes_navigation_and_old_stories(self):
+        source = ("美国", "Boston University Today", "https://www.bu.edu/today/")
+        index = b'<a href="/today/about">About</a><a href="/articles/2026/new-findings/">News</a>'
+        for date, count in [("2026-12-23", 1), ("2026-12-22", 0)]:
+            doc = ('<h1>New findings</h1><meta property="article:published_time" content="'+date+'">').encode()
+            with patch("scripts.fetch.read_url", side_effect=[index, doc]) as read:
+                self.assertEqual(len(collect(source, None, self.now)), count)
+                self.assertEqual(read.call_args.args[0], "https://www.bu.edu/articles/2026/new-findings/")
+
     def test_dated_chinese_index_preserves_original_date(self):
         source = ("中国", "科学网", "https://news.sciencenet.cn/")
         index = b'<a href="/htmlnews/2026/12/123.shtm">item</a>'

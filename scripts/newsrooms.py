@@ -6,6 +6,7 @@ from urllib.parse import urljoin, urlsplit
 
 # The path expressions select story links and exclude section, event and search pages.
 INDEXES = {
+    "https://www.bu.edu/today/": r"/articles/\d{4}/[\w-]+/?",
     "https://news.pku.edu.cn/": r"/info/\d+/\d+\.htm",
     "https://news.pku.edu.cn/xsky.htm": r"/info/\d+/\d+\.htm",
     "https://news.sciencenet.cn/": r"/htmlnews/\d{4}/\d{1,2}/\d+\.shtm",
