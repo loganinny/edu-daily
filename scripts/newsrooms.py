@@ -9,6 +9,8 @@ from urllib.parse import urljoin, urlsplit
 # The path expressions select story links and exclude section, event and search pages.
 UNIVERSITY_STORY = r"/info/\d+/\d+\.htm[l]?"
 INDEXES = {
+    "https://info.shmtu.edu.cn/xwfb/list.htm": r"/\d{4}/\d{4}/c\d+a\d+/page\.htm",
+    "https://www.ncu.edu.cn/": UNIVERSITY_STORY,
     "https://www.thepaper.cn/list_25487": r"/newsDetail_forward_\d+",
     "https://www.bjnews.com.cn/education": r"/detail/\d+\.html",
     "https://news.seu.edu.cn/": r"/\d{4}/\d{4}/c\d+a\d+/page\.htm",
@@ -120,7 +122,7 @@ class Page(HTMLParser):
             self.ld_buffer.append(value)
         if self.paragraph is not None:
             self.paragraph.append(value)
-        if self.ld_buffer is None and len(self.text) < 250 and value.strip() and len(value) < 180:
+        if self.ld_buffer is None and len(self.text) < 500 and value.strip() and len(value) < 180:
             self.text.append(value.strip())
         if self.in_heading:
             self.heading.append(value)
@@ -157,8 +159,12 @@ class Page(HTMLParser):
             if len(self.time_tags) == 1 and not re.search(r"\b(?:updated|last modified)\b",text,re.I):
                 return self.time_tags[0]
         if host in {"www.chinanews.com.cn", "www.thepaper.cn"}:
-            stamp = re.search(r"(?<![\d-])(20\d\d-\d\d-\d\d)\s+\d\d?:\d\d(?::\d\d)?\s*来源\s*[：:]", text)
+            stamp = re.search(r"(?<![\d-])(20\d\d[-年]\d\d[-月]\d\d日?)\s+\d\d?:\d\d(?::\d\d)?\s*来\s*源\s*[：:]", text)
             if stamp and not re.search(r"更新|修改|修订", text[max(0,stamp.start()-8):stamp.start()]):
+                return stamp[1]
+        if host == "www.ncu.edu.cn":
+            stamp = re.search(r"作者\s*[：:].{1,75}?时间\s*[：:]\s*(20\d\d-\d\d-\d\d)",text)
+            if stamp and not re.search("更新|修改",stamp[0]):
                 return stamp[1]
         if host == "news.mit.edu":
             m = re.search(r"([A-Z][a-z]+ \d{1,2}, 20\d\d)\s+Press (?:Inquiries|Contact)", text)
@@ -184,6 +190,27 @@ class Page(HTMLParser):
                     return m[1]
         return ""
 
+    def reprint_conflict(self, date):
+        """Reject a later copy explicitly attributed to an earlier dated publication.
+
+        Event dates in a report, or an unlabelled date elsewhere in the template,
+        do not count as publication evidence.
+        """
+        if not isinstance(date,str):
+            return False
+        local = re.match(r"(20\d\d)[年./-](\d{1,2})[月./-](\d{1,2})", date)
+        if not local:
+            return False
+        # Restrict the check to publisher credits and the beginning of the story.
+        lead = " ".join(self.text)[:3800] + " " + " ".join(self.paragraphs[:5])[:800]
+        credit = (r"(?:来源\s*[：:]\s*[^:：。]{1,32}?(?:日报|晚报|新闻网|教育报|新华社|客户端|报社)|"
+                  r"《[^《》]{1,15}(?:报|刊)》|(?:原载于?|原文发布于|原文刊登于|首次发表于|原文发布时间)\s*[：:]?)")
+        stamp = r"\s*[（(]?\s*(20\d\d)[年./-](\d{1,2})[月./-](\d{1,2})日?"
+        for original in re.finditer(credit + stamp, lead):
+            if tuple(map(int, original.groups())) < tuple(map(int, local.groups())):
+                return True
+        return False
+
     def article_fields(self, url=""):
         pending = list(self.ld)
         schema = {}
@@ -206,7 +233,7 @@ class Page(HTMLParser):
         if isinstance(title, str):
             title = re.sub(r"(?:(?:-中国矿业大学\(北京\)\s*新闻网)+|-(?:南开要闻|综合新闻)-南开大学|[-_](?:[\u4e00-\u9fff]+大学)?新闻网|_交大要闻_上海交通大学新闻学术网| —教育在线)$", "", title).strip()
         if isinstance(title, str):
-            title = re.sub(r"(?:_.*_澎湃新闻-The Paper|\s*—\s*新京报|-中新网|-天际新闻网)$","",title).strip()
+            title = re.sub(r"(?:-南昌大学|_.*_澎湃新闻-The Paper|\s*—\s*新京报|-中新网|-天际新闻网)$","",title).strip()
             if title and len(title) % 2 == 0 and title[:len(title)//2] == title[len(title)//2:]:
                 title = title[:len(title)//2]
         text = " ".join(self.text)
@@ -219,6 +246,8 @@ class Page(HTMLParser):
                 or self.meta.get("articlepublishdate") or self.meta.get("pubtime") or self.meta.get("dc.date.issued")
                 or self.meta.get("publish_time") or self.meta.get("publication_date") or self.meta.get("publish_time_format")
                 or self.public_time or self.byline_date or self.local_byline(url))
+        if (urlsplit(url).hostname or "").endswith((".edu.cn",".gov.cn")) and self.reprint_conflict(date):
+            date = ""
         summary = self.meta.get("og:description") or schema.get("description") or self.meta.get("description", "")
         if not isinstance(summary, str) or not summary.strip() or summary.strip() == title:
             summary = next((p for p in self.paragraphs if len(p.strip()) >= 40

@@ -798,5 +798,37 @@
     "editor_verified": true,
     "date_evidence": "publisher_page",
     "reason": "编辑核实报道原文及发布日"
+  },
+  {
+    "region": "美国",
+    "category": "教育政策",
+    "title": "What cuts to agricultural funding mean for your food",
+    "source": "The Washington Post",
+    "url": "https://www.washingtonpost.com/climate-environment/2026/12/27/what-cuts-agricultural-funding-mean-your-food/",
+    "source_url": "https://www.washingtonpost.com",
+    "published": "2026-12-27",
+    "publication_date": "2026-12-27",
+    "edition_date": "2026-12-27",
+    "summary": "据《华盛顿邮报》援引的法院文件，美国农业部自2025年1月以来已削减948项资助。报道以内布拉斯加大学的长期田间研究为例，介绍经费冻结如何影响跨年度科研项目。",
+    "score": 91,
+    "editor_verified": true,
+    "date_evidence": "publisher_page",
+    "reason": "编辑核实报道原文及发布日"
+  },
+  {
+    "region": "中国",
+    "category": "科研与学术",
+    "title": "复旦大学丁建东团队Cell Biomat：提出可移除脑机接口的理念，并通过智能高分子材料实现概念验证",
+    "source": "澎湃新闻·澎湃号（湃客）",
+    "url": "https://www.thepaper.cn/newsDetail_forward_34792883",
+    "source_url": "https://www.thepaper.cn",
+    "published": "2026-12-27",
+    "publication_date": "2026-12-27",
+    "edition_date": "2026-12-27",
+    "summary": "复旦大学与华山医院、东京大学等单位的研究人员利用光照可解离的水凝胶固定电极，在动物模型中验证了采集神经信号后取出电极的可行性。研究发表于 Cell Biomaterials。",
+    "score": 80,
+    "editor_verified": true,
+    "date_evidence": "publisher_page",
+    "reason": "编辑核实报道原文及发布日"
   }
 ]

@@ -19,7 +19,8 @@ def school_pattern(name):
     for label in names:
         pattern = r"[,\s–—-]+".join(re.escape(word) for word in re.split(r"[-\s]+",label))
         variants.append(pattern if label.isupper() else "(?i:" + pattern + ")")
-    return re.compile(r"(?<!\w)(?:" + "|".join(variants) + r")(?!\w)")
+    # Avoid matching the end of a hyphenated or foreign university name.
+    return re.compile(r"(?<![\w‐‑–—-])(?:" + "|".join(variants) + r")(?!\w)")
 
 _SCHOOLS = {name: school_pattern(name) for name in SCHOOLS}
 _ACTIVITY = re.compile(
@@ -35,12 +36,27 @@ def domain(url):
     return (urlsplit(url).hostname or "").removeprefix("www.")
 
 
+def clear_identity(name, text):
+    if name != "American University":
+        return True
+    # Numerous institutions outside the US contain these two words.
+    return bool(re.search(r"(?<![\w‐‑–—-])American University(?:'s|’s)?[ ,]+(?:in |of |based in )?"
+                          r"Washington,?\s*D\.?\s*C\.?\b|Washington,?\s*D\.?\s*C\.?.{0,18}?"
+                          r"(?<![\w‐‑–—-])American University\b",text,re.I))
+
+
+def supported_participants(row):
+    # Recheck stored evidence as well as new rows on every incremental run.
+    return [name for name in row.get("research_institutions", [])
+            if name in SCHOOLS and clear_identity(name, row.get("summary",""))]
+
+
 def affiliations(text):
-    # Match full institutional names, not ambiguous single-word campus or place names.
+    # Use institutional names or distinctive campus abbreviations in research context.
     names = []
     for name, pattern in _SCHOOLS.items():
         match = pattern.search(text)
-        if not match:
+        if not match or not clear_identity(name, text):
             continue
         context = text[max(0,match.start()-180):match.end()+180]
         if re.search(r"(?:not (?:involved|part of)|independent (?:expert|commentator)|unaffiliated with)",context,re.I):

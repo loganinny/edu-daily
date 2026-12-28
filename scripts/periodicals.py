@@ -88,10 +88,15 @@ def wire_links(day, read):
 def stories(root, read, day):
     links = wire_links(day, read) if root == WIRE else issue_links(root, day, read)
     verified = 0
+    deadline = time.monotonic() + 38
+    errors = []
     for link, label in links[:28]:
+        if time.monotonic() >= deadline:
+            break
         try:
             page = publisher_page(read(link))
-        except (OSError, ValueError):
+        except (OSError, ValueError) as error:
+            errors.append(str(error)[:65])
             continue
         title, stamp, summary, doi = page.article_fields(link)
         if root in PAPERS:
@@ -108,4 +113,4 @@ def stories(root, read, day):
             verified += 1
             yield link, title, stamp, summary, doi
     if links and not verified:
-        raise ValueError("No verifiable article mastheads for this issue")
+        raise ValueError("No verifiable article mastheads for this issue" + (": "+errors[0] if errors else ""))

@@ -63,3 +63,40 @@ class PublisherIssueTests(unittest.TestCase):
         self.assertEqual(set(names),{"University of California Berkeley","University of California San Diego"})
         self.assertFalse(affiliations("The research team at Brown and Columbia published its findings."))
         self.assertFalse(affiliations("An MIT professor who was not involved in the study commented on its findings."))
+
+    def test_newer_campus_copy_cannot_republish_yesterdays_paper(self):
+        from scripts.newsrooms import Page
+        for markup in (
+            '<div>来源： 光明日报客户端2026年12月26日发稿时间：2026-12-27</div>',
+            '<div>发布时间: 2026-12-27</div><p>《中国教育报》2026年12月26日（记者 某）报道：</p>',
+            '<meta name="datePublished" content="2026-12-27"><p>原载于2026年12月26日的报道</p>'
+        ):
+            self.assertFalse(Page(markup).article_fields("https://news.nankai.edu.cn/news")[1])
+        for lead in ("2026年12月26日双方签署协议。","《中国教育报》2026年12月27日报道"):
+            story=Page('<div>发布时间：2026-12-27</div><p>'+lead+'</p>')
+            self.assertEqual(story.article_fields("https://news.buaa.edu.cn/news")[1], "2026-12-27")
+
+    def test_date_in_university_path_may_be_creation_day(self):
+        url="https://info.shmtu.edu.cn/xwfb/list.htm"
+        doc='<a href="/2026/1225/c9561a335034/page.htm">科研</a>'.encode()
+        detail='<h1>上海海事大学入选科技成果转化改革试点</h1>发布时间：2026-12-27浏览次数：10'.encode()
+        with patch('scripts.fetch.read_url',side_effect=[doc,detail]):
+            row,=collect(("中国","上海海事大学",url),None,self.now)
+            self.assertEqual(row["publication_date"],'2026-12-27')
+
+    def test_do_not_map_foreign_names_to_dc_campus_on_refresh(self):
+        for name in ["Euro-American University Center in Brazil","American University of Beirut",
+                     "American University in Cairo","Inter-American University"]:
+            text=f'Researchers at {name} published a study.'
+            self.assertEqual(affiliations(text),[])
+            row=dict(title="New study published",url="https://www.psypost.org/article",region="美国",
+                     date_evidence="publisher_page",research_institutions=["American University"],summary=text)
+            self.assertLess(classify(row)[0],0)
+        self.assertEqual(affiliations("Researchers at American University in Washington, DC published a study."),
+                         ["American University"])
+
+    def test_real_cn_wire_date_even_after_navigation(self):
+        from scripts.newsrooms import Page
+        page=Page('<b>菜单</b>'*270 + '<h1>中国留学生人数增长</h1><div>2026年12月27日 06:01 来 源：中国新闻网</div>')
+        self.assertEqual(page.article_fields("https://www.chinanews.com.cn/gj/2026/12-27/1.shtml")[1],
+                         "2026年12月27日")

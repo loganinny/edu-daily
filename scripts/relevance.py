@@ -1,7 +1,7 @@
 import re,json
 from pathlib import Path
 from scripts.campuses import host_school, SCHOOLS
-from scripts.research import SCIENCE_HOSTS
+from scripts.research import SCIENCE_HOSTS, supported_participants
 from urllib.parse import urlsplit
 ROOT=Path(__file__).resolve().parents[1]
 us_schools=json.loads((ROOT/'config/universities_us.json').read_text())
@@ -38,6 +38,9 @@ def hard_exclusion(n):
         return "栏目或静态页面"
     if n.get("region") == "美国":
         source_host = host(n)
+        if source_host.startswith(("pure.", "scholars.", "profiles.")) and not re.search(
+                r"appoint|award|elected|named|announc", t, re.I):
+            return "高校人员或科研项目目录"
         if re.search(r"\b(?:career advising|early career faculty development fund|faculty activity reporting|"
                      r"research funding opportunities|career services|funding opportunities|employment listings)\b",t,re.I):
             return "求职、资金申报或校内事务页面"
@@ -56,6 +59,8 @@ def hard_exclusion(n):
             r"holiday hours|holiday closure|student spotlight|meet (?:our|the) students?",
             t, re.I):
         return "学生个人活动或例行服务通知"
+    if n.get("region") == "中国" and re.search(r"评测基准与数据集|研究成果\s*\|\s*(?:FinLab|首页)",t,re.I):
+        return "科研栏目或数据目录"
     if n.get("region") == "中国" and re.search(r"直播预告|招生宣讲|宣讲会|招生说明会|奖学金.*座谈会", t):
         return "例行招生活动或校内座谈"
     if n.get("region")=="美国" and (re.search(SPORTS_TITLE,t,re.I) or re.search(r"\bThe Athletic\b|\bESPN\b|Sports Illustrated",s,re.I) or re.search(r"/(?:sports|athletics)/",urlsplit(u).path,re.I)):
@@ -142,8 +147,7 @@ def classify(n):
         return result(-1,"","与核心选题不符")
     school = host_school(n.get("source_url")) or host_school(n.get("url"))
     if h.removeprefix("www.") in SCIENCE_HOSTS:
-        if n.get("date_evidence") in {"publisher_page", "publisher_feed"} and any(
-                name in SCHOOLS for name in n.get("research_institutions", [])):
+        if n.get("date_evidence") in {"publisher_page", "publisher_feed"} and supported_participants(n):
             return result(76, "科研与学术", "原文确认美国重点高校参与研究")
         return result(-1, "", "未核实美国高校参与的研究")
     if school:
