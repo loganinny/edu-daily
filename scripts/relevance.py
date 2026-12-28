@@ -21,7 +21,7 @@ def host(n):
     return (urlsplit(n.get("source_url") or n.get("url") or "").hostname or "").lower()
 def trusted(n):
     h=host(n);s=n.get("source","")
-    return bool(re.search(r"\.(edu|gov)(\.cn)?$",h) or any(h==x or h.endswith("."+x) for x in ("cas.cn","science.org","nature.com","reuters.com","apnews.com","nytimes.com","wsj.com","washingtonpost.com","insidehighered.com","chronicle.com","highereddive.com","news.cn","xinhuanet.com","people.com.cn","gmw.cn","eol.cn","stdaily.com","sciencenet.cn","ed.gov","nsf.gov","cae.cn","infzm.com","thepaper.cn","bjnews.com.cn","ce.cn","politico.com","thehill.com","bostonglobe.com","nafsa.org","iie.org","aau.edu","uncf.org","nasonline.org","nam.edu","nae.edu","acenet.edu","edsource.org","hechingerreport.org","edweek.org")) or re.search(r"Reuters|Associated Press|Washington Post|New York Times|Wall Street Journal|Inside Higher Ed|Chronicle of Higher Education|新华社|人民日报|中国科学院|教育部|科技日报|光明日报|教育在线|加州理工",s,re.I))
+    return bool(re.search(r"\.(edu|gov)(\.cn)?$",h) or any(h==x or h.endswith("."+x) for x in ("cas.cn","science.org","nature.com","reuters.com","apnews.com","nytimes.com","wsj.com","washingtonpost.com","insidehighered.com","chronicle.com","highereddive.com","news.cn","xinhuanet.com","people.com.cn","gmw.cn","eol.cn","stdaily.com","sciencenet.cn","ed.gov","nsf.gov","cae.cn","infzm.com","thepaper.cn","bjnews.com.cn","ce.cn","politico.com","thehill.com","bostonglobe.com","nafsa.org","iie.org","aau.edu","uncf.org","nasonline.org","nam.edu","nae.edu","acenet.edu","edsource.org","hechingerreport.org","edweek.org","chinanews.com.cn","jyb.cn","educationnext.org","chalkbeat.org","thecrimson.com","thedp.com","cornellsun.com")) or re.search(r"Reuters|Associated Press|Washington Post|New York Times|Wall Street Journal|Inside Higher Ed|Chronicle of Higher Education|新华社|人民日报|中国科学院|教育部|科技日报|光明日报|教育在线|加州理工",s,re.I))
 def result(score,category,reason):return score,category,reason
 # Topic exclusions run before scoring, even for manually verified or retained items.
 SPORTS_TITLE=r"\b(?:sports?|athletics?|athletes?|NCAA|NIL|football|basketball|baseball|softball|soccer|hockey|volleyball|tennis|lacrosse|wrestling|swimming|playoffs?|bowl game|game recap|coaches?|coaching|recruiting class|touchdown|scoreboard|quarterback|championship|CFP)\b"
@@ -87,6 +87,32 @@ def classify(n):
             return result(76,"教育要闻","高教制度、人才培养或国际合作新进展")
         if is_trusted and any(school in alltext for school in cn_schools) and re.search(r"Nature|Science|Cell|柳叶刀|顶刊|研究成果|科研成果|院士增选|院士名单|科研团队|研究团队",alltext,re.I) and re.search(r"发表|发现|揭示|研发|研制|突破|成果|提出|实现",t):
             return result(77,"科研与学术","重点高校实质性科研成果")
+        if is_trusted:
+            if re.search(r"学位\s*[+＋]|高层次人才培养专项|学位授予点|学位授权点|研究生教育改革|博士生培养",t) and re.search(
+                    r"试行|管理办法|解读|政策|协同育人|联合培养|改革|评估|撤销|新增|调整|质量保障",alltext):
+                return result(88,"教育政策","学位制度及研究生培养改革")
+            if re.search(r"教材|评价激励|课程体系",t) and re.search(r"教材",alltext) and re.search(
+                    r"教育部|全国|国家级|中国原创性教材",alltext) and re.search(r"试点|改革|制度建设",alltext):
+                return result(82,"教育政策","国家教材建设与评价改革")
+            if re.search(r"全国杰出专业技术人才|国家卓越工程师|国家教学名师|国家级教学成果奖|国家杰出工程师",t) and re.search(
+                    r"获评|获得|荣获|表彰|授予|入选|揭晓",t) and re.search(r"教授|大学|高校|研究院|研究所",alltext):
+                return result(85,"人事变动","高校人才获国家级表彰")
+            if re.search(r"大学|高校|学院",alltext) and re.search(r"捐[资赠款]?\s*[\d.]+[万亿]|捐赠|捐资",t) and re.search(
+                    r"(?:\d{3,}(?:\.\d+)?万|[1-9]\d*(?:\.\d+)?亿|[一二三四五六七八九十]千万|亿元)",alltext) and re.search(
+                    r"基金|科研|人才培养|助学|奖学|学科建设",alltext):
+                return result(80,"教育要闻","高校获重要教育或科研捐赠")
+            if re.search(r"多所高校|多所大学|高校学生|高校资助|大学生",t) and re.search(r"资助|助学贷款|奖助学金|助学金",t) and re.search(
+                    r"多所|全国|标准|新规|实施|提高|新政|机制|扩大",t):
+                return result(76,"教育要闻","高校经费与学生资助制度")
+            if re.search(r"(?:高校|大学|研究生|本科|学科|留学)",alltext) and re.search(
+                    r"跨省招生|扩大招生|扩招|缩招|专业调整|新设专业|停招|本科专业|学科布局|联合学位|中外合作办学|留学基金委|国际合作培养|联合研究中心|联合实验室|来华留学",t) and re.search(
+                    r"新增|扩大|调整|获批|入选|实施|改革|发布|立项|启动|签署|停招|扩招|成立|建立|设立|取消|减少",t):
+                return result(79,"教育要闻","高校招生、学科调整或跨境教育合作")
+            if re.search(r"大学|高校|研究院|研究所|中国科学院",alltext) and re.search(
+                    r"科研团队|教授团队|课题组|研究团队|团队在|院士团队|研究人员",alltext) and re.search(
+                    r"揭示|发现|提出|阐明|构建|研制|新进展|实现|取得.*进展|首次|研发|解析|新机制|新方法",t) and re.search(
+                    r"发表|刊发|期刊|论文|登上|成果|Nature|Science|Cell|自然[·》]|科学[》]|国家重点实验室",alltext,re.I):
+                return result(77,"科研与学术","高校和科研院所正式公布的研究进展")
         return result(-1,"","与核心选题不符")
     school = host_school(n.get("source_url")) or host_school(n.get("url"))
     if school:
@@ -140,14 +166,28 @@ def classify(n):
     if school:
         # A research headline need not repeat the university's name or use a superlative.
         study = re.search(r"\b(stud(?:y|ies)|research(?:ers)?|scientists?|physicists?|engineers?|"
-                          r"experiments?|data analysis|peer review|neurons?|new technique)\b", alltext, re.I)
+                          r"experiments?|data analysis|peer review|neurons?|neuroscientists?|biologists?|chemists?|new technique)\b", alltext, re.I)
         finding = re.search(r"\b(find(?:s|ings)?|found|show(?:s|ed)?|reveal\w*|report(?:s|ed)?|"
                             r"identify|identified|demonstrat\w*|publish\w*|measur\w*|uncover\w*|"
-                            r"discover\w*|explain\w*|develop\w*|detect\w*|evidence|compar\w*)\b",
+                            r"discover\w*|explain\w*|develop\w*|detect\w*|evidence|compar\w*|sheds? (?:new )?light on)\b",
                             t + " " + summary, re.I)
         if study and finding:
             return result(78, "科研与学术", "重点高校官网发布的研究成果")
         if re.search(r"\b(?:dean|department head|head of (?:the )?department|director of (?:the )?institute)\b", t, re.I) and re.search(movement, t, re.I):
             return result(80, "人事变动", "重点高校正式公布的院系或研究机构人事任免")
+    if is_trusted and (edu or school or re.search(r"\b(?:universities|colleges|higher ed|undergraduates?|campus)\b", alltext, re.I)):
+        issue = re.search(
+            r"\b(?:tuition|endowments?|financial aid|student (?:loans?|visas?|debt|aid)|admissions?|enrollments?|"
+            r"academic freedom|faculty (?:pay|union|hiring)|layoffs?|accreditation|research (?:grants?|funding)|"
+            r"international students?|affirmative action|title ix|civil rights|pell grants?|college access|"
+            r"degree programs?|campus closures?|campus safety|academic restructuring|tenure|higher education)\b",t,re.I)
+        action = re.search(
+            r"\b(?:approv\w*|votes?|plans?|merg\w*|suspend\w*|curb\w*|trim\w*|reduc\w*|hikes?|deficits?|"
+            r"cuts?|reforms?|limits?|rules?|regulations?|propos\w*|shut\w*|costs?|fees?|fall\w*|surge\w*|"
+            r"lawsuits?|investigat\w*|rescind\w*|change\w*|rulings?|report\w*|researchers? (?:found|find)|"
+            r"survey|data|restructur\w*|freez\w*|increas\w*|decreas\w*|declin\w*|ris[ei]\w*|settle\w*)\b",t+" "+summary,re.I)
+        if issue and action:
+            return result(78,"教育政策" if gov or re.search(r"\b(?:rules?|legislation|regulations?)\b",t,re.I)
+                          else "教育要闻","高等教育治理、招生、经费及学生权益动态")
     return result(-1,"","与核心选题不符")
 def editorial(n):return classify(n)[0]

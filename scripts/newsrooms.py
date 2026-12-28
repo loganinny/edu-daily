@@ -5,7 +5,32 @@ from html.parser import HTMLParser
 from urllib.parse import urljoin, urlsplit
 
 # The path expressions select story links and exclude section, event and search pages.
+UNIVERSITY_STORY = r"/info/\d+/\d+\.htm[l]?"
 INDEXES = {
+    "https://www.moe.gov.cn/jyb_xwfb/s5147/": r"/jyb_xwfb/s5147/\d{6}/t\d{8}_\d+\.html",
+    "https://www.moe.gov.cn/jyb_xxgk/moe_1777/moe_1778/": r"/(?:[^/]+/)+\d{6}/t\d{8}_\d+\.html",
+    "https://www.eol.cn/news/yaowen/": r"/news/(?:[\w-]+/)+\d{6}/t\d{8}_\d+\.shtml",
+    "https://www.chinanews.com.cn/edu/": r"/[a-z]+/\d{4}/\d\d-\d\d/\d+\.shtml",
+    "https://www.cas.cn/syky/": r"/(?:syky|kyjz|sydt|cm|yjsjy)/(?:[\w-]+/)*\d{6}/t\d{8}_\d+\.shtml",
+    "https://news.nankai.edu.cn/ywsd/index.shtml": r"/ywsd/system/\d{4}/\d{2}/\d{2}/\d+\.shtml",
+    "https://news.sjtu.edu.cn/": r"/(?:jdyw|kydt|jdxw|mtjj)/\d{8}/\d+\.html",
+    "https://news.fudan.edu.cn/": r"/\d{4}/\d{4}/c\d+a\d+/page\.htm",
+    "https://news.ruc.edu.cn/": r"/\d{12,}\.html",
+    "https://www.tsinghua.edu.cn/news/": r"/news/info/\d+/\d+\.htm",
+    "https://news.ustc.edu.cn/": UNIVERSITY_STORY,
+    "https://news.buaa.edu.cn/": UNIVERSITY_STORY,
+    "https://news.xjtu.edu.cn/": UNIVERSITY_STORY,
+    "https://www.view.sdu.edu.cn/": UNIVERSITY_STORY,
+    "https://news.whu.edu.cn/": UNIVERSITY_STORY,
+    "https://www.nju.edu.cn/": UNIVERSITY_STORY,
+    "https://news.mit.edu/": r"/\d{4}/[\w-]+-\d{4}",
+    "https://www.rutgers.edu/news": r"/news/[\w-]+-[\w-]+/?",
+    "https://news.osu.edu/": r"/[\w-]+-[\w-]+-[\w-]+/",
+    "https://www.psu.edu/news": r"/news/[\w-]+/story/[\w-]+/?",
+    "https://news.yale.edu/": r"/\d{4}/\d{2}/\d{2}/[\w-]+/?",
+    "https://www.ed.gov/about/news/press-release": r"/about/news/press-release/[\w-]+/?",
+    "https://www.insidehighered.com/news": r"/news/(?:[\w-]+/)*\d{4}/\d{2}/\d{2}/[\w-]+/?",
+    "https://www.highereddive.com/": r"/news/[\w-]+/\d+/?",
     "https://www.bu.edu/today/": r"/articles/\d{4}/[\w-]+/?",
     "https://news.pku.edu.cn/": r"/info/\d+/\d+\.htm",
     "https://news.pku.edu.cn/xsky.htm": r"/info/\d+/\d+\.htm",
@@ -30,6 +55,9 @@ class Page(HTMLParser):
         self.ld = []
         self.ld_buffer = None
         self.heading = []
+        self.paragraphs = []
+        self.paragraph = None
+        self.text = []
         self.in_heading = False
         self.doc_title = []
         self.in_title = False
@@ -48,6 +76,8 @@ class Page(HTMLParser):
                 self.meta.setdefault(key, a["content"])
         elif tag == "script" and a.get("type", "").lower() == "application/ld+json":
             self.ld_buffer = []
+        elif tag == "p":
+            self.paragraph = []
         elif tag == "h1":
             self.in_heading = True
         elif tag == "title":
@@ -60,15 +90,22 @@ class Page(HTMLParser):
     def handle_data(self, value):
         if self.ld_buffer is not None:
             self.ld_buffer.append(value)
+        if self.paragraph is not None:
+            self.paragraph.append(value)
+        if self.ld_buffer is None and len(self.text) < 250 and value.strip() and len(value) < 180:
+            self.text.append(value.strip())
         if self.in_heading:
             self.heading.append(value)
         if self.in_title:
             self.doc_title.append(value)
         stamp = re.search(r"(?:发布日期|发布时间|发稿时间|发表时间)\s*[：:]\s*(\d{4})[-年/](\d{1,2})[-月/](\d{1,2})", value)
-        if stamp:
+        if stamp and not self.byline_date:
             self.byline_date = "-".join([stamp[1], stamp[2].zfill(2), stamp[3].zfill(2)])
 
     def handle_endtag(self, tag):
+        if tag == "p" and self.paragraph is not None:
+            self.paragraphs.append("".join(self.paragraph))
+            self.paragraph = None
         if tag == "title":
             self.in_title = False
         if tag == "h1":
@@ -93,14 +130,31 @@ class Page(HTMLParser):
                 if any(str(t).split("/")[-1].endswith(("Article", "BlogPosting", "Report")) for t in types):
                     schema = node
                     break
-                pending.extend(node.get("@graph", []))
+                graph = node.get("@graph")
+                if isinstance(graph, list):
+                    pending.extend(graph)
         fallback = re.sub(r"(?:—新闻—科学网|-北京大学新闻网)$", "", "".join(self.doc_title).strip())
-        title = "".join(self.heading).strip() or schema.get("headline") or self.meta.get("og:title") or fallback
+        heading = "".join(self.heading).strip()
+        title = heading or schema.get("headline") or self.meta.get("og:title") or self.meta.get("articletitle") or fallback
+        if isinstance(title, str):
+            title = re.sub(r"(?:-(?:南开要闻|综合新闻)-南开大学|[-_](?:[\u4e00-\u9fff]+大学)?新闻网|_交大要闻_上海交通大学新闻学术网| —教育在线)$", "", title).strip()
+        text = " ".join(self.text)
+        label = re.search(r"(?:发布日期|发布时间|发稿时间|发表时间|时间\s*\|)\s*[：:]?\s*(20\d\d)[年./-](\d\d?)[月./-](\d\d?)", text)
+        if not self.byline_date and label:
+            self.byline_date = "-".join([label[1], label[2].zfill(2), label[3].zfill(2)])
         date = (self.meta.get("article:published_time") or schema.get("datePublished")
                 or self.meta.get("datepublished") or self.meta.get("citation_publication_date")
                 or self.meta.get("publishdate") or self.meta.get("pubdate") or self.meta.get("publishdateformat")
-                or self.meta.get("articlepublishdate") or self.public_time or self.byline_date)
+                or self.meta.get("articlepublishdate") or self.meta.get("pubtime") or self.meta.get("dc.date.issued")
+                or self.meta.get("publish_time") or self.meta.get("publication_date") or self.meta.get("publish_time_format")
+                or self.public_time or self.byline_date)
         summary = self.meta.get("og:description") or schema.get("description") or self.meta.get("description", "")
+        if not isinstance(summary, str) or not summary.strip() or summary.strip() == title:
+            summary = next((p for p in self.paragraphs if len(p.strip()) >= 40
+                            and not re.search(r"版权所有|隐私政策|copyright|subscribe to|cookies|sign up for", p, re.I)), "")
+        summary = re.sub(r"\s+", " ", summary).strip()
+        if len(summary) > 220:
+            summary = summary[:217] + "…"
         dois = {urlsplit(link).path.strip("/") for link in self.links
                 if urlsplit(link).hostname in {"doi.org", "dx.doi.org"} and urlsplit(link).path.startswith("/10.")}
         return title, date, summary, next(iter(dois)) if len(dois) == 1 else ""
@@ -126,7 +180,19 @@ def articles(index_url, read, target):
         url = parsed._replace(query="", fragment="").geturl()
         if url not in urls:
             urls.append(url)
+    # Prioritize date-bearing paths. The article's own publication date is still required.
+    def priority(url):
+        path = urlsplit(url).path
+        return 0 if any(x in path for x in (target.strftime("%Y%m%d"), target.strftime("%Y/%m%d/"),
+                                             target.strftime("-%m%d"), target.strftime("%Y/%m-%d"))) else 1
+
+    urls.sort(key=priority)
+    if not urls:
+        if not any(re.fullmatch(paths, urlsplit(urljoin(index_url, h)).path) for h in index.links):
+            raise ValueError("No matching news links in publisher index")
+        return
     failures = []
+    dated = 0
     for url in urls[:16]:
         try:
             page = publisher_page(read(url))
@@ -134,7 +200,10 @@ def articles(index_url, read, target):
             failures.append(str(error))
             continue
         title, date, summary, doi = page.article_fields()
-        if isinstance(title, str) and isinstance(date, str):
+        if isinstance(title, str) and isinstance(date, str) and date:
+            dated += 1
             yield url, title, date, summary if isinstance(summary, str) else "", doi
-    if urls and len(failures) == min(len(urls), 16):
+    if len(failures) == min(len(urls), 16):
         raise OSError("Could not read article pages: " + failures[0])
+    if not dated and len(urls) >= 3:
+        raise ValueError("No publication metadata on publisher pages")

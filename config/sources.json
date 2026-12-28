@@ -838,5 +838,285 @@
     "中国",
     "科学网",
     "https://news.sciencenet.cn/"
+  ],
+  [
+    "中国",
+    "教育部·媒体聚焦",
+    "https://www.moe.gov.cn/jyb_xwfb/s5147/"
+  ],
+  [
+    "中国",
+    "教育部·政策文件",
+    "https://www.moe.gov.cn/jyb_xxgk/moe_1777/moe_1778/"
+  ],
+  [
+    "中国",
+    "教育在线",
+    "https://www.eol.cn/news/yaowen/"
+  ],
+  [
+    "中国",
+    "中国新闻网·教育",
+    "https://www.chinanews.com.cn/edu/"
+  ],
+  [
+    "中国",
+    "中国科学院",
+    "https://www.cas.cn/syky/"
+  ],
+  [
+    "中国",
+    "南开大学·南开要闻",
+    "https://news.nankai.edu.cn/ywsd/index.shtml"
+  ],
+  [
+    "中国",
+    "上海交通大学",
+    "https://news.sjtu.edu.cn/"
+  ],
+  [
+    "中国",
+    "复旦大学",
+    "https://news.fudan.edu.cn/"
+  ],
+  [
+    "中国",
+    "中国人民大学",
+    "https://news.ruc.edu.cn/"
+  ],
+  [
+    "中国",
+    "清华大学",
+    "https://www.tsinghua.edu.cn/news/"
+  ],
+  [
+    "中国",
+    "中国科学技术大学",
+    "https://news.ustc.edu.cn/"
+  ],
+  [
+    "中国",
+    "北京航空航天大学",
+    "https://news.buaa.edu.cn/"
+  ],
+  [
+    "中国",
+    "西安交通大学",
+    "https://news.xjtu.edu.cn/"
+  ],
+  [
+    "中国",
+    "山东大学",
+    "https://www.view.sdu.edu.cn/"
+  ],
+  [
+    "中国",
+    "武汉大学",
+    "https://news.whu.edu.cn/"
+  ],
+  [
+    "中国",
+    "南京大学",
+    "https://www.nju.edu.cn/"
+  ],
+  [
+    "美国",
+    "MIT News · Latest",
+    "https://news.mit.edu/"
+  ],
+  [
+    "美国",
+    "Rutgers Today",
+    "https://www.rutgers.edu/news"
+  ],
+  [
+    "美国",
+    "Ohio State News",
+    "https://news.osu.edu/"
+  ],
+  [
+    "美国",
+    "Penn State News",
+    "https://www.psu.edu/news"
+  ],
+  [
+    "美国",
+    "Yale News · Latest",
+    "https://news.yale.edu/"
+  ],
+  [
+    "美国",
+    "U.S. Department of Education",
+    "https://www.ed.gov/about/news/press-release"
+  ],
+  [
+    "美国",
+    "Inside Higher Ed · News",
+    "https://www.insidehighered.com/news"
+  ],
+  [
+    "美国",
+    "Higher Ed Dive · Latest",
+    "https://www.highereddive.com/"
+  ],
+  [
+    "美国",
+    "EdSource",
+    "https://edsource.org/feed"
+  ],
+  [
+    "美国",
+    "Chalkbeat",
+    "https://www.chalkbeat.org/arc/outboundfeeds/rss/"
+  ],
+  [
+    "美国",
+    "Education Next",
+    "https://www.educationnext.org/feed/"
+  ],
+  [
+    "美国",
+    "The Conversation · Education",
+    "https://theconversation.com/us/education/articles.atom"
+  ],
+  [
+    "美国",
+    "Johns Hopkins Hub",
+    "https://hub.jhu.edu/feed/"
+  ],
+  [
+    "美国",
+    "University of Chicago News",
+    "https://news.uchicago.edu/rss.xml"
+  ],
+  [
+    "美国",
+    "Georgia Tech News",
+    "https://news.gatech.edu/rss.xml"
+  ],
+  [
+    "美国",
+    "University of Virginia Today",
+    "https://news.virginia.edu/news-feed"
+  ],
+  [
+    "美国",
+    "Carnegie Mellon University",
+    "https://www.cmu.edu/news/stories/archives/feed.rss"
+  ],
+  [
+    "美国",
+    "University of Wisconsin–Madison",
+    "https://news.wisc.edu/feed/"
+  ],
+  [
+    "美国",
+    "Penn State World Campus",
+    "https://www.worldcampus.psu.edu/about-us/news-and-features/feed"
+  ],
+  [
+    "美国",
+    "University of Texas at Austin",
+    "https://news.utexas.edu/feed/"
+  ],
+  [
+    "美国",
+    "University of Florida News",
+    "https://news.ufl.edu/feed/"
+  ],
+  [
+    "美国",
+    "Washington University in St. Louis",
+    "https://source.washu.edu/feed/"
+  ],
+  [
+    "美国",
+    "Vanderbilt University",
+    "https://news.vanderbilt.edu/feed/"
+  ],
+  [
+    "美国",
+    "Northwestern Now",
+    "https://news.northwestern.edu/feeds/allStories/"
+  ],
+  [
+    "美国",
+    "Notre Dame News",
+    "https://news.nd.edu/news/feed/"
+  ],
+  [
+    "美国",
+    "University of Southern California",
+    "https://today.usc.edu/feed/"
+  ],
+  [
+    "美国",
+    "Stony Brook University News",
+    "https://news.stonybrook.edu/feed/"
+  ],
+  [
+    "美国",
+    "University of California San Diego",
+    "https://today.ucsd.edu/feeds/news"
+  ],
+  [
+    "美国",
+    "University of California Davis",
+    "https://www.ucdavis.edu/news/rss"
+  ],
+  [
+    "美国",
+    "NC State News",
+    "https://news.ncsu.edu/feed/"
+  ],
+  [
+    "美国",
+    "Purdue University News",
+    "https://www.purdue.edu/newsroom/feed/"
+  ],
+  [
+    "美国",
+    "Case Western Reserve University",
+    "https://thedaily.case.edu/feed/"
+  ],
+  [
+    "美国",
+    "Tufts Now",
+    "https://now.tufts.edu/rss.xml"
+  ],
+  [
+    "美国",
+    "University of Maryland",
+    "https://today.umd.edu/feed"
+  ],
+  [
+    "美国",
+    "Georgetown University",
+    "https://www.georgetown.edu/feed/"
+  ],
+  [
+    "美国",
+    "Duke Today",
+    "https://today.duke.edu/xml/rss.xml"
+  ],
+  [
+    "美国",
+    "University of Pittsburgh",
+    "https://www.pitt.edu/pittwire/rss.xml"
+  ],
+  [
+    "美国",
+    "The Harvard Crimson",
+    "https://www.thecrimson.com/feeds/section/news/"
+  ],
+  [
+    "美国",
+    "The Daily Pennsylvanian",
+    "https://www.thedp.com/section/news.xml"
+  ],
+  [
+    "美国",
+    "The Cornell Daily Sun",
+    "https://www.cornellsun.com/section/news.xml"
   ]
 ]

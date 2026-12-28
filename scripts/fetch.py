@@ -40,7 +40,12 @@ def read_url(url, since=None):
 def date_fields(raw, region):
     if not raw:
         return {}
+    if not isinstance(raw, str):
+        return {}
     raw = raw.strip()
+    localized = re.fullmatch(r"(\d{4})[年./-](\d{1,2})[月./-](\d{1,2})日?(?:\s+\d\d?:\d\d(?::\d\d)?)?", raw)
+    if localized:
+        raw = f"{localized[1]}-{localized[2].zfill(2)}-{localized[3].zfill(2)}"
     if re.fullmatch(r"\d{4}[-/]\d{2}[-/]\d{2}", raw):
         try:
             day = dt.date.fromisoformat(raw.replace("/", "-")).isoformat()
@@ -78,6 +83,8 @@ def collect(source_spec, since=None, until=None):
         if doi:
             row["research_doi"] = doi.lower()
         if title and publisher and not hard_exclusion(row):
+            if direct:
+                row["date_evidence"] = "publisher_page" if query in INDEXES else "publisher_feed"
             out.append(row)
 
     if query in INDEXES:
@@ -103,10 +110,11 @@ def collect(source_spec, since=None, until=None):
         root = ET.fromstring(payload)
         if root.tag.split("}")[-1].lower() not in ("rss", "feed", "rdf"):
             raise ValueError("Not a news feed")
-    except (OSError, ValueError, ET.ParseError):
+    except (OSError, ValueError, ET.ParseError) as error:
         # Campus domains are also queried independently. Surface a broken direct feed.
         if not direct or region == "美国" and ".edu" in query:
             raise
+        print("Feed fallback:", source, str(error)[:90])
         domain = urllib.parse.urlsplit(url).hostname
         return collect((region, source, "site:" + domain), None, until)
 

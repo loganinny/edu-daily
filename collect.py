@@ -1,7 +1,7 @@
 import concurrent.futures, datetime as dt, hashlib, json, os
 from collections import Counter
 from pathlib import Path
-from scripts.edition import EASTERN as TZ, publication_day, target_day
+from scripts.edition import EASTERN as TZ, publication_day, target_day, scheduled_region
 from scripts.campuses import SCHOOLS, IVY, campus_sources, campus_tags
 from scripts.fetch import collect
 from scripts.verify_publication import publisher_host, verify_index_rows
@@ -73,6 +73,11 @@ def main():
     mode = os.environ.get("COLLECT_MODE", "full")
     if mode not in ("full", "incremental") or region not in ("all", "美国", "中国"):
         raise SystemExit("Invalid collection parameters")
+    p = Path("news.json")
+    old = json.loads(p.read_text()) if p.exists() else {}
+    same_edition = old.get("publication_day") == target.isoformat()
+    region = scheduled_region(region, old, target, os.environ.get("GITHUB_EVENT_NAME") == "schedule")
+    print("Edition:", target, "region:", region, "mode:", mode)
     sources = json.loads(Path("config/sources.json").read_text())
     quick = os.environ.get("COLLECT_PROFILE") == "core"
     campus_queries = list(campus_sources())
@@ -88,14 +93,14 @@ def main():
         for school in json.loads(Path("config/universities_cn.json").read_text()):
             sources.append(("中国", school, f'"{school}" (校长 OR 党委书记 OR 院士 OR 杰青 OR 长江学者) (任命 OR 履新 OR 当选 OR 获奖 OR 突破)'))
     sources = list({source_key(s): s for s in sources if region == "all" or s[0] == region}.values())
-    p = Path("news.json")
-    old = json.loads(p.read_text()) if p.exists() else {}
-    same_edition = old.get("publication_day") == target.isoformat()
     state = dict(old.get("checkpoints", {})) if same_edition else {}
     campus_status = dict(old.get("coverage", {}).get("campus_checks", {})) if same_edition else {}
     campus_keys = {source_key(s): s[1] for s in campus_queries}
     rows, failures, region_stats = [], [], {}
     success = 0
+    raw_titles = {}
+    publisher_counts = {}
+    seen_search = set()
 
     def run_batch(batch):
         nonlocal success
@@ -117,8 +122,17 @@ def main():
                     continue
                 if key in campus_keys:
                     campus_status[campus_keys[key]] = {"ok": True, "candidates": len(found)}
+                if s[2].startswith("https://"):
+                    publisher_counts[s[1]] = len(found)
                 for n in found:
                     n["score"], n["category"], n["reason"] = classify(n)
+                    key_title = (n["source_url"], n["title"])
+                    scores = raw_titles.setdefault(s[0], {})
+                    scores[key_title] = max(n["score"], scores.get(key_title, -1))
+                    if publisher_host(n.get("url")) == "news.google.com" and n["score"] >= 0 and key_title not in seen_search:
+                        seen_search.add(key_title)
+                        sample = [s[0], n["source"], n["title"][:135]]
+                        print("Index candidate", json.dumps(sample, ensure_ascii=False).replace("##[", "# ["))
                     stats["direct_candidates"] += int(publisher_host(n.get("url")) != "news.google.com")
                     stats["rejected_before_verification"] += int(n["score"] < 0)
                 rows.extend(found)
@@ -147,7 +161,12 @@ def main():
         unverified += skipped
         rows[start:] = verified
         selected, added = combine(old, rows, target, rules["regional_target"], rules["maximum_total"])
+    print("Publisher inputs (dated rows):", json.dumps(publisher_counts, ensure_ascii=False, sort_keys=True))
+    print("Source errors:", json.dumps(failures[:40], ensure_ascii=False).replace("##[", "# ["))
     for r, stats in region_stats.items():
+        scores = raw_titles.get(r, {})
+        stats["distinct_candidates"] = len(scores)
+        stats["distinct_screened_in"] = sum(score >= 0 for score in scores.values())
         candidates = {n["title"]: n for n in rows if n["region"] == r}
         stats["unique_titles"] = len(candidates)
         stats["eligible_titles"] = sum(n["score"] >= 0 for n in candidates.values())
@@ -166,7 +185,9 @@ def main():
     regional_updates = dict(old.get("regional_updates", {})) if same_edition else {}
     for r, stats in region_stats.items():
         count = coverage["by_region"][r]
-        regional_updates[r] = {"updated": now.isoformat(), "count": count, "target": rules["regional_target"],
+        if count < rules["regional_target"]:
+            print(f"::warning::{r} {target} 仅核实 {count}/{rules['regional_target']} 条，请检查信源及核验统计")
+        regional_updates[r] = {"updated": now.isoformat(), "stats": stats, "count": count, "target": rules["regional_target"],
                                "met": count >= rules["regional_target"] and bool(stats["successful"])}
     result = {"edition_date": target.isoformat(), "publication_day": target.isoformat(),
               "updated": dt.datetime.now(TZ).strftime("%Y-%m-%d %H:%M ET"),

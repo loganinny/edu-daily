@@ -33,3 +33,15 @@ def publication_day(article):
         return timestamp.astimezone(region_zone(article.get("region"))).date()
     except ValueError:
         return None
+
+
+def scheduled_region(requested, old, target, scheduled):
+    """A delayed regional job can be the first job of a new ET edition."""
+    if not scheduled or requested == "all":
+        return requested
+    if old.get("publication_day") != target.isoformat():
+        return "all"
+    other = "美国" if requested == "中国" else "中国"
+    if not old.get("regional_updates", {}).get(other, {}).get("met"):
+        return "all"
+    return requested
