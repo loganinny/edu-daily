@@ -1,7 +1,14 @@
 import re, difflib, unicodedata
 from urllib.parse import urlsplit, parse_qsl, urlencode, urlunsplit
 def clean_title(t, source=""):
-    t=unicodedata.normalize("NFKC",t).strip()
+    t=" ".join(unicodedata.normalize("NFKC",t).split())
+    # Desktop and mobile headlines can both appear in the same HTML response.
+    # Apply this to retained items as well as new rows, before event matching.
+    midpoint=len(t)//2
+    if midpoint >= 10:
+        first=t[:midpoint]
+        if t[midpoint:].strip()==first:
+            t=first
     for suffix in [source,"Newswise","EurekAlert!","EurekAlert","Phys.org","ScienceDaily"]:
         if suffix:
             t=re.sub(r"\s*(?:\||\s[-–—])\s*"+re.escape(suffix)+r"\s*$","",t,flags=re.I)

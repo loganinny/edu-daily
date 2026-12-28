@@ -100,3 +100,17 @@ class PublisherIssueTests(unittest.TestCase):
         page=Page('<b>菜单</b>'*270 + '<h1>中国留学生人数增长</h1><div>2026年12月27日 06:01 来 源：中国新闻网</div>')
         self.assertEqual(page.article_fields("https://www.chinanews.com.cn/gj/2026/12-27/1.shtml")[1],
                          "2026年12月27日")
+
+    def test_one_headline_when_mobile_and_desktop_titles_repeat(self):
+        from scripts.deduplicate import clean_title
+        from collect import combine
+        title = "哈萨克斯坦推进高等教育国际化 中国留学生占比持续上升"
+        for separator in ("", " ", "\r\n                "):
+            doubled=title+separator+title
+            self.assertEqual(clean_title(doubled),title)
+            row=dict(region="中国",source="中国新闻网",url="https://www.chinanews.com.cn/gj/2026/12-27/1.shtml",
+                     published="2026-12-27",publication_date="2026-12-27",title=doubled)
+            retained, added=combine({"articles":[row]},[],dt.date(2026,12,27))
+            self.assertEqual([x["title"] for x in retained], [title])
+            self.assertEqual(added,0)
+        self.assertEqual(clean_title(title+" "+title+"的原因"),title+" "+title+"的原因")
