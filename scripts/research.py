@@ -1,0 +1,74 @@
+"""Look for specific university participation when a research feed omits the institution."""
+import re
+from urllib.parse import urlsplit
+
+from scripts.campuses import SCHOOLS
+from scripts.deduplicate import clean_title, similar
+from scripts.newsrooms import publisher_page
+
+SCIENCE_HOSTS = {"scitechdaily.com", "sciencedaily.com", "phys.org", "earth.com"}
+_SCHOOLS = {
+    name: re.compile(r"(?<!\w)" + re.escape(name) + r"(?!\w)", re.I)
+    for name in SCHOOLS
+}
+_ACTIVITY = re.compile(
+    r"\b(?:research(?:ers?)?|scientists?|investigators?|physicists?|engineers?|team|study|paper|"
+    r"published|professors?|co-authors?|co-led|discovery|experiments?|findings?|led by)\b", re.I)
+_FINDING = re.compile(
+    r"\b(?:discover\w*|find\w*|found|reveal\w*|report\w*|measur\w*|identif\w*|"
+    r"develop\w*|demonstrat\w*|published|detect\w*|captured|created|built|timed|"
+    r"study|research shows|observed|designed|documented|uncover\w*)\b", re.I)
+
+
+def domain(url):
+    return (urlsplit(url).hostname or "").removeprefix("www.")
+
+
+def affiliations(text):
+    # Match full institutional names, not ambiguous single-word campus or place names.
+    names = []
+    for name, pattern in _SCHOOLS.items():
+        match = pattern.search(text)
+        if not match:
+            continue
+        context = text[max(0,match.start()-180):match.end()+180]
+        if _ACTIVITY.search(context) and _FINDING.search(text):
+            names.append(name)
+    return names
+
+
+def check_research(row, read, date_fields):
+    url = row["url"]
+    if domain(url) != domain(row["source_url"]) or urlsplit(url).scheme != "https":
+        return False
+    article = publisher_page(read(url))
+    title, stamp, _, doi = article.article_fields(url)
+    if not isinstance(title, str) or not similar(row["title"], clean_title(title,row["source"])):
+        return False
+    # A conflict with the story itself overrides its feed. Never copy search-index dates.
+    if stamp and date_fields(stamp, "美国").get("publication_date") != row["publication_date"]:
+        return False
+    body = []
+    for para in article.paragraphs:
+        text = " ".join(para.split())
+        if re.match(r"(?:references?:|related (?:stories|articles)|more information:|journal reference:)",text,re.I):
+            break
+        if len(text) > 40:
+            body.append(text)
+        if len(body) == 12:
+            break
+    names = affiliations(" ".join([row["title"], *body])[:4800])
+    if not names:
+        return False
+    row["research_institutions"] = names
+    if doi:
+        row["research_doi"] = doi.lower()
+    if stamp:
+        row["date_evidence"] = "publisher_page"
+    # Quote only a short lead naming the participating institution.
+    for para in body:
+        if any(name.lower() in para.lower() for name in names):
+            row["summary"] = para if len(para)<=220 else para[:217]+"…"
+            row["summary_kind"] = "source_excerpt"
+            break
+    return True

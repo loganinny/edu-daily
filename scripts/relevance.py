@@ -1,6 +1,7 @@
 import re,json
 from pathlib import Path
-from scripts.campuses import host_school
+from scripts.campuses import host_school, SCHOOLS
+from scripts.research import SCIENCE_HOSTS
 from urllib.parse import urlsplit
 ROOT=Path(__file__).resolve().parents[1]
 us_schools=json.loads((ROOT/'config/universities_us.json').read_text())
@@ -21,7 +22,7 @@ def host(n):
     return (urlsplit(n.get("source_url") or n.get("url") or "").hostname or "").lower()
 def trusted(n):
     h=host(n);s=n.get("source","")
-    return bool(re.search(r"\.(edu|gov)(\.cn)?$",h) or any(h==x or h.endswith("."+x) for x in ("cas.cn","science.org","nature.com","reuters.com","apnews.com","nytimes.com","wsj.com","washingtonpost.com","insidehighered.com","chronicle.com","highereddive.com","news.cn","xinhuanet.com","people.com.cn","gmw.cn","eol.cn","stdaily.com","sciencenet.cn","ed.gov","nsf.gov","cae.cn","infzm.com","thepaper.cn","bjnews.com.cn","ce.cn","politico.com","thehill.com","bostonglobe.com","nafsa.org","iie.org","aau.edu","uncf.org","nasonline.org","nam.edu","nae.edu","acenet.edu","edsource.org","inquirer.com","npr.org","timeshighereducation.com","theguardian.com","hechingerreport.org","edweek.org","chinanews.com.cn","jyb.cn","educationnext.org","chalkbeat.org","thecrimson.com","thedp.com","cornellsun.com")) or re.search(r"Reuters|Associated Press|Washington Post|New York Times|Wall Street Journal|Inside Higher Ed|Chronicle of Higher Education|新华社|人民日报|中国科学院|教育部|科技日报|光明日报|教育在线|加州理工",s,re.I))
+    return bool(re.search(r"\.(edu|gov)(\.cn)?$",h) or any(h==x or h.endswith("."+x) for x in ("cas.cn","science.org","nature.com","reuters.com","apnews.com","nytimes.com","wsj.com","washingtonpost.com","insidehighered.com","chronicle.com","highereddive.com","news.cn","xinhuanet.com","people.com.cn","gmw.cn","eol.cn","stdaily.com","sciencenet.cn","ed.gov","nsf.gov","cae.cn","infzm.com","thepaper.cn","bjnews.com.cn","ce.cn","politico.com","thehill.com","bostonglobe.com","nafsa.org","iie.org","aau.edu","uncf.org","nasonline.org","nam.edu","nae.edu","acenet.edu","edsource.org","inquirer.com","npr.org","thegrio.com","timeshighereducation.com","theguardian.com","hechingerreport.org","edweek.org","chinanews.com.cn","jyb.cn","educationnext.org","chalkbeat.org","thecrimson.com","thedp.com","cornellsun.com")) or re.search(r"Reuters|Associated Press|Washington Post|New York Times|Wall Street Journal|Inside Higher Ed|Chronicle of Higher Education|新华社|人民日报|中国科学院|教育部|科技日报|光明日报|教育在线|加州理工",s,re.I))
 def result(score,category,reason):return score,category,reason
 # Topic exclusions run before scoring, even for manually verified or retained items.
 SPORTS_TITLE=r"\b(?:sports?|athletics?|athletes?|NCAA|NIL|football|basketball|baseball|softball|soccer|hockey|volleyball|tennis|lacrosse|wrestling|swimming|playoffs?|bowl game|game recap|coaches?|coaching|recruiting class|touchdown|scoreboard|quarterback|championship|CFP)\b"
@@ -38,7 +39,7 @@ def hard_exclusion(n):
         if re.search(r"\b(?:career advising|early career faculty development fund|faculty activity reporting|"
                      r"research funding opportunities|career services|funding opportunities|employment listings)\b",t,re.I):
             return "求职、资金申报或校内事务页面"
-        if re.search(r"(?:^|\.)(?:guides|libguides|researchguides|careers|jobs|muse)\.", source_host) or re.search(
+        if re.search(r"(?:^|\.)(?:slashtest|ezproxy|guides|libguides|researchguides|careers|jobs|muse)\.", source_host) or re.search(
                 r"Library Research Guides|Project MUSE", s, re.I):
             return "图书馆指南、目录或职位页面"
         if re.search(r"\b(?:research funding database training|database training|travel fund for|"
@@ -124,14 +125,10 @@ def classify(n):
                 return result(77,"科研与学术","高校和科研院所正式公布的研究进展")
         return result(-1,"","与核心选题不符")
     school = host_school(n.get("source_url")) or host_school(n.get("url"))
-    if h.removeprefix("www.") in {"scitechdaily.com","sciencedaily.com"}:
-        # General science syndicators must name a US campus and report its actual research.
-        if (school_match(t+" "+summary) and
-                re.search(r"\b(?:university|college|institute of technology|MIT|UCLA|NYU)\b",summary,re.I)
-                and re.search(r"\b(?:researchers?|scientists?|physicists?|study|team|engineers?)\b",alltext,re.I)
-                and re.search(r"\b(?:discover\w*|find\w*|found|reveal\w*|report\w*|measure\w*|identif\w*|"
-                              r"develop\w*|demonstrat\w*|published|detect\w*|captured|creat\w*)\b",alltext,re.I)):
-            return result(76, "科研与学术", "报道明确列出美国重点高校及其研究成果")
+    if h.removeprefix("www.") in SCIENCE_HOSTS:
+        if n.get("date_evidence") in {"publisher_page", "publisher_feed"} and any(
+                name in SCHOOLS for name in n.get("research_institutions", [])):
+            return result(76, "科研与学术", "原文确认美国重点高校参与研究")
         return result(-1, "", "未核实美国高校参与的研究")
     if school:
         alltext += " " + school
@@ -141,6 +138,10 @@ def classify(n):
     if re.search(r"Nobel Prize|Fields Medal|Turing Award|Lasker Award|Wolf Prize|Breakthrough Prize|National Medal of Science|National Medal of Technology",t,re.I) and re.search(r"win|award|receiv|honor|announc|laureate|recipient",t,re.I):return result(100,"科研与学术","国际重大奖项")
     gov=re.search(r"White House|Trump|U\.S\. President|US President|Department of Education|Education Secretary|Secretary of Education|Deputy Secretary of Education|Under Secretary of Education|Education Department|Congress|Supreme Court|federal court|appeals court|appeals judge|court of appeals|federal judge|Senate|House of Representatives",alltext,re.I)
     edu=re.search(r"higher ed|universit|college|postsecondary|student aid|student loan|research funding|Pell Grant|GI Bill|law school|accredit|international student|foreign student|foreign nationals|student visa|F-1 visa|academic freedom|HBCU|research grants|faculty",t+" "+summary,re.I)
+    if is_trusted and edu and re.search(r"\b(?:grant|funding|funds|aid)\b",t,re.I) and re.search(
+            r"\b(?:cancel\w*|reinstat\w*|receiv\w*|restor\w*|freeze|rescind\w*)\b",t,re.I) and re.search(
+            r"\b(?:HBCUs?|colleges?|universities|university|faculty)\b",t+" "+summary,re.I):
+        return result(84,"教育政策","高等教育资助与项目经费变动")
     if is_trusted and gov and edu and re.search(r"executive order|major|national|federal|setback|court|injunction|signs|announc|rule|legislation|budget|report|speech|ruling|abolish|overhaul|reform|bill|ban|cut|funding|appeal|revoke|retain|accredit|passes|opens|strike|blocks|restore|lawsuit|sue",t,re.I):return result(95,"教育政策","联邦高教重大政策、立法或诉讼")
     leadership=r"\b(?:president|vice president|provost|chancellor|vice chancellor|board chair|chair of (?:the )?board|chair of (?:the )?trustees|trustees chair|regents chair|chief academic officer)\b"
     movement=r"appoint|elect|names?\b|named|select|resign|retir|steps? down|stepping down|departure|inaugurat|interim|succeed|oust|contract extension|continue to lead|conclude tenure|leadership transition|to lead"

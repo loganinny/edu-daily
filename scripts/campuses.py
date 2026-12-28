@@ -49,6 +49,7 @@ def campus_tags(article):
         return []
     names = set(_names(article.get("title", ""), article.get("source", ""),
                        article.get("source_url", ""), article.get("url", "")))
+    names.update(name for name in article.get("research_institutions", []) if name in SCHOOLS)
     for link in article.get("related_sources", []):
         school = host_school(link.get("url"))
         if school:

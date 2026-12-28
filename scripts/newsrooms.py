@@ -78,6 +78,7 @@ class Page(HTMLParser):
         self.doc_title = []
         self.in_title = False
         self.public_time = ""
+        self.time_tags = []
         self.byline_date = ""
         self.feed(document)
         self.close()
@@ -100,8 +101,10 @@ class Page(HTMLParser):
             self.in_title = True
         elif tag == "time" and a.get("datetime"):
             role = " ".join(a.get(k, "") for k in ("itemprop", "property", "class")).lower()
-            if any(p in role for p in ("datepublished", "datecreated", "date-published", "published")) and "modif" not in role:
-                self.public_time = a["datetime"]
+            if not re.search("modif|updat|revis|event|enddate|startdate",role):
+                if any(p in role for p in ("datepublished", "date-published", "published", "pubdate", "post-date", "publish-date")):
+                    self.public_time = self.public_time or a["datetime"]
+                self.time_tags.append(a["datetime"])
 
     def handle_data(self, value):
         if self.ld_buffer is not None:
@@ -137,6 +140,9 @@ class Page(HTMLParser):
         """Restricted templates for publishers that use an unlabeled date in the masthead."""
         host = urlsplit(url).hostname
         text = " ".join(self.text)
+        if host in {"today.duke.edu","www.pitt.edu","today.ucsd.edu","news.njit.edu"}:
+            if len(self.time_tags) == 1 and not re.search(r"\b(?:updated|last modified)\b",text,re.I):
+                return self.time_tags[0]
         if host == "news.mit.edu":
             m = re.search(r"([A-Z][a-z]+ \d{1,2}, 20\d\d)\s+Press (?:Inquiries|Contact)", text)
             if m:
@@ -149,6 +155,10 @@ class Page(HTMLParser):
                           r"(?:\s+\d\d?:\d\d)?\s*(?:浏览量|点击数|浏览次数|浏览数|点击量|访问量)", text)
             if m and not re.search(r"更新|修改", text[max(0,m.start()-8):m.start()]):
                 return m[1]
+        if host in {"news.ustc.edu.cn","news.tju.edu.cn","neunews.neu.edu.cn"}:
+            stamp = re.search(r"(?:时间|日期)\s*[：:]\s*(20\d\d[年./-]\d{1,2}[月./-]\d{1,2}日?)\s*(?:来源|作者|浏览|点击|供稿)",text)
+            if stamp and not re.search(r"修改|更新",text[max(0,stamp.start()-6):stamp.start()]):
+                return stamp[1]
         elif host == "www.ysu.edu.cn":
             heading = "".join(self.heading).strip()
             if len(heading) > 5:

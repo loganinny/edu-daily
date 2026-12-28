@@ -1173,5 +1173,20 @@
     "美国",
     "Academic governance and budgets",
     "(site:edu OR site:bostonglobe.com OR site:insidehighered.com OR site:nytimes.com) (tuition OR layoffs OR academic freedom OR campus closure OR graduate enrollment OR student loans)"
+  ],
+  [
+    "美国",
+    "Phys.org",
+    "https://phys.org/rss-feed/"
+  ],
+  [
+    "美国",
+    "Earth.com",
+    "https://www.earth.com/feed/"
+  ],
+  [
+    "美国",
+    "TheGrio",
+    "https://thegrio.com/feed/"
   ]
 ]

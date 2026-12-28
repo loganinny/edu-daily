@@ -12,6 +12,7 @@ main{padding:24px 0 44px}.overview{display:grid;grid-template-columns:repeat(3,m
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}@media print{body{background:white}.actions,.overview,.filters,.tools,.row-actions,footer,.health{display:none}.mast{background:white;color:black;border-top:0}.mast h1,.edition strong,.brand,.intro,.edition{color:black}.wrap{width:100%}.story{break-inside:avoid}}
 .excerpt-label{font-size:12px;color:var(--muted);font-weight:650}.notice:not(:empty){border-left:3px solid #b58b52;background:#fbf3e5;color:#684b27;padding:9px 12px;margin-bottom:12px;border-radius:0 5px 5px 0}.statbox:focus-visible{outline-offset:-4px}.summary{font-size:16px}.story h2{letter-spacing:-.015em}.controls label{font-size:13px}
 @media(max-width:620px){.summary{font-size:15px}.controls label{font-size:12px}}
+.source-detail{margin:12px 0;border-left:2px solid #7491a7;padding-left:12px}.source-detail strong{color:var(--navy)}.source-detail p{margin:4px 0}.health li{overflow-wrap:anywhere}
 </style></head><body><header class="mast"><div class="wrap"><div class="mast-top"><div><div class="brand">EDU DAILY</div><h1>每日教育观察</h1><p class="intro">聚焦中美高等教育、重大政策与学术前沿</p></div><div class="edition"><strong id="editionDate">加载中</strong><span id="stat">正在读取昨日新闻</span></div></div><div class="actions"><button class="btn primary" id="collectBtn" onclick="requestCollection('full')">立即采集</button><button class="btn" id="refreshBtn" onclick="requestCollection('incremental')">刷新新闻</button><button class="btn" onclick="load(true)">同步已发布版</button><span class="status" id="collectStatus" role="status" aria-live="polite"></span></div></div></header>
 <main class="wrap"><div class="overview" id="regions" aria-label="新闻地区"></div><div class="notice" id="notice" role="status"></div><section class="filters" aria-label="新闻筛选"><nav id="tabs" aria-label="新闻分类"></nav><div class="controls"><label>搜索<input type="search" id="q" placeholder="学校、人物、政策、摘要"></label><label>信源<select id="source"><option value="">全部信源</option></select></label><label>排序<select id="sort"><option value="imp">重要性优先</option><option value="time">最新发布优先</option></select></label></div></section>
 <div class="tools"><span id="count" aria-live="polite"></span><button class="btn" id="compact" aria-pressed="false">紧凑阅读</button><button class="btn" id="selectAll">选中当前</button><button class="btn" id="clearSelection">取消选择</button><button class="btn primary" id="export" onclick="exportReport()">导出简报</button></div><section id="news" class="list" aria-label="新闻列表"><div class="empty">正在读取新闻…</div></section><details class="health"><summary id="healthTitle">采集质量与信源状态</summary><div id="healthContent"></div></details></main>
@@ -58,7 +59,7 @@ function coverageState(d){
 }
 function filters(){
  const el=$('#regions');el.replaceChildren();
- for(const [v,label] of [['','昨日新闻'],['中国','中国新闻'],['美国','美国新闻']]){const n=data.filter(x=>!v||x.region===v).length;const b=button(label,v,v===region,()=>{region=v;updateSources();render()},'statbox');const strong=document.createElement('strong');strong.textContent=n;b.append(strong);el.append(b)}
+ for(const [v,label] of [['','昨日新闻'],['中国','中国新闻'],['美国','美国新闻']]){const n=data.filter(x=>!v||x.region===v).length;const b=button(label,v,v===region,()=>{region=v;if(cat&&!data.some(x=>(!v||x.region===v)&&x.category===cat))cat='';updateSources();render()},'statbox');const strong=document.createElement('strong');strong.textContent=n;b.append(strong);el.append(b)}
  const nav=$('#tabs');nav.replaceChildren();
  for(const [v,label] of cats){const b=button(label,v,v===cat,()=>{cat=v;render()});const small=document.createElement('small');small.textContent=data.filter(x=>(!region||x.region===region)&&(!v||x.category===v)).length;b.append(small);nav.append(b)}
 }
@@ -68,8 +69,14 @@ function render(){
  visible=data.filter(n=>(!region||n.region===region)&&(!cat||n.category===cat)&&(!src||n.source===src)&&(!q||[n.title,n.source,n.summary,n.reason,campusLabel(n),...(n.campuses||[]).map(c=>c.name)].join(' ').toLowerCase().includes(q)));
  visible.sort((a,b)=>$('#sort').value==='time'?String(b.published).localeCompare(String(a.published)):(b.score||0)-(a.score||0)||String(b.published).localeCompare(String(a.published)));
  $('#count').textContent='当前 '+visible.length+' 条 / 昨日新闻 '+data.length+' 条';$('#news').classList.toggle('compact',compact);
- $('#news').innerHTML=visible.map(n=>{const i=data.indexOf(n),c=n.category,cls=c==='教育政策'?'policy':c==='人事变动'?'people':c==='科研与学术'?'science':'',href=safe(n.url),related=(n.related_sources||[]).filter(x=>safe(x.url));return '<article class="story '+(n.score>=95?'top':'')+'"><div class="meta"><span class="tag '+cls+'">'+esc(c)+'</span>'+(n.score>=95?'<span class="high">重点</span>':'')+'<span>'+esc(n.region)+' · '+esc(n.source)+'</span><time>'+esc(publicationLabel(n))+'</time>'+(campusLabel(n)?'<span class="tag">'+esc(campusLabel(n))+'</span>':'')+'</div><h2>'+(href?'<a href="'+href+'" target="_blank" rel="noopener noreferrer">'+esc(n.title)+'</a>':esc(n.title))+'</h2>'+(n.summary?'<p class="summary">'+(!n.editor_verified&&n.region==='美国'&&!/[\u4e00-\u9fff]/.test(n.summary)?'<span class="excerpt-label">原文摘录 · </span>':'')+esc(n.summary)+'</p>':'')+'<div class="row-actions">'+(href?'<a href="'+href+'" target="_blank" rel="noopener noreferrer">'+(href.includes('news.google.com')?'查看报道':'阅读原文')+'</a>':'')+'<label><input type="checkbox" '+(chosen.has(key(n))?'checked':'')+' onchange="pick('+i+',this.checked)">选入简报</label><button onclick="copyNews('+i+')">复制</button>'+(related.length?'<details><summary>相关信源 '+related.length+'</summary><div class="related">'+related.map(x=>'<a target="_blank" rel="noopener noreferrer" href="'+safe(x.url)+'">'+esc(x.source)+'</a>').join('')+'</div></details>':'')+'</div></article>'}).join('')||'<div class="empty">没有符合当前筛选条件的新闻。<br><button class="btn" onclick="resetFilters()">清除筛选</button></div>';
+ $('#news').innerHTML=visible.map(n=>{const i=data.indexOf(n),c=n.category,cls=c==='教育政策'?'policy':c==='人事变动'?'people':c==='科研与学术'?'science':'',href=safe(n.url),related=(n.related_sources||[]).filter(x=>safe(x.url));return '<article class="story '+(n.score>=95?'top':'')+'"><div class="meta"><span class="tag '+cls+'">'+esc(c)+'</span>'+(n.score>=95?'<span class="high">重点</span>':'')+'<span>'+esc(n.region)+' · '+esc(n.source)+'</span><time>'+esc(publicationLabel(n))+'</time>'+(campusLabel(n)?'<span class="tag">'+esc(campusLabel(n))+'</span>':'')+'</div><h2>'+(href?'<a href="'+href+'" target="_blank" rel="noopener noreferrer">'+esc(n.title)+'</a>':esc(n.title))+'</h2>'+(n.summary&&n.summary.trim()!==n.title.trim()?'<p class="summary">'+(!n.editor_verified&&n.region==='美国'&&!/[\u4e00-\u9fff]/.test(n.summary)?'<span class="excerpt-label">原文摘录 · </span>':'')+esc(n.summary)+'</p>':'')+'<div class="row-actions">'+(href?'<a href="'+href+'" target="_blank" rel="noopener noreferrer">'+(href.includes('news.google.com')?'查看报道':'阅读原文')+'</a>':'')+'<label><input type="checkbox" '+(chosen.has(key(n))?'checked':'')+' onchange="pick('+i+',this.checked)">选入简报</label><button onclick="copyNews('+i+')">复制</button>'+(related.length?'<details><summary>相关信源 '+related.length+'</summary><div class="related">'+related.map(x=>'<a target="_blank" rel="noopener noreferrer" href="'+safe(x.url)+'">'+esc(x.source)+'</a>').join('')+'</div></details>':'')+'</div></article>'}).join('')||emptyState();
  selectionStatus()
+}
+function emptyState(){
+ if(!edition?.publication_day)return '<div class="empty">昨日版尚未发布。本页会自动同步。</div>';
+ if(!data.length)return '<div class="empty">本期暂未核实到符合条件的报道。可展开下方采集记录查看原因。</div>';
+ if(region&&!data.some(n=>n.region===region))return '<div class="empty">'+esc(region)+'版暂未收录合格报道。<br><button class="btn" onclick="resetFilters()">查看中美全部新闻</button></div>';
+ return '<div class="empty">没有符合当前筛选条件的新闻。<br><button class="btn" onclick="resetFilters()">清除筛选</button></div>';
 }
 function resetFilters(){region=cat='';$('#q').value=$('#source').value='';updateSources();render()}
 function updateSources(){const previous=$('#source').value;$('#source').replaceChildren(new Option('全部信源',''),...[...new Set(data.filter(n=>!region||n.region===region).map(n=>n.source))].sort().map(s=>new Option(s,s)));if([...$('#source').options].some(o=>o.value===previous))$('#source').value=previous;}
@@ -78,27 +85,44 @@ function content(n){return [n.title,n.region+' · '+n.source+' · '+publicationL
 async function copyNews(i){try{await navigator.clipboard.writeText(content(data[i]));setCollectStatus('新闻已复制')}catch{prompt('复制新闻',content(data[i]))}}
 function exportReport(){const rows=chosen.size?data.filter(n=>chosen.has(key(n))):visible;if(!rows.length){setCollectStatus('没有可导出的新闻');return}const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['每日教育观察 · '+(yesterdayET())+'\n\n'+rows.map(content).join('\n\n')],{type:'text/plain;charset=utf-8'}));a.download='每日教育观察-'+(yesterdayET())+'.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
 function health(d){
+ if(!d.publication_day){
+   $('#healthTitle').textContent='采集记录 · 等待昨日版';
+   $('#healthContent').textContent='新一期发布后，将显示两地的最新采集数据。';
+   return;
+ }
  const x=d.last_collection||{}, cov=coverageState(d), c=d.coverage||{}, checks=Object.values(c.campus_checks||{});
  const successes=checks.filter(k=>k.ok).length;
- $('#healthTitle').textContent='采集质量与信源状态'+(x.total?' · '+x.succeeded+'/'+x.total+' 组成功':'');
+ $('#healthTitle').textContent='采集记录 · 本期收录 '+data.length+' 条'+(x.total?' · 最近一轮 '+(x.total-x.succeeded)+' 组读取失败':'');
  const lines=[
   '原发日期 '+yesterdayET()+' · 中国 '+cov.counts.中国+' 条，美国 '+cov.counts.美国+' 条。',
-  '美国前百逐校检索成功 '+successes+' / '+(c.ranked_schools||108)+' 所，其中藤校 '+(c.ivy_checked||0)+' / 8 所。检索成功表示已查到响应，入选仍取决于日期和内容。',
+  '美国前百高校逐校检索有响应 '+successes+' / '+(c.ranked_schools||108)+' 所，其中藤校 '+(c.ivy_checked||0)+' / 8 所。检索有响应仅表示读到了搜索结果。',
   '本期重点高校报道 '+data.filter(n=>n.campuses?.length).length+' 条，其中藤校 '+data.filter(n=>n.campuses?.some(c=>c.ivy)).length+' 条。',
  ];
- if(x.total)lines.push('本轮新增 '+x.added+' 条。另有 '+(c.unconfirmed_index_titles||0)+' 个索引标题未能核实原文发布日期。');
- $('#healthContent').innerHTML=lines.map(v=>'<p>'+esc(v)+'</p>').join('')+(x.failed_sources?.length?'<p>本轮有 '+x.failed_sources.length+' 组信源读取失败。</p><ul>'+x.failed_sources.slice(0,8).map(f=>'<li>'+esc(f.source)+' · '+esc(f.error)+'</li>').join('')+'</ul>':'');
+ if(x.total)lines.push('最近一轮读取 '+x.succeeded+' / '+x.total+' 组请求，新增 '+x.added+' 条。');
+ const verification = ['中国','美国'].map(r=>{
+   const u=d.regional_updates?.[r],s=u?.stats||x.region_stats?.[r];
+   if(!s||s.distinct_candidates==null)return '';
+   const auto=data.filter(n=>n.region===r&&!n.editor_verified).length;
+   const manual=cov.counts[r]-auto;
+   const note=manual?'（自动 '+auto+'，人工核实 '+manual+'）':'';
+   const stamp=u?.updated?.slice(11,16)||'';
+   return '<div class="source-detail"><strong>'+r+' · 本期 '+cov.counts[r]+' 条'+note+'</strong>'+
+     '<p>最近采集 '+esc(stamp)+' 美东时间，按来源和标题去重后有 '+s.distinct_candidates+' 个候选，'+s.distinct_screened_in+' 个通过初筛。</p>'+
+     '<p>来自发布方的原始记录 '+s.direct_candidates+' 条。另查到 '+s.confirmed_index_titles+' 个搜索标题的原文并核准日期，'+s.unconfirmed_index_titles+' 个未能核实。</p></div>';
+ }).join('');
+ const failed=x.failed_sources||[];
+ $('#healthContent').innerHTML=verification+lines.map(v=>'<p>'+esc(v)+'</p>').join('')+(failed.length?'<details><summary>本轮读取失败的 '+failed.length+' 组信源</summary><ul>'+failed.map(f=>'<li>'+esc(f.source)+' · '+esc(f.error)+'</li>').join('')+'</ul></details>':'');
 }
 function applyEdition(d){
  const day=yesterdayET();
- data=(d.articles||[]).filter(n=>publicationDay(n)===day);
  const current=d.publication_day===day;
+ data=current?(d.articles||[]).filter(n=>publicationDay(n)===day&&safe(n.url)&&!/^https?:\/\/news\.google\.com(?:\/|$)/i.test(n.url)):[];
  edition={...(current?d:{}),edition_date:day,articles:data};
  const keep=new Set(data.map(key));chosen=new Set([...chosen].filter(k=>keep.has(k)));
  $('#editionDate').textContent=day;
  $('#stat').textContent=current?'昨日新闻 · 更新 '+(d.updated?.slice(11)||'时间待核实'):'昨日新闻 · 等待发布';
  const cov=coverageState(edition);
- $('#notice').textContent=!current?'正在等待 '+day+' 日的完整采集。':d.last_collection?.succeeded===0?'本轮信源读取失败，仅展示已核实的昨日新闻。':cov.missing.length?'昨日版覆盖尚未达标，'+cov.missing.join('、')+'。':'';
+ $('#notice').textContent=!current?'正在等待 '+day+' 日的完整采集。':d.last_collection?.succeeded===0?'本轮信源读取失败，仅展示已核实的昨日新闻。':cov.missing.length?'昨日版已核实 '+data.length+' 条。距每国 '+cov.target+' 条目标，'+cov.missing.join('、')+'。':'';
  updateSources();render();health(edition);
 }
 async function load(show=false){
@@ -147,7 +171,7 @@ async function startCollection(mode){
     let edition=null;
     for(let j=0;j<8;j++){edition=await load();if(edition?.last_collection?.request_id===id)break;await pause(5000)}
     const meta=edition?.last_collection;
-    setCollectStatus(meta?.request_id===id?(meta.succeeded===0?'所有信源读取失败':label+'完成')+' · 新增 '+meta.added+' 条 · 信源成功 '+meta.succeeded+'/'+meta.total:label+'任务完成，发布同步中；请稍后查看已发布新闻。');
+    setCollectStatus(meta?.request_id===id?(meta.succeeded===0?'所有信源读取失败':label+'完成')+' · 新增 '+meta.added+' 条 · 读取完成 '+meta.succeeded+'/'+meta.total:label+'任务完成，发布同步中；请稍后查看已发布新闻。');
     return;
    }
    setCollectStatus(label+(run.status==='in_progress'?'进行中，完成后自动更新…':'排队中…'));

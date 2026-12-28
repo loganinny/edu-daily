@@ -2,6 +2,7 @@ import datetime as dt
 import random
 import re
 import time
+import threading
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -14,13 +15,25 @@ from scripts.newsrooms import INDEXES, articles
 from scripts.news_sitemap import SITEMAPS, publisher_news
 from scripts.relevance import hard_exclusion
 from scripts.summarize import extract
+from scripts.research import SCIENCE_HOSTS, check_research, domain
 
 ATOM = "{http://www.w3.org/2005/Atom}"
 RDF = "{http://purl.org/rss/1.0/}"
 DC = "{http://purl.org/dc/elements/1.1/}"
 
 
+# Leave publisher reads independent of the much larger batch of search requests.
+_SEARCH_SLOTS = threading.BoundedSemaphore(3)
+
+
 def read_url(url, since=None):
+    if urllib.parse.urlsplit(url).hostname == "news.google.com":
+        with _SEARCH_SLOTS:
+            return _request(url, since)
+    return _request(url, since)
+
+
+def _request(url, since=None):
     headers = {"User-Agent": "EduDaily/1.0 (+https://loganinny.github.io/edu-daily/)"}
     if since:
         headers["If-Modified-Since"] = format_datetime(since.astimezone(dt.timezone.utc), usegmt=True)
@@ -33,6 +46,12 @@ def read_url(url, since=None):
             code = getattr(error, "code", None)
             if code == 304:
                 return b""
+            if code == 429 and not attempt:
+                delay = (getattr(error, "headers", None) or {}).get("Retry-After", "")
+                if delay and (not delay.isdecimal() or int(delay) > 10):
+                    raise
+                time.sleep(max(2, int(delay or "0")) + random.random())
+                continue
             if attempt or code not in (500, 502, 503, 504):
                 raise
             time.sleep(1 + random.random())
@@ -119,12 +138,13 @@ def collect(source_spec, since=None, until=None):
             raise ValueError("Not a news feed")
     except (OSError, ValueError, ET.ParseError) as error:
         # Campus domains are also queried independently. Surface a broken direct feed.
-        if not direct or region == "美国" and ".edu" in query:
+        if not direct or region == "美国" and (".edu" in query or domain(query) in SCIENCE_HOSTS):
             raise
         print("Feed fallback:", source, str(error)[:90])
-        domain = urllib.parse.urlsplit(url).hostname
-        return collect((region, source, "site:" + domain), None, until)
+        fallback_host = urllib.parse.urlsplit(url).hostname
+        return collect((region, source, "site:" + fallback_host), None, until)
 
+    deadline = time.monotonic() + 32
     for item in [*root.findall(".//item"), *root.findall(".//"+RDF+"item"), *root.findall(".//"+ATOM+"entry")]:
         raw = item.findtext("pubDate") or item.findtext(ATOM+"published") or item.findtext(DC+"date")
         if date_fields(raw, region).get("publication_date") != day:
@@ -137,5 +157,11 @@ def collect(source_spec, since=None, until=None):
         publisher_url = url if direct else node.get("url", "") if node is not None else ""
         link = item.findtext("link") or item.findtext(RDF+"link") or next(
             (n.get("href", "") for n in item.findall(ATOM+"link") if n.get("rel", "alternate") == "alternate"), "")
+        before = len(out)
         record(raw, title, link, publisher, publisher_url, extract(item, clean_title(title, publisher), publisher))
+        if direct and domain(query) in SCIENCE_HOSTS and len(out) > before and time.monotonic() < deadline:
+            try:
+                check_research(out[-1], read_url, date_fields)
+            except (OSError, ValueError) as error:
+                print("Research source unavailable", source, type(error).__name__)
     return out
