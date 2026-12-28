@@ -11,6 +11,7 @@ from email.utils import format_datetime, parsedate_to_datetime
 from scripts.deduplicate import clean_title
 from scripts.edition import EASTERN as tz, region_zone, target_day
 from scripts.newsrooms import INDEXES, articles
+from scripts.news_sitemap import SITEMAPS, publisher_news
 from scripts.relevance import hard_exclusion
 from scripts.summarize import extract
 
@@ -26,13 +27,13 @@ def read_url(url, since=None):
     req = urllib.request.Request(url, headers=headers)
     for attempt in range(2):
         try:
-            with urllib.request.urlopen(req, timeout=12) as response:
+            with urllib.request.urlopen(req, timeout=7) as response:
                 return response.read(3_000_000)
         except (urllib.error.URLError, TimeoutError) as error:
             code = getattr(error, "code", None)
             if code == 304:
                 return b""
-            if attempt or code is not None and code not in (429, 500, 502, 503, 504):
+            if attempt or code not in (500, 502, 503, 504):
                 raise
             time.sleep(1 + random.random())
 
@@ -84,8 +85,14 @@ def collect(source_spec, since=None, until=None):
             row["research_doi"] = doi.lower()
         if title and publisher and not hard_exclusion(row):
             if direct:
-                row["date_evidence"] = "publisher_page" if query in INDEXES else "publisher_feed"
+                row["date_evidence"] = ("publisher_sitemap" if query in SITEMAPS else
+                                        "publisher_page" if query in INDEXES else "publisher_feed")
             out.append(row)
+
+    if query in SITEMAPS:
+        for raw, title, link in publisher_news(query, read_url):
+            record(raw, title, link, source, query)
+        return out
 
     if query in INDEXES:
         for link, title, raw, summary, doi in articles(query, read_url, target):

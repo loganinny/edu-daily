@@ -46,3 +46,39 @@ class PublisherCoverage(unittest.TestCase):
             story = f'<h1>报道</h1><div>发稿时间：{stamp}</div>'.encode()
             with patch("scripts.fetch.read_url", side_effect=[doc, story]):
                 self.assertEqual(len(collect(source, None, now)), expected)
+
+
+class OriginalSourceChecks(unittest.TestCase):
+    def test_outdated_bjnews_report_cannot_return_as_new(self):
+        from scripts.verify_publication import confirm
+        title = "北京科技大学雄安校区在建体量最大组团主体结构全面封顶"
+        row = dict(title=title, region="中国", source="新京报", source_url="https://www.bjnews.com.cn",
+                   url="https://news.google.com/rss/articles/1", publication_date="2026-12-26")
+        link = "https://www.bjnews.com.cn/detail/1787567010129718.html"
+        feed = f"<rss><item><title>{title}</title><link>{link}</link></item></rss>".encode()
+        doc = f'<h1>{title}</h1><meta property="article:published_time" content="2026-08-24">'.encode()
+        with patch("scripts.verify_publication.read_url", side_effect=[feed,doc]):
+            self.assertIsNone(confirm(row, dt.date(2026,12,26)))
+
+    def test_search_fallback_requires_the_publisher_to_confirm(self):
+        from scripts.verify_publication import confirm
+        title = "华东师范大学获批留基委2027年创新型人才国际合作培养项目"
+        row = dict(title=title, region="中国", source="华东师范大学", source_url="https://ecnu.edu.cn",
+                   url="https://news.google.com/rss/articles/1")
+        link = "https://sees.ecnu.edu.cn/test"
+        feed = f"<rss><item><title>{title}</title><link>{link}</link></item></rss>".encode()
+        doc = f'<h1>{title}</h1><div>发布时间：2026-12-26</div>'.encode()
+        with patch("scripts.verify_publication.read_url", side_effect=[b"<rss/>",feed,doc]):
+            verified = confirm(row, dt.date(2026,12,26))
+        self.assertEqual(verified["url"],link)
+        self.assertEqual(verified["publication_date"],"2026-12-26")
+        self.assertGreater(verified["score"],0)
+
+    def test_publisher_byline_cannot_use_a_date_from_other_stories(self):
+        for url, text in [("https://news.mit.edu/x","December 26, 2026 Press Inquiries"),
+                          ("https://news.xjtu.edu.cn/x", "日期：2026-12-26 12:31 浏览量："),
+                          ("https://www.view.sdu.edu.cn/x", "2026年12月26日 点击数：")]:
+            stamp = Page(text).article_fields(url)[1]
+            self.assertEqual(date_fields(stamp,"美国")["publication_date"],"2026-12-26")
+            self.assertFalse(Page(text).article_fields("https://unrelated.org")[1])
+        self.assertFalse(Page("更新日期：2026-12-26 浏览量：").article_fields("https://news.xjtu.edu.cn/x")[1])

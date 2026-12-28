@@ -20,19 +20,17 @@ on:
   push:
     branches: [main]
     paths: ['collect.py', 'scripts/**', 'config/**', 'tests/**', 'index.html', '.github/workflows/daily.yml']
-  # UTC alternatives cover Eastern standard/daylight time. The ET guard below
-  # selects the intended local hour; backup runs retry only when coverage is short.
+  # Keep morning/evening runs and stagger retries. Collection always targets
+  # yesterday in New York at execution, even if the queue crosses midnight.
   schedule:
-    - cron: '12 4 * * *'
-    - cron: '12 5 * * *'
-    - cron: '0 0 * * *'
-    - cron: '0 1 * * *'
-    - cron: '0 2 * * *'
-    - cron: '0 12 * * *'
-    - cron: '0 13 * * *'
-    - cron: '0 14 * * *'
-    - cron: '0 15 * * *'
-    - cron: '0 23 * * *'
+    - cron: '7 0 * * *'
+      timezone: 'America/New_York'
+    - cron: '0 8 * * *'
+      timezone: 'America/New_York'
+    - cron: '0 19 * * *'
+      timezone: 'America/New_York'
+    - cron: '23 2,5,7,10,13,16,20,22 * * *'
+      timezone: 'America/New_York'
 permissions:
   contents: write
   pages: write
@@ -63,32 +61,24 @@ jobs:
           COLLECT_MODE: ${{ inputs.mode || (github.event_name == 'push' && 'full' || 'incremental') }}
           REQUEST_ID: ${{ inputs.request_id || '' }}
         run: |
-          HOUR=$(TZ=America/New_York date +%H)
+          export COLLECT_REGION="$REQUEST_REGION"
           if [ "$EVENT" = schedule ]; then
-            UTC_HOUR=$(echo "$CRON" | cut -d' ' -f2)
-            HOUR=$(python -c 'import datetime as d,sys; from zoneinfo import ZoneInfo; print(d.datetime.now(d.timezone.utc).replace(hour=int(sys.argv[1]),minute=0).astimezone(ZoneInfo("America/New_York")).strftime("%H"))' "$UTC_HOUR")
+            export COLLECT_MODE=full
+            case "$CRON" in
+              '0 8 * * *') export COLLECT_REGION='美国' ;;
+              '0 19 * * *') export COLLECT_REGION='中国' ;;
+              '23 '*)
+                if python -c 'import json,datetime as dt,sys; from scripts.edition import EASTERN,target_day; x=json.load(open("news.json")); sys.exit(0 if x.get("coverage",{}).get("met") and x.get("publication_day")==str(target_day(dt.datetime.now(EASTERN))) else 1)'; then
+                  echo "Both regional targets already met for this publication day"
+                  mkdir -p _site; cp index.html news.json .nojekyll _site/; exit 0
+                fi ;;
+            esac
           fi
-          if [ "$EVENT" != schedule ] || [[ "$HOUR" =~ ^(00|08|09|10|19|20|21)$ ]]; then
-            export COLLECT_REGION="$REQUEST_REGION"
-            if [ "$EVENT" = schedule ]; then
-              case "$HOUR" in
-                00) export COLLECT_REGION=all; export COLLECT_MODE=full ;;
-                08|09|10) export COLLECT_REGION='美国'; export COLLECT_MODE=full ;;
-                19|20|21) export COLLECT_REGION='中国'; export COLLECT_MODE=full ;;
-              esac
-            fi
-            if [ "$EVENT" = schedule ] && [[ "$HOUR" =~ ^(09|10|20|21)$ ]]; then
-              if python -c 'import json,os,datetime as d; from zoneinfo import ZoneInfo; x=json.load(open("news.json")); r=os.environ["COLLECT_REGION"]; u=x.get("regional_updates",{}).get(r,{}); assert u.get("met") and u.get("updated","")[:10]==str(d.datetime.now(ZoneInfo("America/New_York")).date())'; then
-                echo "Regional target already met; skipping retry"
-                mkdir -p _site; cp index.html news.json .nojekyll _site/; exit 0
-              fi
-            fi
-            python collect.py
-            git config user.name github-actions
-            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-            git add news.json
-            git diff --cached --quiet || (git commit -m 'Update daily news' && git pull --rebase && git push)
-          fi
+          python collect.py
+          git config user.name github-actions
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add news.json
+          git diff --cached --quiet || (git commit -m 'Update daily news' && git pull --rebase && git push)
           mkdir -p _site
           cp index.html news.json .nojekyll _site/
       - uses: actions/configure-pages@v5

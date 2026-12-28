@@ -55,6 +55,9 @@ def event_key(n):
     person=obituary_person(n)
     if person:return "cn-obituary:"+person
     text=n.get("title","")+" "+n.get("summary","")
+    if re.search(r"学位\s*[+＋]\s*(?:急需高层次人才培养)?专项",text) and re.search(
+            r"试行|管理办法|培养专项|试点实施|项目制|协同育人",text):
+        return "cn-degree-plus-guidelines:" + str(n.get("publication_date",""))
     if re.search(r"college sports|Protect College Sports Act",n.get("title",""),re.I) and re.search(r"Senate|Congress|Trump",n.get("title",""),re.I):return "us-college-sports-act"
     if re.search(r"超导",text) and re.search(r"吉林大学|jlu\.edu\.cn",text+" "+n.get("source","")+" "+n.get("source_url",""),re.I) and re.search(r"Nature|自然|MIT科技评论",text,re.I) and re.search(r"2026-12-(?:17|18|19|20|21)",n.get("published","")):return "jlu-high-temperature-superconductivity-2026-12"
     if re.search(r"核光钟",text) and re.search(r"物理世界|年度物理突破",text) and re.search(r"清华",text):return "tsinghua-physics-world-optical-clock"

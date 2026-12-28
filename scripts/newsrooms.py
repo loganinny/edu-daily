@@ -1,14 +1,33 @@
 """Read the publisher's dated article pages from a small set of official news indexes."""
 import json
 import re
+import time
+from datetime import datetime
 from html.parser import HTMLParser
 from urllib.parse import urljoin, urlsplit
 
 # The path expressions select story links and exclude section, event and search pages.
 UNIVERSITY_STORY = r"/info/\d+/\d+\.htm[l]?"
 INDEXES = {
+    "https://news.hnu.edu.cn/xw/zhxw.htm": UNIVERSITY_STORY,
+    "https://news.hnu.edu.cn/": UNIVERSITY_STORY,
+    "https://news8.cumtb.edu.cn/zhyw.htm": UNIVERSITY_STORY,
+    "https://news.xmu.edu.cn/": UNIVERSITY_STORY,
+    "https://neunews.neu.edu.cn/": UNIVERSITY_STORY,
+    "https://news.hust.edu.cn/": UNIVERSITY_STORY,
+    "https://news.tju.edu.cn/": UNIVERSITY_STORY,
+    "https://sees.ecnu.edu.cn/main.htm": r"/[0-9a-f]{2}/[0-9a-f]{2}/c\d+a\d+/page\.htm",
+    "https://www.ysu.edu.cn/index/xwdt/ydyw1.htm": r"/news/info/\d+/\d+\.htm",
+    "https://news.nd.edu/": r"/news/[\w-]+/?",
+    "https://news.uchicago.edu/": r"/story/[\w-]+/?",
+    "https://today.duke.edu/": r"/\d{4}/\d\d/[\w-]+/?",
+    "https://news.virginia.edu/": r"/content/[\w-]+/?",
+    "https://today.ucsd.edu/": r"/story/[\w-]+/?",
+    "https://www.pitt.edu/pittwire": r"/pittwire/(?:[\w-]+/)?[\w-]+-[\w-]+/?",
+    "https://news.njit.edu/": r"/[\w-]+-[\w-]+-[\w-]+/?",
+    "https://today.umd.edu/": r"/[\w-]+-[\w-]+-[\w-]+/?",
     "https://www.moe.gov.cn/jyb_xwfb/s5147/": r"/jyb_xwfb/s5147/\d{6}/t\d{8}_\d+\.html",
-    "https://www.moe.gov.cn/jyb_xxgk/moe_1777/moe_1778/": r"/(?:[^/]+/)+\d{6}/t\d{8}_\d+\.html",
+    "https://www.moe.gov.cn/jyb_xxgk/moe_1777/moe_1778/": r"/(?:[\w-]+/)+\d{6}/t\d{8}_\d+\.html",
     "https://www.eol.cn/news/yaowen/": r"/news/(?:[\w-]+/)+\d{6}/t\d{8}_\d+\.shtml",
     "https://www.chinanews.com.cn/edu/": r"/[a-z]+/\d{4}/\d\d-\d\d/\d+\.shtml",
     "https://www.cas.cn/syky/": r"/(?:syky|kyjz|sydt|cm|yjsjy)/(?:[\w-]+/)*\d{6}/t\d{8}_\d+\.shtml",
@@ -16,7 +35,7 @@ INDEXES = {
     "https://news.sjtu.edu.cn/": r"/(?:jdyw|kydt|jdxw|mtjj)/\d{8}/\d+\.html",
     "https://news.fudan.edu.cn/": r"/\d{4}/\d{4}/c\d+a\d+/page\.htm",
     "https://news.ruc.edu.cn/": r"/\d{12,}\.html",
-    "https://www.tsinghua.edu.cn/news/": r"/news/info/\d+/\d+\.htm",
+
     "https://news.ustc.edu.cn/": UNIVERSITY_STORY,
     "https://news.buaa.edu.cn/": UNIVERSITY_STORY,
     "https://news.xjtu.edu.cn/": UNIVERSITY_STORY,
@@ -25,18 +44,15 @@ INDEXES = {
     "https://www.nju.edu.cn/": UNIVERSITY_STORY,
     "https://news.mit.edu/": r"/\d{4}/[\w-]+-\d{4}",
     "https://www.rutgers.edu/news": r"/news/[\w-]+-[\w-]+/?",
-    "https://news.osu.edu/": r"/[\w-]+-[\w-]+-[\w-]+/",
     "https://www.psu.edu/news": r"/news/[\w-]+/story/[\w-]+/?",
     "https://news.yale.edu/": r"/\d{4}/\d{2}/\d{2}/[\w-]+/?",
-    "https://www.ed.gov/about/news/press-release": r"/about/news/press-release/[\w-]+/?",
     "https://www.insidehighered.com/news": r"/news/(?:[\w-]+/)*\d{4}/\d{2}/\d{2}/[\w-]+/?",
-    "https://www.highereddive.com/": r"/news/[\w-]+/\d+/?",
     "https://www.bu.edu/today/": r"/articles/\d{4}/[\w-]+/?",
     "https://news.pku.edu.cn/": r"/info/\d+/\d+\.htm",
     "https://news.pku.edu.cn/xsky.htm": r"/info/\d+/\d+\.htm",
     "https://news.sciencenet.cn/": r"/htmlnews/\d{4}/\d{1,2}/\d+\.shtm",
     "https://news.nankai.edu.cn/zhxw/index.shtml": r"/zhxw/system/\d{4}/\d{2}/\d{2}/\d+\.shtml",
-    "https://www.moe.gov.cn/jyb_xwfb/gzdt_gzdt/": r"/jyb_xwfb/(?:gzdt_gzdt|s271)/\d{6}/t\d{8}_\d+\.html",
+    "https://www.moe.gov.cn/jyb_xwfb/gzdt_gzdt/": r"/jyb_xwfb/(?:gzdt_gzdt/)?(?:s\d+/)?\d{6}/t\d{8}_\d+\.html",
     "https://hms.harvard.edu/news/search": r"/news/[\w-]+-[\w-]+/?",
     "https://www.princeton.edu/news": r"/news/\d{4}/\d{2}/\d{2}/[\w-]+/?",
     "https://news.columbia.edu/content/all-news": r"/news/[\w-]+-[\w-]+/?",
@@ -117,7 +133,31 @@ class Page(HTMLParser):
                 pass
             self.ld_buffer = None
 
-    def article_fields(self):
+    def local_byline(self, url):
+        """Restricted templates for publishers that use an unlabeled date in the masthead."""
+        host = urlsplit(url).hostname
+        text = " ".join(self.text)
+        if host == "news.mit.edu":
+            m = re.search(r"([A-Z][a-z]+ \d{1,2}, 20\d\d)\s+Press (?:Inquiries|Contact)", text)
+            if m:
+                try:
+                    return datetime.strptime(m[1], "%B %d, %Y").date().isoformat()
+                except ValueError:
+                    return ""
+        elif host in {"www.view.sdu.edu.cn", "news.xjtu.edu.cn", "news.ustc.edu.cn", "news.hust.edu.cn"}:
+            m = re.search(r"(?:日期[：:]\s*)?(20\d\d[-年/]\d{1,2}[-月/]\d{1,2}日?)"
+                          r"(?:\s+\d\d?:\d\d)?\s*(?:浏览量|点击数|浏览次数|浏览数|点击量|访问量)", text)
+            if m and not re.search(r"更新|修改", text[max(0,m.start()-8):m.start()]):
+                return m[1]
+        elif host == "www.ysu.edu.cn":
+            heading = "".join(self.heading).strip()
+            if len(heading) > 5:
+                m = re.search(r"(20\d\d/\d{2}/\d{2})\s*" + re.escape(heading), text)
+                if m:
+                    return m[1]
+        return ""
+
+    def article_fields(self, url=""):
         pending = list(self.ld)
         schema = {}
         while pending:
@@ -137,7 +177,7 @@ class Page(HTMLParser):
         heading = "".join(self.heading).strip()
         title = heading or schema.get("headline") or self.meta.get("og:title") or self.meta.get("articletitle") or fallback
         if isinstance(title, str):
-            title = re.sub(r"(?:-(?:南开要闻|综合新闻)-南开大学|[-_](?:[\u4e00-\u9fff]+大学)?新闻网|_交大要闻_上海交通大学新闻学术网| —教育在线)$", "", title).strip()
+            title = re.sub(r"(?:(?:-中国矿业大学\(北京\)\s*新闻网)+|-(?:南开要闻|综合新闻)-南开大学|[-_](?:[\u4e00-\u9fff]+大学)?新闻网|_交大要闻_上海交通大学新闻学术网| —教育在线)$", "", title).strip()
         text = " ".join(self.text)
         label = re.search(r"(?:发布日期|发布时间|发稿时间|发表时间|时间\s*\|)\s*[：:]?\s*(20\d\d)[年./-](\d\d?)[月./-](\d\d?)", text)
         if not self.byline_date and label:
@@ -147,7 +187,7 @@ class Page(HTMLParser):
                 or self.meta.get("publishdate") or self.meta.get("pubdate") or self.meta.get("publishdateformat")
                 or self.meta.get("articlepublishdate") or self.meta.get("pubtime") or self.meta.get("dc.date.issued")
                 or self.meta.get("publish_time") or self.meta.get("publication_date") or self.meta.get("publish_time_format")
-                or self.public_time or self.byline_date)
+                or self.public_time or self.byline_date or self.local_byline(url))
         summary = self.meta.get("og:description") or schema.get("description") or self.meta.get("description", "")
         if not isinstance(summary, str) or not summary.strip() or summary.strip() == title:
             summary = next((p for p in self.paragraphs if len(p.strip()) >= 40
@@ -193,17 +233,22 @@ def articles(index_url, read, target):
         return
     failures = []
     dated = 0
+    deadline = time.monotonic() + 28
+    attempted = 0
     for url in urls[:16]:
+        if time.monotonic() >= deadline or (not dated and len(failures) >= 3):
+            break
+        attempted += 1
         try:
             page = publisher_page(read(url))
         except (OSError, ValueError) as error:
             failures.append(str(error))
             continue
-        title, date, summary, doi = page.article_fields()
+        title, date, summary, doi = page.article_fields(url)
         if isinstance(title, str) and isinstance(date, str) and date:
             dated += 1
             yield url, title, date, summary if isinstance(summary, str) else "", doi
-    if len(failures) == min(len(urls), 16):
+    if len(failures) == attempted:
         raise OSError("Could not read article pages: " + failures[0])
-    if not dated and len(urls) >= 3:
+    if not dated and attempted >= 3:
         raise ValueError("No publication metadata on publisher pages")

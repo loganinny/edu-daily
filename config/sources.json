@@ -886,11 +886,6 @@
   ],
   [
     "中国",
-    "清华大学",
-    "https://www.tsinghua.edu.cn/news/"
-  ],
-  [
-    "中国",
     "中国科学技术大学",
     "https://news.ustc.edu.cn/"
   ],
@@ -931,11 +926,6 @@
   ],
   [
     "美国",
-    "Ohio State News",
-    "https://news.osu.edu/"
-  ],
-  [
-    "美国",
     "Penn State News",
     "https://www.psu.edu/news"
   ],
@@ -946,18 +936,8 @@
   ],
   [
     "美国",
-    "U.S. Department of Education",
-    "https://www.ed.gov/about/news/press-release"
-  ],
-  [
-    "美国",
     "Inside Higher Ed · News",
     "https://www.insidehighered.com/news"
-  ],
-  [
-    "美国",
-    "Higher Ed Dive · Latest",
-    "https://www.highereddive.com/"
   ],
   [
     "美国",
@@ -981,28 +961,8 @@
   ],
   [
     "美国",
-    "Johns Hopkins Hub",
-    "https://hub.jhu.edu/feed/"
-  ],
-  [
-    "美国",
-    "University of Chicago News",
-    "https://news.uchicago.edu/rss.xml"
-  ],
-  [
-    "美国",
     "Georgia Tech News",
     "https://news.gatech.edu/rss.xml"
-  ],
-  [
-    "美国",
-    "University of Virginia Today",
-    "https://news.virginia.edu/news-feed"
-  ],
-  [
-    "美国",
-    "Carnegie Mellon University",
-    "https://www.cmu.edu/news/stories/archives/feed.rss"
   ],
   [
     "美国",
@@ -1011,18 +971,8 @@
   ],
   [
     "美国",
-    "Penn State World Campus",
-    "https://www.worldcampus.psu.edu/about-us/news-and-features/feed"
-  ],
-  [
-    "美国",
     "University of Texas at Austin",
     "https://news.utexas.edu/feed/"
-  ],
-  [
-    "美国",
-    "University of Florida News",
-    "https://news.ufl.edu/feed/"
   ],
   [
     "美国",
@@ -1041,11 +991,6 @@
   ],
   [
     "美国",
-    "Notre Dame News",
-    "https://news.nd.edu/news/feed/"
-  ],
-  [
-    "美国",
     "University of Southern California",
     "https://today.usc.edu/feed/"
   ],
@@ -1053,16 +998,6 @@
     "美国",
     "Stony Brook University News",
     "https://news.stonybrook.edu/feed/"
-  ],
-  [
-    "美国",
-    "University of California San Diego",
-    "https://today.ucsd.edu/feeds/news"
-  ],
-  [
-    "美国",
-    "University of California Davis",
-    "https://www.ucdavis.edu/news/rss"
   ],
   [
     "美国",
@@ -1076,33 +1011,8 @@
   ],
   [
     "美国",
-    "Case Western Reserve University",
-    "https://thedaily.case.edu/feed/"
-  ],
-  [
-    "美国",
     "Tufts Now",
     "https://now.tufts.edu/rss.xml"
-  ],
-  [
-    "美国",
-    "University of Maryland",
-    "https://today.umd.edu/feed"
-  ],
-  [
-    "美国",
-    "Georgetown University",
-    "https://www.georgetown.edu/feed/"
-  ],
-  [
-    "美国",
-    "Duke Today",
-    "https://today.duke.edu/xml/rss.xml"
-  ],
-  [
-    "美国",
-    "University of Pittsburgh",
-    "https://www.pitt.edu/pittwire/rss.xml"
   ],
   [
     "美国",
@@ -1111,12 +1021,157 @@
   ],
   [
     "美国",
-    "The Daily Pennsylvanian",
-    "https://www.thedp.com/section/news.xml"
+    "Associated Press",
+    "https://apnews.com/news-sitemap-content.xml"
   ],
   [
     "美国",
-    "The Cornell Daily Sun",
-    "https://www.cornellsun.com/section/news.xml"
+    "The Boston Globe",
+    "https://www.bostonglobe.com/arc/outboundfeeds/news-sitemap/?outputType=xml"
+  ],
+  [
+    "美国",
+    "The Philadelphia Inquirer",
+    "https://www.inquirer.com/sitemaps/48hour-news-sitemap-partner.xml"
+  ],
+  [
+    "美国",
+    "Reuters",
+    "https://www.reuters.com/arc/outboundfeeds/news-sitemap-index/?outputType=xml"
+  ],
+  [
+    "美国",
+    "The Guardian · US",
+    "https://www.theguardian.com/sitemaps/news.xml"
+  ],
+  [
+    "美国",
+    "Times Higher Education",
+    "https://www.timeshighereducation.com/googlenews.xml"
+  ],
+  [
+    "美国",
+    "The Washington Post",
+    "https://www.washingtonpost.com/sitemaps/news-sitemap.xml.gz"
+  ],
+  [
+    "中国",
+    "湖南大学",
+    "https://news.hnu.edu.cn/xw/zhxw.htm"
+  ],
+  [
+    "中国",
+    "湖南大学·成果转化",
+    "https://news.hnu.edu.cn/"
+  ],
+  [
+    "中国",
+    "中国矿业大学（北京）",
+    "https://news8.cumtb.edu.cn/zhyw.htm"
+  ],
+  [
+    "中国",
+    "华东师范大学生态与环境科学学院",
+    "https://sees.ecnu.edu.cn/main.htm"
+  ],
+  [
+    "中国",
+    "燕山大学",
+    "https://www.ysu.edu.cn/index/xwdt/ydyw1.htm"
+  ],
+  [
+    "中国",
+    "厦门大学",
+    "https://news.xmu.edu.cn/"
+  ],
+  [
+    "中国",
+    "东北大学",
+    "https://neunews.neu.edu.cn/"
+  ],
+  [
+    "中国",
+    "华中科技大学",
+    "https://news.hust.edu.cn/"
+  ],
+  [
+    "中国",
+    "天津大学",
+    "https://news.tju.edu.cn/"
+  ],
+  [
+    "中国",
+    "学位与研究生培养",
+    "(site:edu.cn OR site:gov.cn OR site:gmw.cn OR site:news.cn) (学位授予 OR 研究生培养 OR 学位授权 OR 试点改革 OR 联合培养)"
+  ],
+  [
+    "中国",
+    "高教经费与国际交流",
+    "(site:edu.cn OR site:bjnews.com.cn OR site:news.cn) (教育基金会 OR 捐赠 OR 留基委 OR 国际合作培养 OR 中外合作办学)"
+  ],
+  [
+    "中国",
+    "科技成果转化与人才",
+    "(大学 OR 高校) (科研成果转化 OR 技术转移转化 OR 全国杰出专业技术人才 OR 国家级教学成果奖)"
+  ],
+  [
+    "美国",
+    "SciTechDaily",
+    "https://scitechdaily.com/feed/"
+  ],
+  [
+    "美国",
+    "ScienceDaily",
+    "https://www.sciencedaily.com/rss/all.xml"
+  ],
+  [
+    "美国",
+    "NPR Education",
+    "https://feeds.npr.org/1013/rss.xml"
+  ],
+  [
+    "美国",
+    "University of Notre Dame",
+    "https://news.nd.edu/"
+  ],
+  [
+    "美国",
+    "University of Chicago",
+    "https://news.uchicago.edu/"
+  ],
+  [
+    "美国",
+    "Duke Today",
+    "https://today.duke.edu/"
+  ],
+  [
+    "美国",
+    "University of Virginia",
+    "https://news.virginia.edu/"
+  ],
+  [
+    "美国",
+    "University of California, San Diego",
+    "https://today.ucsd.edu/"
+  ],
+  [
+    "美国",
+    "University of Pittsburgh",
+    "https://www.pitt.edu/pittwire"
+  ],
+  [
+    "美国",
+    "New Jersey Institute of Technology",
+    "https://news.njit.edu/"
+  ],
+  [
+    "美国",
+    "University of Maryland",
+    "https://today.umd.edu/"
+  ],
+  [
+    "美国",
+    "Academic governance and budgets",
+    "(site:edu OR site:bostonglobe.com OR site:insidehighered.com OR site:nytimes.com) (tuition OR layoffs OR academic freedom OR campus closure OR graduate enrollment OR student loans)"
   ]
 ]

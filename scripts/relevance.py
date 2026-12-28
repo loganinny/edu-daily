@@ -21,7 +21,7 @@ def host(n):
     return (urlsplit(n.get("source_url") or n.get("url") or "").hostname or "").lower()
 def trusted(n):
     h=host(n);s=n.get("source","")
-    return bool(re.search(r"\.(edu|gov)(\.cn)?$",h) or any(h==x or h.endswith("."+x) for x in ("cas.cn","science.org","nature.com","reuters.com","apnews.com","nytimes.com","wsj.com","washingtonpost.com","insidehighered.com","chronicle.com","highereddive.com","news.cn","xinhuanet.com","people.com.cn","gmw.cn","eol.cn","stdaily.com","sciencenet.cn","ed.gov","nsf.gov","cae.cn","infzm.com","thepaper.cn","bjnews.com.cn","ce.cn","politico.com","thehill.com","bostonglobe.com","nafsa.org","iie.org","aau.edu","uncf.org","nasonline.org","nam.edu","nae.edu","acenet.edu","edsource.org","hechingerreport.org","edweek.org","chinanews.com.cn","jyb.cn","educationnext.org","chalkbeat.org","thecrimson.com","thedp.com","cornellsun.com")) or re.search(r"Reuters|Associated Press|Washington Post|New York Times|Wall Street Journal|Inside Higher Ed|Chronicle of Higher Education|新华社|人民日报|中国科学院|教育部|科技日报|光明日报|教育在线|加州理工",s,re.I))
+    return bool(re.search(r"\.(edu|gov)(\.cn)?$",h) or any(h==x or h.endswith("."+x) for x in ("cas.cn","science.org","nature.com","reuters.com","apnews.com","nytimes.com","wsj.com","washingtonpost.com","insidehighered.com","chronicle.com","highereddive.com","news.cn","xinhuanet.com","people.com.cn","gmw.cn","eol.cn","stdaily.com","sciencenet.cn","ed.gov","nsf.gov","cae.cn","infzm.com","thepaper.cn","bjnews.com.cn","ce.cn","politico.com","thehill.com","bostonglobe.com","nafsa.org","iie.org","aau.edu","uncf.org","nasonline.org","nam.edu","nae.edu","acenet.edu","edsource.org","inquirer.com","npr.org","timeshighereducation.com","theguardian.com","hechingerreport.org","edweek.org","chinanews.com.cn","jyb.cn","educationnext.org","chalkbeat.org","thecrimson.com","thedp.com","cornellsun.com")) or re.search(r"Reuters|Associated Press|Washington Post|New York Times|Wall Street Journal|Inside Higher Ed|Chronicle of Higher Education|新华社|人民日报|中国科学院|教育部|科技日报|光明日报|教育在线|加州理工",s,re.I))
 def result(score,category,reason):return score,category,reason
 # Topic exclusions run before scoring, even for manually verified or retained items.
 SPORTS_TITLE=r"\b(?:sports?|athletics?|athletes?|NCAA|NIL|football|basketball|baseball|softball|soccer|hockey|volleyball|tennis|lacrosse|wrestling|swimming|playoffs?|bowl game|game recap|coaches?|coaching|recruiting class|touchdown|scoreboard|quarterback|championship|CFP)\b"
@@ -35,6 +35,9 @@ def hard_exclusion(n):
         return "栏目或静态页面"
     if n.get("region") == "美国":
         source_host = host(n)
+        if re.search(r"\b(?:career advising|early career faculty development fund|faculty activity reporting|"
+                     r"research funding opportunities|career services|funding opportunities|employment listings)\b",t,re.I):
+            return "求职、资金申报或校内事务页面"
         if re.search(r"(?:^|\.)(?:guides|libguides|researchguides|careers|jobs|muse)\.", source_host) or re.search(
                 r"Library Research Guides|Project MUSE", s, re.I):
             return "图书馆指南、目录或职位页面"
@@ -88,6 +91,12 @@ def classify(n):
         if is_trusted and any(school in alltext for school in cn_schools) and re.search(r"Nature|Science|Cell|柳叶刀|顶刊|研究成果|科研成果|院士增选|院士名单|科研团队|研究团队",alltext,re.I) and re.search(r"发表|发现|揭示|研发|研制|突破|成果|提出|实现",t):
             return result(77,"科研与学术","重点高校实质性科研成果")
         if is_trusted:
+            if re.search(r"(高校|大学|科研院所|高校院所)",alltext) and re.search(
+                    r"技术转移转化中心|科技成果转化|成果转化中心|解码成果转化|高校技术转移",t) and re.search(
+                    r"共建|启用|改革|试点|报告|突破|发布|揭牌|建设|获批|投入运行|成立",alltext):
+                return result(80, "教育要闻", "高校科研成果转化制度与平台建设")
+            if re.search(r"(?:中国教育学|高等教育|研究生教育|教育研究).*(?:十大学术热点|十大热点|十大进展|年度报告|蓝皮书)",t):
+                return result(79, "教育要闻", "高等教育与教育研究年度趋势")
             if re.search(r"学位\s*[+＋]|高层次人才培养专项|学位授予点|学位授权点|研究生教育改革|博士生培养",t) and re.search(
                     r"试行|管理办法|解读|政策|协同育人|联合培养|改革|评估|撤销|新增|调整|质量保障",alltext):
                 return result(88,"教育政策","学位制度及研究生培养改革")
@@ -115,6 +124,15 @@ def classify(n):
                 return result(77,"科研与学术","高校和科研院所正式公布的研究进展")
         return result(-1,"","与核心选题不符")
     school = host_school(n.get("source_url")) or host_school(n.get("url"))
+    if h.removeprefix("www.") in {"scitechdaily.com","sciencedaily.com"}:
+        # General science syndicators must name a US campus and report its actual research.
+        if (school_match(t+" "+summary) and
+                re.search(r"\b(?:university|college|institute of technology|MIT|UCLA|NYU)\b",summary,re.I)
+                and re.search(r"\b(?:researchers?|scientists?|physicists?|study|team|engineers?)\b",alltext,re.I)
+                and re.search(r"\b(?:discover\w*|find\w*|found|reveal\w*|report\w*|measure\w*|identif\w*|"
+                              r"develop\w*|demonstrat\w*|published|detect\w*|captured|creat\w*)\b",alltext,re.I)):
+            return result(76, "科研与学术", "报道明确列出美国重点高校及其研究成果")
+        return result(-1, "", "未核实美国高校参与的研究")
     if school:
         alltext += " " + school
     if re.search(r"\b(?:European|UK|British|Canadian|Australian|New Zealand|Irish|German|French|India|Indian) (?:research funding|universit(?:y|ies)|higher education|colleges|student visas?)\b",t,re.I) and not re.search(r"\b(?:US|U\.S\.|United States|American)\b",t):
