@@ -9,6 +9,10 @@ from urllib.parse import urljoin, urlsplit
 # The path expressions select story links and exclude section, event and search pages.
 UNIVERSITY_STORY = r"/info/\d+/\d+\.htm[l]?"
 INDEXES = {
+    "https://www.thepaper.cn/list_25487": r"/newsDetail_forward_\d+",
+    "https://www.bjnews.com.cn/education": r"/detail/\d+\.html",
+    "https://news.seu.edu.cn/": r"/\d{4}/\d{4}/c\d+a\d+/page\.htm",
+    "https://news.nuist.edu.cn/": UNIVERSITY_STORY,
     "https://news.hnu.edu.cn/xw/zhxw.htm": UNIVERSITY_STORY,
     "https://news.hnu.edu.cn/": UNIVERSITY_STORY,
     "https://news8.cumtb.edu.cn/zhyw.htm": UNIVERSITY_STORY,
@@ -67,6 +71,8 @@ class Page(HTMLParser):
     def __init__(self, document):
         super().__init__(convert_charrefs=True)
         self.links = []
+        self.anchors = []
+        self.anchor = None
         self.meta = {}
         self.ld = []
         self.ld_buffer = None
@@ -87,6 +93,7 @@ class Page(HTMLParser):
         a = {k: v or "" for k, v in attrs}
         if tag == "a" and a.get("href"):
             self.links.append(a["href"])
+            self.anchor = (a["href"], [])
         elif tag == "meta":
             key = (a.get("property") or a.get("name") or a.get("itemprop", "")).lower()
             if a.get("content"):
@@ -107,6 +114,8 @@ class Page(HTMLParser):
                 self.time_tags.append(a["datetime"])
 
     def handle_data(self, value):
+        if self.anchor is not None:
+            self.anchor[1].append(value)
         if self.ld_buffer is not None:
             self.ld_buffer.append(value)
         if self.paragraph is not None:
@@ -122,6 +131,10 @@ class Page(HTMLParser):
             self.byline_date = "-".join([stamp[1], stamp[2].zfill(2), stamp[3].zfill(2)])
 
     def handle_endtag(self, tag):
+        if tag == "a" and self.anchor is not None:
+            href, parts = self.anchor
+            self.anchors.append((href, " ".join("".join(parts).split())))
+            self.anchor = None
         if tag == "p" and self.paragraph is not None:
             self.paragraphs.append("".join(self.paragraph))
             self.paragraph = None
@@ -143,6 +156,10 @@ class Page(HTMLParser):
         if host in {"today.duke.edu","www.pitt.edu","today.ucsd.edu","news.njit.edu"}:
             if len(self.time_tags) == 1 and not re.search(r"\b(?:updated|last modified)\b",text,re.I):
                 return self.time_tags[0]
+        if host in {"www.chinanews.com.cn", "www.thepaper.cn"}:
+            stamp = re.search(r"(?<![\d-])(20\d\d-\d\d-\d\d)\s+\d\d?:\d\d(?::\d\d)?\s*来源\s*[：:]", text)
+            if stamp and not re.search(r"更新|修改|修订", text[max(0,stamp.start()-8):stamp.start()]):
+                return stamp[1]
         if host == "news.mit.edu":
             m = re.search(r"([A-Z][a-z]+ \d{1,2}, 20\d\d)\s+Press (?:Inquiries|Contact)", text)
             if m:
@@ -188,6 +205,10 @@ class Page(HTMLParser):
         title = heading or schema.get("headline") or self.meta.get("og:title") or self.meta.get("articletitle") or fallback
         if isinstance(title, str):
             title = re.sub(r"(?:(?:-中国矿业大学\(北京\)\s*新闻网)+|-(?:南开要闻|综合新闻)-南开大学|[-_](?:[\u4e00-\u9fff]+大学)?新闻网|_交大要闻_上海交通大学新闻学术网| —教育在线)$", "", title).strip()
+        if isinstance(title, str):
+            title = re.sub(r"(?:_.*_澎湃新闻-The Paper|\s*—\s*新京报|-中新网|-天际新闻网)$","",title).strip()
+            if title and len(title) % 2 == 0 and title[:len(title)//2] == title[len(title)//2:]:
+                title = title[:len(title)//2]
         text = " ".join(self.text)
         label = re.search(r"(?:发布日期|发布时间|发稿时间|发表时间|时间\s*\|)\s*[：:]?\s*(20\d\d)[年./-](\d\d?)[月./-](\d\d?)", text)
         if not self.byline_date and label:

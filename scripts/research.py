@@ -2,15 +2,26 @@
 import re
 from urllib.parse import urlsplit
 
-from scripts.campuses import SCHOOLS
+from scripts.campuses import SCHOOLS, ALIASES
 from scripts.deduplicate import clean_title, similar
 from scripts.newsrooms import publisher_page
 
-SCIENCE_HOSTS = {"scitechdaily.com", "sciencedaily.com", "phys.org", "earth.com"}
-_SCHOOLS = {
-    name: re.compile(r"(?<!\w)" + re.escape(name) + r"(?!\w)", re.I)
-    for name in SCHOOLS
-}
+SCIENCE_HOSTS = {"scitechdaily.com", "sciencedaily.com", "phys.org", "earth.com", "psypost.org", "medicalxpress.com", "neurosciencenews.com"}
+# Accept distinctive campus abbreviations, including publisher spellings with
+# commas and en dashes. Bare locations and surnames remain excluded.
+_SHORT = {"MIT","NYU","UCLA","UCSD","UPenn","Caltech","UChicago","UConn",
+          "UCSB","WashU","UMass Amherst","Georgia Tech","UT Austin","Penn State",
+          "UW-Madison","UW Madison","UNC Chapel Hill","UCSF","UIUC","NJIT"}
+def school_pattern(name):
+    aliases = next((group[1:] for group in ALIASES if group[0] == name), [])
+    names = [name] + [a for a in aliases if a in _SHORT or a.startswith("UC ")]
+    variants = []
+    for label in names:
+        pattern = r"[,\s–—-]+".join(re.escape(word) for word in re.split(r"[-\s]+",label))
+        variants.append(pattern if label.isupper() else "(?i:" + pattern + ")")
+    return re.compile(r"(?<!\w)(?:" + "|".join(variants) + r")(?!\w)")
+
+_SCHOOLS = {name: school_pattern(name) for name in SCHOOLS}
 _ACTIVITY = re.compile(
     r"\b(?:research(?:ers?)?|scientists?|investigators?|physicists?|engineers?|team|study|paper|"
     r"published|professors?|co-authors?|co-led|discovery|experiments?|findings?|led by)\b", re.I)
@@ -32,6 +43,8 @@ def affiliations(text):
         if not match:
             continue
         context = text[max(0,match.start()-180):match.end()+180]
+        if re.search(r"(?:not (?:involved|part of)|independent (?:expert|commentator)|unaffiliated with)",context,re.I):
+            continue
         if _ACTIVITY.search(context) and _FINDING.search(text):
             names.append(name)
     return names
@@ -67,7 +80,7 @@ def check_research(row, read, date_fields):
         row["date_evidence"] = "publisher_page"
     # Quote only a short lead naming the participating institution.
     for para in body:
-        if any(name.lower() in para.lower() for name in names):
+        if any(_SCHOOLS[name].search(para) for name in names):
             row["summary"] = para if len(para)<=220 else para[:217]+"…"
             row["summary_kind"] = "source_excerpt"
             break

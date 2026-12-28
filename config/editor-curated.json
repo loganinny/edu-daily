@@ -750,5 +750,53 @@
     "editor_verified": true,
     "date_evidence": "publisher_page",
     "reason": "编辑核实报道原文及发布日"
+  },
+  {
+    "region": "中国",
+    "category": "教育要闻",
+    "title": "AI时代的金融人才培养论坛暨清华大学-哥伦比亚大学AI金融硕士双学位合作发布仪式举行",
+    "source": "澎湃新闻·澎湃号（政务）",
+    "url": "https://www.thepaper.cn/newsDetail_forward_34798865",
+    "source_url": "https://www.thepaper.cn",
+    "published": "2026-12-27",
+    "publication_date": "2026-12-27",
+    "edition_date": "2026-12-27",
+    "summary": "清华大学经管学院、深圳国际研究生院与哥伦比亚大学工程学院联合推出 AI 金融硕士双学位项目。三方于12月27日在深圳发布了合作方案。",
+    "score": 93,
+    "editor_verified": true,
+    "date_evidence": "publisher_page",
+    "reason": "编辑核实报道原文及发布日"
+  },
+  {
+    "region": "中国",
+    "category": "科研与学术",
+    "title": "怀柔科学城这家科学数据技能银行给科研数据配一份“使用说明书”",
+    "source": "新京报（北京怀柔）",
+    "url": "https://www.bjnews.com.cn/detail/1798326556019972.html",
+    "source_url": "https://www.bjnews.com.cn",
+    "published": "2026-12-27",
+    "publication_date": "2026-12-27",
+    "edition_date": "2026-12-27",
+    "summary": "中国科学院计算机网络信息中心研发的科学数据技能银行已纳入怀柔综合性国家科学中心的数据服务体系。科研团队可查阅数据的使用条件和版本，原始数据仍由提供方管理。",
+    "score": 78,
+    "editor_verified": true,
+    "date_evidence": "publisher_page",
+    "reason": "编辑核实报道原文及发布日"
+  },
+  {
+    "region": "中国",
+    "category": "教育要闻",
+    "title": "江南大学江阴校区二期！开工！",
+    "source": "澎湃新闻·澎湃号（政务）",
+    "url": "https://www.thepaper.cn/newsDetail_forward_34799564",
+    "source_url": "https://www.thepaper.cn",
+    "published": "2026-12-27",
+    "publication_date": "2026-12-27",
+    "edition_date": "2026-12-27",
+    "summary": "江南大学江阴校区二期工程于12月27日开工。校区现有4个学院、约3100名在校生，二期建成后办学规模预计可达约1万人。",
+    "score": 76,
+    "editor_verified": true,
+    "date_evidence": "publisher_page",
+    "reason": "编辑核实报道原文及发布日"
   }
 ]

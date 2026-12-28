@@ -11,7 +11,8 @@ from email.utils import format_datetime, parsedate_to_datetime
 
 from scripts.deduplicate import clean_title
 from scripts.edition import EASTERN as tz, region_zone, target_day
-from scripts.newsrooms import INDEXES, articles
+from scripts.newsrooms import INDEXES, articles, publisher_page
+from scripts.periodicals import PAPERS, WIRE, stories
 from scripts.news_sitemap import SITEMAPS, publisher_news
 from scripts.relevance import hard_exclusion
 from scripts.summarize import extract
@@ -86,6 +87,13 @@ def date_fields(raw, region):
         return {}
 
 
+def dated_path_conflict(link, day):
+    if domain(link) not in {"nytimes.com", "bostonglobe.com", "washingtonpost.com", "inquirer.com"}:
+        return False
+    stamp = re.match(r"^/(20\d\d)/(\d\d)/(\d\d)/", urllib.parse.urlsplit(link).path)
+    return bool(stamp and "-".join(stamp.groups()) != day)
+
+
 def collect(source_spec, since=None, until=None):
     target = target_day(until or dt.datetime.now(tz))
     day = target.isoformat()
@@ -108,9 +116,31 @@ def collect(source_spec, since=None, until=None):
                                         "publisher_page" if query in INDEXES else "publisher_feed")
             out.append(row)
 
+    if query in PAPERS or query == WIRE:
+        for link, title, raw, summary, doi in stories(query, read_url, target):
+            record(raw, title, link, source, link, summary, doi)
+        for row in out:
+            row["date_evidence"] = "publisher_page"
+        return out
+
     if query in SITEMAPS:
         for raw, title, link in publisher_news(query, read_url):
-            record(raw, title, link, source, query)
+            if date_fields(raw,region).get("publication_date") != day:
+                continue
+            summary = ""
+            # Some sitemaps refresh older headlines. Don't accept an older dated URL.
+            if dated_path_conflict(link, day):
+                continue
+            if domain(link) in {"inquirer.com","bostonglobe.com"} and re.search(
+                    r"\b(?:donations?|gifts?|grants?|institutes?|research (?:centers?|funding))\b",title,re.I):
+                try:
+                    page = publisher_page(read_url(link))
+                    _, stamp, summary, _ = page.article_fields(link)
+                    if stamp and date_fields(stamp,region).get("publication_date") != day:
+                        continue
+                except (OSError,ValueError):
+                    pass
+            record(raw, title, link, source, query, summary)
         return out
 
     if query in INDEXES:
@@ -157,6 +187,8 @@ def collect(source_spec, since=None, until=None):
         publisher_url = url if direct else node.get("url", "") if node is not None else ""
         link = item.findtext("link") or item.findtext(RDF+"link") or next(
             (n.get("href", "") for n in item.findall(ATOM+"link") if n.get("rel", "alternate") == "alternate"), "")
+        if direct and dated_path_conflict(link, day):
+            continue
         before = len(out)
         record(raw, title, link, publisher, publisher_url, extract(item, clean_title(title, publisher), publisher))
         if direct and domain(query) in SCIENCE_HOSTS and len(out) > before and time.monotonic() < deadline:

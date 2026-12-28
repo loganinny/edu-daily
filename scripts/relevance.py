@@ -20,9 +20,11 @@ def school_match(t,include_extra=True):
     return False
 def host(n):
     return (urlsplit(n.get("source_url") or n.get("url") or "").hostname or "").lower()
+STATE_AND_EDUCATION_NEWS = frozenset({'the74million.org', 'commonwealthbeacon.org', 'vtdigger.org', 'newjerseymonitor.com', 'universitybusiness.com', 'mainemorningstar.com', 'nysfocus.com', 'rhodeislandcurrent.com', 'ohiocapitaljournal.com', 'penncapital-star.com', 'newhampshirebulletin.com', 'ctmirror.org'})
+
 def trusted(n):
     h=host(n);s=n.get("source","")
-    return bool(re.search(r"\.(edu|gov)(\.cn)?$",h) or any(h==x or h.endswith("."+x) for x in ("cas.cn","science.org","nature.com","reuters.com","apnews.com","nytimes.com","wsj.com","washingtonpost.com","insidehighered.com","chronicle.com","highereddive.com","news.cn","xinhuanet.com","people.com.cn","gmw.cn","eol.cn","stdaily.com","sciencenet.cn","ed.gov","nsf.gov","cae.cn","infzm.com","thepaper.cn","bjnews.com.cn","ce.cn","politico.com","thehill.com","bostonglobe.com","nafsa.org","iie.org","aau.edu","uncf.org","nasonline.org","nam.edu","nae.edu","acenet.edu","edsource.org","inquirer.com","npr.org","thegrio.com","timeshighereducation.com","theguardian.com","hechingerreport.org","edweek.org","chinanews.com.cn","jyb.cn","educationnext.org","chalkbeat.org","thecrimson.com","thedp.com","cornellsun.com")) or re.search(r"Reuters|Associated Press|Washington Post|New York Times|Wall Street Journal|Inside Higher Ed|Chronicle of Higher Education|新华社|人民日报|中国科学院|教育部|科技日报|光明日报|教育在线|加州理工",s,re.I))
+    return bool(h.removeprefix("www.") in STATE_AND_EDUCATION_NEWS or re.search(r"\.(edu|gov)(\.cn)?$",h) or any(h==x or h.endswith("."+x) for x in ("cas.cn","science.org","nature.com","reuters.com","apnews.com","nytimes.com","wsj.com","washingtonpost.com","insidehighered.com","chronicle.com","highereddive.com","news.cn","xinhuanet.com","people.com.cn","gmw.cn","eol.cn","stdaily.com","sciencenet.cn","ed.gov","nsf.gov","cae.cn","infzm.com","thepaper.cn","bjnews.com.cn","ce.cn","politico.com","thehill.com","bostonglobe.com","nafsa.org","iie.org","aau.edu","uncf.org","nasonline.org","nam.edu","nae.edu","acenet.edu","edsource.org","inquirer.com","npr.org","thegrio.com","timeshighereducation.com","theguardian.com","hechingerreport.org","edweek.org","chinanews.com.cn","jyb.cn","educationnext.org","chalkbeat.org","thecrimson.com","thedp.com","cornellsun.com")) or re.search(r"Reuters|Associated Press|Washington Post|New York Times|Wall Street Journal|Inside Higher Ed|Chronicle of Higher Education|新华社|人民日报|中国科学院|教育部|科技日报|光明日报|教育在线|加州理工",s,re.I))
 def result(score,category,reason):return score,category,reason
 # Topic exclusions run before scoring, even for manually verified or retained items.
 SPORTS_TITLE=r"\b(?:sports?|athletics?|athletes?|NCAA|NIL|football|basketball|baseball|softball|soccer|hockey|volleyball|tennis|lacrosse|wrestling|swimming|playoffs?|bowl game|game recap|coaches?|coaching|recruiting class|touchdown|scoreboard|quarterback|championship|CFP)\b"
@@ -92,6 +94,20 @@ def classify(n):
         if is_trusted and any(school in alltext for school in cn_schools) and re.search(r"Nature|Science|Cell|柳叶刀|顶刊|研究成果|科研成果|院士增选|院士名单|科研团队|研究团队",alltext,re.I) and re.search(r"发表|发现|揭示|研发|研制|突破|成果|提出|实现",t):
             return result(77,"科研与学术","重点高校实质性科研成果")
         if is_trusted:
+            if re.search(r"大学|高校|学院|研究生",alltext) and re.search(
+                    r"双学位|国家(?:级|卓越|战略).{0,12}(?:人才培养基地|培养计划|人才培养项目)|中外联合培养|联合学位",t) and re.search(
+                    r"共建|新增|设立|联合推出|合作发布|签署|成立|获批|启动|落地|开设|批准",t):
+                return result(85,"教育要闻","高校学位合作或国家级人才培养项目")
+            if re.search(r"中国留学生|来华留学生|中国学生出国留学|中国留学人员",t) and re.search(
+                    r"占比|人数|规模|增长|下降|统计|同比|报告|数据",t):
+                return result(80,"教育要闻","跨境高等教育与留学规模变化")
+            if re.search(r"青年科学家奖|科学技术奖|科学大奖|杰出科学家奖",t) and re.search(
+                    r"获得|颁发|获奖|授予|荣获|揭晓",t) and re.search(
+                    r"大学|高校|中国科学院|中国工程院|研究所|教授",summary):
+                return result(79,"科研与学术","高校或科研院所团队获科研奖项")
+            if re.search(r"大学|高校", t) and re.search(r"新设|成立|组建|撤销|增设",t) and re.search(
+                    r"学院|学部|交叉学科|研究院", t) and not re.search(r"周年|纪念|社团|校友会|基金会", t):
+                return result(78, "教育要闻", "高校院系与学科布局调整")
             if re.search(r"(高校|大学|科研院所|高校院所)",alltext) and re.search(
                     r"技术转移转化中心|科技成果转化|成果转化中心|解码成果转化|高校技术转移",t) and re.search(
                     r"共建|启用|改革|试点|报告|突破|发布|揭牌|建设|获批|投入运行|成立",alltext):
@@ -138,6 +154,10 @@ def classify(n):
     if re.search(r"Nobel Prize|Fields Medal|Turing Award|Lasker Award|Wolf Prize|Breakthrough Prize|National Medal of Science|National Medal of Technology",t,re.I) and re.search(r"win|award|receiv|honor|announc|laureate|recipient",t,re.I):return result(100,"科研与学术","国际重大奖项")
     gov=re.search(r"White House|Trump|U\.S\. President|US President|Department of Education|Education Secretary|Secretary of Education|Deputy Secretary of Education|Under Secretary of Education|Education Department|Congress|Supreme Court|federal court|appeals court|appeals judge|court of appeals|federal judge|Senate|House of Representatives",alltext,re.I)
     edu=re.search(r"higher ed|universit|college|postsecondary|student aid|student loan|research funding|Pell Grant|GI Bill|law school|accredit|international student|foreign student|foreign nationals|student visa|F-1 visa|academic freedom|HBCU|research grants|faculty",t+" "+summary,re.I)
+    if is_trusted and re.search(r"\b(?:donations?|gifts?|endowment|philanthropy)\b",t,re.I) and re.search(
+            r"\b(?:academic|medical|university|campus) research (?:centers?|institutes?)|academic centers?|research institutes?",t+" "+summary,re.I) and re.search(
+            r"\b(?:fund|funded|gifts?|launched?|creat\w*|million|billion)\b",t+" "+summary,re.I):
+        return result(80, "教育要闻", "学术研究中心建设与捐赠经费")
     if is_trusted and edu and re.search(r"\b(?:grant|funding|funds|aid)\b",t,re.I) and re.search(
             r"\b(?:cancel\w*|reinstat\w*|receiv\w*|restor\w*|freeze|rescind\w*)\b",t,re.I) and re.search(
             r"\b(?:HBCUs?|colleges?|universities|university|faculty)\b",t+" "+summary,re.I):
