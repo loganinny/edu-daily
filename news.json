@@ -1,19 +1,35 @@
 {
-  "edition_date": "2026-12-29",
-  "publication_day": "2026-12-29",
-  "updated": "2026-12-30 18:46 ET",
+  "edition_date": "2026-12-30",
+  "publication_day": "2026-12-30",
+  "updated": "2026-12-31 00:49 ET",
   "articles": [
     {
-      "title": "天津市人社局领导来南开作形势政策报告",
-      "source": "南开大学新闻网",
-      "source_url": "https://news.nankai.edu.cn/zhxw/system/2026/12/29/030076126.shtml",
-      "url": "https://news.nankai.edu.cn/zhxw/system/2026/12/29/030076126.shtml",
+      "title": "国家高等教育智慧教育平台2.0发布,推出AI学习助手“高小智”",
+      "source": "教育在线",
+      "source_url": "https://www.eol.cn/news/yaowen/202612/t20261230_2812228.shtml",
+      "url": "https://www.eol.cn/news/yaowen/202612/t20261230_2812228.shtml",
       "region": "中国",
-      "edition_date": "2026-12-29",
-      "summary": "南开新闻网讯（通讯员王燕樊洋洋）12月24日，天津市人力资源和社会保障局副局长郑巴音应邀走进南开大学，为师生作主题为学习领悟习近平总书记关于人才工作重要论述积极融入创新联合体主动服务发展新质生产力在大有可为的时代争做有为的青年的形势政策报告。 中国科学院院士、南开大学常务副校长陈军会见来宾并...",
+      "edition_date": "2026-12-30",
+      "summary": "12月29日，教育部第四季度教育数字化活动暨人工智能赋能高等教育变革创新主题活动在京举行，正式发布国家高等教育智慧教育平台2.0。平台集成“十景·百模·千训·万课”资源，推出人工智能学习助手“高小智”，为高等教育人才培养模式改革提供数智支撑。",
       "summary_kind": "source_excerpt",
-      "publication_date": "2026-12-29",
-      "published": "2026-12-29",
+      "publication_date": "2026-12-30",
+      "published": "2026-12-30",
+      "date_evidence": "publisher_page",
+      "score": 93,
+      "category": "教育政策",
+      "reason": "国家级高教或科研政策"
+    },
+    {
+      "title": "国家高等教育智慧教育平台2.0正式发布",
+      "source": "中国新闻网·教育",
+      "source_url": "https://www.chinanews.com.cn/edu/2026/12-30/10756961.shtml",
+      "url": "https://www.chinanews.com.cn/edu/2026/12-30/10756961.shtml",
+      "region": "中国",
+      "edition_date": "2026-12-30",
+      "summary": "昨天(29日)，教育部正式发布国家高等教育智慧教育平台2.0，为高等教育人才培养模式改革提供有力数智支撑。",
+      "summary_kind": "source_excerpt",
+      "publication_date": "2026-12-30",
+      "published": "2026-12-30",
       "date_evidence": "publisher_page",
       "score": 93,
       "category": "教育政策",
@@ -21,119 +37,130 @@
       "related_sources": []
     },
     {
-      "title": "【大讨论】经济管理学院召开思想政治工作研讨部署会暨党支部书记联席会",
-      "source": "北京航空航天大学",
-      "source_url": "https://news.buaa.edu.cn/info/1002/70745.htm",
-      "url": "https://news.buaa.edu.cn/info/1002/70745.htm",
-      "region": "中国",
-      "edition_date": "2026-12-29",
-      "summary": "北航新闻网12月29日电（通讯员朱凯慧）12月22日，经济管理学院召开全体师生党支部书记联席会，传达学习习近平总书记对高校思想政治工作作出的重要指示精神和全国高校思想政治工作会议精神，部署落实学校思想政治工作座谈会要求。会上，副院长图们领学全国高校思想政治工作会议精神，传达习近平总书记重要指示要求。会议强调，新征程上要以习近平新时代中国特色社会主义思想为指导，全面贯彻党的教育方针，实施新时代立德树人工...",
+      "title": "Morehouse College Alumnus Dr. Gary G. Bennett Named 16th President of Swarthmore College",
+      "source": "UNCF",
+      "source_url": "https://uncf.org",
+      "url": "https://uncf.org/the-latest/gary-g-bennett-named-16th-president-of-swarthmore-college",
+      "region": "美国",
+      "edition_date": "2026-12-30",
+      "summary": "Morehouse College (a UNCF-member institution) alumnus Dr. Gary G. Bennett ’97 has been named the 16th president of Swarthmore College.",
       "summary_kind": "source_excerpt",
-      "publication_date": "2026-12-29",
-      "published": "2026-12-29",
+      "publication_date": "2026-12-30",
+      "published": "2026-12-30 10:00",
+      "published_at": "2026-12-30T10:00:35-05:00",
+      "score": 92,
+      "category": "人事变动",
+      "reason": "重点高校校级人事",
       "date_evidence": "publisher_page",
-      "score": 93,
-      "category": "教育政策",
-      "reason": "国家级高教或科研政策",
-      "related_sources": []
+      "campuses": []
     },
     {
-      "title": "​我校研究成果入选美国光学学会2026年度全球光学突破性进展“Optics in 2026”",
-      "source": "厦门大学",
-      "source_url": "https://news.xmu.edu.cn/info/1010/544732.htm",
-      "url": "https://news.xmu.edu.cn/info/1010/544732.htm",
-      "region": "中国",
-      "edition_date": "2026-12-29",
-      "summary": "近日，美国光学学会(Optica)评选公布了2026年度30项全球光学突破性进展“Opticsin2026”，我校陈理想教授团队关于“光子聚合效应的动态调控”的研究成果入选，美国光学学会新闻杂志《光学与光子学新闻》（《Optics&amp;PhotonicsNews》）12月份特刊对该获奖成果进行专文报道。据悉，美国光学学会每年都会邀请学术界及工业界专家评选出过去一年来在全球范围内公开发表的光学领域突破性进展(Breakthrou…",
-      "summary_kind": "source_excerpt",
-      "publication_date": "2026-12-29",
-      "published": "2026-12-29",
-      "date_evidence": "publisher_page",
-      "score": 89,
-      "category": "科研与学术",
-      "reason": "国家级或世界级科研进展",
-      "related_sources": []
-    },
-    {
-      "title": "中国电信完成全球首次面向6G的每秒50Gb前传光模块试验",
-      "source": "中国新闻网·滚动",
-      "source_url": "https://www.chinanews.com.cn/cj/2026/12-29/10756759.shtml",
-      "url": "https://www.chinanews.com.cn/cj/2026/12-29/10756759.shtml",
-      "region": "中国",
-      "edition_date": "2026-12-29",
-      "summary": "中新社北京12月29日电 中国电信29日公布，中国电信研究院近日联合相关机构，采用每秒50Gb(千兆比特)光模块完成全球首次面向6G前传的40公里实时传输试验，验证了6G前传的大带宽、长距离承载能力。",
-      "summary_kind": "source_excerpt",
-      "publication_date": "2026-12-29",
-      "published": "2026-12-29",
-      "date_evidence": "publisher_page",
-      "score": 89,
-      "category": "科研与学术",
-      "reason": "国家级或世界级科研进展",
-      "related_sources": []
-    },
-    {
-      "title": "“学位+急需高层次人才培养专项”将试点实施(政策解读)",
-      "source": "人民日报",
-      "source_url": "https://paper.people.com.cn/rmrb/pc/content/202612/29/content_30200504.html",
-      "url": "https://paper.people.com.cn/rmrb/pc/content/202612/29/content_30200504.html",
-      "region": "中国",
-      "edition_date": "2026-12-29",
+      "title": "Harvard and a major science publisher took research databases offline over cybersecurity concerns",
+      "source": "The Boston Globe",
+      "source_url": "https://www.bostonglobe.com/arc/outboundfeeds/news-sitemap/?outputType=xml",
+      "url": "https://www.bostonglobe.com/2026/12/30/business/harvard-springer-cyberattack-research-data/",
+      "region": "美国",
+      "edition_date": "2026-12-30",
       "summary": "",
       "summary_kind": "unavailable",
-      "publication_date": "2026-12-29",
-      "published": "2026-12-29",
-      "date_evidence": "publisher_page",
-      "score": 88,
-      "category": "教育政策",
-      "reason": "学位制度及研究生培养改革",
-      "related_sources": []
+      "publication_date": "2026-12-30",
+      "published": "2026-12-30 18:29",
+      "published_at": "2026-12-30T18:29:58.698000-05:00",
+      "date_evidence": "publisher_sitemap",
+      "score": 82,
+      "category": "科研与学术",
+      "reason": "重点高校重要科研论文、项目或平台",
+      "campuses": [
+        {
+          "name": "Harvard University",
+          "label": "哈佛大学",
+          "ivy": true
+        }
+      ]
     },
     {
-      "title": "深圳研究生院携手北大科技园探索科技成果转化新范式",
-      "source": "北京大学新闻网",
-      "source_url": "https://news.pku.edu.cn/info/7921/3352221.htm",
-      "url": "https://news.pku.edu.cn/info/7921/3352221.htm",
-      "region": "中国",
-      "edition_date": "2026-12-29",
-      "summary": "今年10月，中共中央办公厅、国务院办公厅印发《关于推动科技创新和产业创新深度融合的意见》，明确提出“健全研用一体的成果转化应用机制”。此前，科技部在国务院新闻办公室举行的“开局起步‘十五五’”系列主题新闻发布会上明确提出，要打破“先有成果再考虑转化、有什么转什么”的惯性思维。12月24日，“科学命题·智启跃迁”SIGMA创新跃迁计划——北大深研院-北大科技园智慧科学创新孵化中心首次项目评选会在北京大学深圳研究生院举行。活动邀请深圳…",
+      "title": "UConn Researchers Collaborate on International Kelp Research Partnership",
+      "source": "UConn Today",
+      "source_url": "https://today.uconn.edu/feed/",
+      "url": "https://today.uconn.edu/2026/12/uconn-researchers-collaborate-on-international-kelp-research-partnership/",
+      "region": "美国",
+      "edition_date": "2026-12-30",
+      "summary": "This three-year collaboration brings together U.S. and Korean partner universities to develop more resilient kelp strains and advance sustainable seaweed research and cultivation as ocean temperatures rise",
       "summary_kind": "source_excerpt",
-      "publication_date": "2026-12-29",
-      "published": "2026-12-29",
-      "date_evidence": "publisher_page",
-      "score": 80,
+      "publication_date": "2026-12-30",
+      "published": "2026-12-30 07:15",
+      "published_at": "2026-12-30T07:15:32-05:00",
+      "date_evidence": "publisher_feed",
+      "score": 77,
       "category": "教育要闻",
-      "reason": "高校科研成果转化制度与平台建设",
-      "related_sources": []
+      "reason": "重点高校院级人事或实质性教育科研合作",
+      "campuses": [
+        {
+          "name": "University of Connecticut",
+          "label": "康涅狄格大学",
+          "ivy": false
+        }
+      ]
     },
     {
-      "title": "华南农业大学成立岭南茶学院 四院士领衔学术委员会",
-      "source": "中国新闻网·教育",
-      "source_url": "https://www.chinanews.com.cn/edu/2026/12-29/10756557.shtml",
-      "url": "https://www.chinanews.com.cn/edu/2026/12-29/10756557.shtml",
+      "title": "【科技自立自强】西安交大桂小琰教授课题组在高速光电互连专用集成电路领域取得系列重要研究成果",
+      "source": "西安交通大学",
+      "source_url": "https://news.xjtu.edu.cn/info/1033/237755.htm",
+      "url": "https://news.xjtu.edu.cn/info/1033/237755.htm",
       "region": "中国",
-      "edition_date": "2026-12-29",
-      "summary": "中新网广州12月29日电 (许青青 费思迎)华南农业大学28日成立岭南茶学院。该学院将依托华农园艺学院建设，以岭南茶产业需求为导向，集聚园艺、食品、设计、人工智能、植物保护、管理等多学科力量。",
+      "edition_date": "2026-12-30",
+      "summary": "西安交通大学集成电路科学与工程学科桂小琰教授课题组围绕国家集成电路与人工智能算力基础设施重大战略需求，面向AI智算中心高速互连场景，在高速光电互连专用集成电路方向持续攻关，产出多项具有国际领先水平的硬核科研成果，打通理论研究、技术突破、芯片流片验证到产业落地全链条，为我国AI算力芯片与集成电路产业高质量发展贡献交大力量。当前，人工智能大模型与智算中心快速发展，算力芯片片间、芯粒之间以及数据中心板卡端口的高速互连，带宽、时延、功耗、…",
       "summary_kind": "source_excerpt",
-      "publication_date": "2026-12-29",
-      "published": "2026-12-29",
+      "publication_date": "2026-12-30",
+      "published": "2026-12-30",
       "date_evidence": "publisher_page",
-      "score": 78,
-      "category": "教育要闻",
-      "reason": "高校院系与学科布局调整",
-      "related_sources": []
+      "score": 77,
+      "category": "科研与学术",
+      "reason": "重点高校实质性科研成果"
     },
     {
-      "title": "材料学院黄云辉、裴非团队发表三重动态键自修复聚硫脲电解质研究成果",
-      "source": "华中科技大学",
-      "source_url": "https://news.hust.edu.cn/info/1003/60478.htm",
-      "url": "https://news.hust.edu.cn/info/1003/60478.htm",
+      "title": "上海交大11项创新成果亮相2026高校科交会",
+      "source": "上海交通大学",
+      "source_url": "https://news.sjtu.edu.cn/jdyw/20261230/228944.html",
+      "url": "https://news.sjtu.edu.cn/jdyw/20261230/228944.html",
       "region": "中国",
-      "edition_date": "2026-12-29",
-      "summary": "新闻网讯 12月20日，《先进材料》（Advanced Materials）在线发表我校黄云辉教授与裴非副研究员团队的研究成果《动态键化学调控自修复聚硫脲电解质实现固态锂金属电池》（Dynamic Bond Chemistry Regulated Self-Healing Poly(thiourea) Electrolyte for Solid-State Lithium-Metal Batteries）。团队将三类动态键引入三维…",
+      "edition_date": "2026-12-30",
+      "summary": "2026年12月21日至23日，2026高校科技成果交易会（以下简称2026科交会）在重庆市举办。本届科交会以汇聚高校高层次创新人才和科研成果资源、深化教育科技人才协同融合、强化校企科研合作、推动科技创新与产业创新深度融合为重点，旨在促进“四链”深度融合，助力区域经济社会高质量发展。",
       "summary_kind": "source_excerpt",
-      "publication_date": "2026-12-29",
-      "published": "2026-12-29",
-      "research_doi": "10.1002/adma.76200",
+      "publication_date": "2026-12-30",
+      "published": "2026-12-30",
+      "date_evidence": "publisher_page",
+      "score": 77,
+      "category": "科研与学术",
+      "reason": "重点高校实质性科研成果"
+    },
+    {
+      "title": "东南大学前沿半导体超材料研究团队研发低维半导体介观超材料的原子级制造新技术",
+      "source": "东南大学",
+      "source_url": "https://news.seu.edu.cn/2026/1230/c55840a595554/page.htm",
+      "url": "https://news.seu.edu.cn/2026/1230/c55840a595554/page.htm",
+      "region": "中国",
+      "edition_date": "2026-12-30",
+      "summary": "【东大新闻网12月30日电】（通讯员 张拓）近日，东南大学材料科...",
+      "summary_kind": "source_excerpt",
+      "publication_date": "2026-12-30",
+      "published": "2026-12-30",
+      "date_evidence": "publisher_page",
+      "score": 77,
+      "category": "科研与学术",
+      "reason": "重点高校实质性科研成果"
+    },
+    {
+      "title": "金统院王思泉助理教授研究成果在《经济研究》发表",
+      "source": "湖南大学",
+      "source_url": "https://news.hnu.edu.cn/info/1005/40620.htm",
+      "url": "https://news.hnu.edu.cn/info/1005/40620.htm",
+      "region": "中国",
+      "edition_date": "2026-12-30",
+      "summary": "近日，金融与统计学院王思泉助理教授的研究成果以“电价政策演进与新能源企业投融资行为”为题在《经济研究》2026年第12期发表。“十五五”时期是社会主义现代化建设承前启后的关键时期，新能源产业正加速从政策扶持驱动向政策引导与市场机制协同推进转型，产业政策逐步转向功能性，聚焦“加快建设新型能源体系”，政府角色重心更加突出市场秩序维护，着力“提升宏观经济治理效能”。立足中国新能源产业发展和政策演进的现实背...",
+      "summary_kind": "source_excerpt",
+      "publication_date": "2026-12-30",
+      "published": "2026-12-30",
       "date_evidence": "publisher_page",
       "score": 77,
       "category": "科研与学术",
@@ -141,39 +168,78 @@
       "related_sources": []
     },
     {
-      "title": "【科学前沿】武汉光电国家研究中心周印华团队研究成果登上《自然》",
-      "source": "华中科技大学",
-      "source_url": "https://news.hust.edu.cn/info/1002/60474.htm",
-      "url": "https://news.hust.edu.cn/info/1002/60474.htm",
-      "region": "中国",
-      "edition_date": "2026-12-29",
-      "summary": "新闻网讯 武汉光电国家研究中心周印华教授团队关于氧化锌电子传输层在有机光伏产业化应用的研究获得重要进展。12月23日，《自然》（Nature）在线发表了团队题为《碱性酚氧负离子稳定低功函助力有机光伏》（Stabilizing low work function by basic phenoxides for organic photovoltaics）的论文。图1：论文发表截图。有机光伏历经四十年的发展，正逐步迈向产业化。氧化锌具…",
-      "summary_kind": "source_excerpt",
-      "publication_date": "2026-12-29",
-      "published": "2026-12-29",
-      "date_evidence": "publisher_page",
-      "score": 77,
-      "category": "科研与学术",
-      "reason": "重点高校实质性科研成果",
-      "related_sources": []
-    },
-    {
-      "title": "“Twisted” Light Has Puzzled Scientists for Decades – Now They Have Solved the Mystery",
+      "title": "This Tiny Worm Deletes 61% of Its Own DNA and Scientists Don’t Know Why",
       "source": "SciTechDaily",
       "source_url": "https://scitechdaily.com/feed/",
-      "url": "https://scitechdaily.com/twisted-light-has-puzzled-scientists-for-decades-now-they-have-solved-the-mystery/",
+      "url": "https://scitechdaily.com/this-tiny-worm-deletes-61-of-its-own-dna-and-scientists-dont-know-why/",
       "region": "美国",
-      "edition_date": "2026-12-29",
-      "summary": "Physicists at the University of California, Berkeley, have solved a decades-old mystery involving twisted light, an unusual form of light that travels with a corkscrew-shaped wavefront. Their findings explain why atte…",
+      "edition_date": "2026-12-30",
+      "summary": "The discovery, published in the Proceedings of the National Academy of Sciences (PNAS), was made by an international team from the University of Warwick, the Wellcome Sanger Institute, and Stanford University.",
       "summary_kind": "source_excerpt",
-      "publication_date": "2026-12-29",
-      "published": "2026-12-29 19:42",
-      "published_at": "2026-12-29T19:42:55-05:00",
+      "publication_date": "2026-12-30",
+      "published": "2026-12-30 14:52",
+      "published_at": "2026-12-30T14:52:07-05:00",
+      "date_evidence": "publisher_page",
+      "research_institutions": [
+        "Stanford University"
+      ],
+      "research_doi": "10.1073/pnas.2632821123",
+      "score": 76,
+      "category": "科研与学术",
+      "reason": "原文确认美国重点高校参与研究",
+      "campuses": [
+        {
+          "name": "Stanford University",
+          "label": "斯坦福大学",
+          "ivy": false
+        }
+      ]
+    },
+    {
+      "title": "One Central American forest was home to 79 species of caterpillar-killing flies that biologists had never named",
+      "source": "Earth.com",
+      "source_url": "https://www.earth.com/feed/",
+      "url": "https://www.earth.com/animals/one-central-american-forest-was-home-to-79-species-of-caterpillar-killing-flies-that-nobody-had-ever-named/",
+      "region": "美国",
+      "edition_date": "2026-12-30",
+      "summary": "Daniel Janzen and Winnie Hallwachs of the University of Pennsylvania, both co-authors of the study, began the inventory in the late 1970s. It has since reared more than 750,000 wild-caught caterpillars.",
+      "summary_kind": "source_excerpt",
+      "publication_date": "2026-12-30",
+      "published": "2026-12-30 14:30",
+      "published_at": "2026-12-30T14:30:00-05:00",
+      "date_evidence": "publisher_page",
+      "research_institutions": [
+        "University of Pennsylvania"
+      ],
+      "research_doi": "10.3897/bdj.14.e170433",
+      "score": 76,
+      "category": "科研与学术",
+      "reason": "原文确认美国重点高校参与研究",
+      "campuses": [
+        {
+          "name": "University of Pennsylvania",
+          "label": "宾夕法尼亚大学",
+          "ivy": true
+        }
+      ]
+    },
+    {
+      "title": "4 in 5 Suicide Deaths Lack Documented Prior Disclosure",
+      "source": "Neuroscience News",
+      "source_url": "https://neurosciencenews.com/feed/",
+      "url": "https://neurosciencenews.com/4-in-5-suicide-deaths-lack-documented-prior-disclosure/",
+      "region": "美国",
+      "edition_date": "2026-12-30",
+      "summary": "Led by first author Ziyuan Zhang, a PhD candidate at the University of California, Berkeley School of Public Health, and senior author Dr. Yunyu Xiao, associate professor of population health sciences and of psychiatr…",
+      "summary_kind": "source_excerpt",
+      "publication_date": "2026-12-30",
+      "published": "2026-12-30 14:24",
+      "published_at": "2026-12-30T14:24:22-05:00",
       "date_evidence": "publisher_page",
       "research_institutions": [
         "University of California Berkeley"
       ],
-      "research_doi": "10.1126/science.aeh0182",
+      "research_doi": "10.1001/jamapsychiatry.2026.4317",
       "score": 76,
       "category": "科研与学术",
       "reason": "原文确认美国重点高校参与研究",
@@ -183,26 +249,113 @@
           "label": "加州大学伯克利分校",
           "ivy": false
         }
-      ],
-      "related_sources": []
+      ]
     },
     {
-      "title": "This Hawaiian bird hammers into tree branches with just half of its beak",
+      "title": "Campus sugar dating tied to higher debt, trauma histories, and depression risk",
+      "source": "PsyPost",
+      "source_url": "https://www.psypost.org/feed/",
+      "url": "https://www.psypost.org/about-1-in-20-undergraduates-at-a-u-s-university-reported-sugar-dating-study-fin/",
+      "region": "美国",
+      "edition_date": "2026-12-30",
+      "summary": "To address that gap, Grishma Patel of Albert Einstein College of Medicine and Veronica Ades of Jacobi Medical Center and New York University Grossman School of Medicine led a research team alongside colleagues at New …",
+      "summary_kind": "source_excerpt",
+      "publication_date": "2026-12-30",
+      "published": "2026-12-30 14:00",
+      "published_at": "2026-12-30T14:00:05-05:00",
+      "date_evidence": "publisher_page",
+      "research_institutions": [
+        "New York University"
+      ],
+      "research_doi": "10.1080/07448481.2026.2666562",
+      "score": 76,
+      "category": "科研与学术",
+      "reason": "原文确认美国重点高校参与研究",
+      "campuses": [
+        {
+          "name": "New York University",
+          "label": "纽约大学",
+          "ivy": false
+        }
+      ]
+    },
+    {
+      "title": "Squid Are Hiding a Far More Sophisticated Venom Arsenal Than Scientists Realized",
+      "source": "SciTechDaily",
+      "source_url": "https://scitechdaily.com/feed/",
+      "url": "https://scitechdaily.com/squid-are-hiding-a-far-more-sophisticated-venom-arsenal-than-scientists-realized/",
+      "region": "美国",
+      "edition_date": "2026-12-30",
+      "summary": "The research was conducted through a collaboration among the CUNY Graduate Center, Hunter College, and Harvard University. It was led by Mandë Holford, now a professor of organismic and evolutionary biology at Harvard…",
+      "summary_kind": "source_excerpt",
+      "publication_date": "2026-12-30",
+      "published": "2026-12-30 13:41",
+      "published_at": "2026-12-30T13:41:51-05:00",
+      "date_evidence": "publisher_page",
+      "research_institutions": [
+        "Harvard University",
+        "New York University"
+      ],
+      "score": 76,
+      "category": "科研与学术",
+      "reason": "原文确认美国重点高校参与研究",
+      "campuses": [
+        {
+          "name": "Harvard University",
+          "label": "哈佛大学",
+          "ivy": true
+        },
+        {
+          "name": "New York University",
+          "label": "纽约大学",
+          "ivy": false
+        }
+      ]
+    },
+    {
+      "title": "Dogs’ friendliness and courage may come from some of the same genes that make humans outgoing and confident",
       "source": "Earth.com",
       "source_url": "https://www.earth.com/feed/",
-      "url": "https://www.earth.com/animals/this-hawaiian-bird-hammers-into-tree-branches-with-just-half-of-its-beak/",
+      "url": "https://www.earth.com/animals/some-genes-linked-to-boldness-in-retrievers-are-also-linked-to-temperament-in-people/",
       "region": "美国",
-      "edition_date": "2026-12-29",
-      "summary": "Alexander Clark, a doctoral candidate at the University of Chicago and an affiliate of the Field Museum, led the study.",
+      "edition_date": "2026-12-30",
+      "summary": "Gitanjali Gnanadesikan, a postdoctoral fellow at Emory University, is the study’s lead author. She worked with Evan MacLean of the University of Arizona and colleagues at several other institutions.",
       "summary_kind": "source_excerpt",
-      "publication_date": "2026-12-29",
-      "published": "2026-12-29 17:02",
-      "published_at": "2026-12-29T17:02:00-05:00",
+      "publication_date": "2026-12-30",
+      "published": "2026-12-30 13:11",
+      "published_at": "2026-12-30T13:11:00-05:00",
+      "date_evidence": "publisher_page",
+      "research_institutions": [
+        "Emory University"
+      ],
+      "research_doi": "10.1371/journal.pgen.1012368",
+      "score": 76,
+      "category": "科研与学术",
+      "reason": "原文确认美国重点高校参与研究",
+      "campuses": [
+        {
+          "name": "Emory University",
+          "label": "埃默里大学",
+          "ivy": false
+        }
+      ]
+    },
+    {
+      "title": "Not one of thousands of people said computers deserve human treatment, but psychology researchers caught them being polite anyway",
+      "source": "PsyPost",
+      "source_url": "https://www.psypost.org/feed/",
+      "url": "https://www.psypost.org/not-one-of-thousands-of-people-said-computers-deserve-human-treatment-but-psychology-researchers-caught-them-being-polite-anyway/",
+      "region": "美国",
+      "edition_date": "2026-12-30",
+      "summary": "Some machines may seem more human when they misbehave. In a 2007 theory paper in Psychological Review, researchers at the University of Chicago argued that people see human qualities in things for three reasons: we kn…",
+      "summary_kind": "source_excerpt",
+      "publication_date": "2026-12-30",
+      "published": "2026-12-30 12:00",
+      "published_at": "2026-12-30T12:00:03-05:00",
       "date_evidence": "publisher_page",
       "research_institutions": [
         "University of Chicago"
       ],
-      "research_doi": "10.1093/ornithology/ukag060",
       "score": 76,
       "category": "科研与学术",
       "reason": "原文确认美国重点高校参与研究",
@@ -212,195 +365,25 @@
           "label": "芝加哥大学",
           "ivy": false
         }
-      ],
-      "related_sources": []
+      ]
     },
     {
-      "title": "What everyday habits reveal about how long dogs live",
-      "source": "Earth.com",
-      "source_url": "https://www.earth.com/feed/",
-      "url": "https://www.earth.com/animals/what-everyday-habits-reveal-about-how-long-dogs-live/",
-      "region": "美国",
-      "edition_date": "2026-12-29",
-      "summary": "Weihsueh Chiu, the study’s first author and a professor of veterinary physiology and pharmacology at Texas A&M University, led the analysis.",
-      "summary_kind": "source_excerpt",
-      "publication_date": "2026-12-29",
-      "published": "2026-12-29 13:05",
-      "published_at": "2026-12-29T13:05:00-05:00",
-      "date_evidence": "publisher_page",
-      "research_institutions": [
-        "Texas A&M University"
-      ],
-      "score": 76,
-      "category": "科研与学术",
-      "reason": "原文确认美国重点高校参与研究",
-      "campuses": [
-        {
-          "name": "Texas A&M University",
-          "label": "得克萨斯农工大学",
-          "ivy": false
-        }
-      ],
-      "related_sources": []
-    },
-    {
-      "title": "Are humans getting smarter? IQ score trends depend on which thinking skill you test",
-      "source": "Earth.com",
-      "source_url": "https://www.earth.com/feed/",
-      "url": "https://www.earth.com/science/are-humans-getting-smarter-iq-score-trends-depend-on-which-thinking-skill-you-test/",
-      "region": "美国",
-      "edition_date": "2026-12-29",
-      "summary": "Psychologists at the University of Vienna led the study, along with colleagues at Johannes Kepler University Linz, the University of Malaga and Northwestern University.",
-      "summary_kind": "source_excerpt",
-      "publication_date": "2026-12-29",
-      "published": "2026-12-29 12:05",
-      "published_at": "2026-12-29T12:05:00-05:00",
-      "date_evidence": "publisher_page",
-      "research_institutions": [
-        "Northwestern University"
-      ],
-      "score": 76,
-      "category": "科研与学术",
-      "reason": "原文确认美国重点高校参与研究",
-      "campuses": [
-        {
-          "name": "Northwestern University",
-          "label": "西北大学",
-          "ivy": false
-        }
-      ],
-      "related_sources": []
-    },
-    {
-      "title": "How fast you talk shapes whether others see you as extraverted, new psychology research finds, but context matters",
+      "title": "Evolutionary psychologists are not to blame for incel ideology, but they can do more, scientists argue",
       "source": "PsyPost",
       "source_url": "https://www.psypost.org/feed/",
-      "url": "https://www.psypost.org/how-fast-you-talk-shapes-whether-others-see-you-as-extraverted-new-psychology-research-finds-but-context-matters/",
+      "url": "https://www.psypost.org/evolutionary-psychologists-arent-to-blame-for-incel-ideology-but-they-can-do-more-scientists-argue/",
       "region": "美国",
-      "edition_date": "2026-12-29",
-      "summary": "The new project was led by Giovanni Luca Cascio Rizzo, an assistant professor of marketing at the University of Southern California. He worked with Ignazio Ziano, an associate professor at the International University…",
+      "edition_date": "2026-12-30",
+      "summary": "Andrew G. Thomas of Swansea University and William Costello of the University of Texas at Austin address growing concerns about the role evolutionary psychology plays in perpetuating incel ideology and whether researc…",
       "summary_kind": "source_excerpt",
-      "publication_date": "2026-12-29",
-      "published": "2026-12-29 12:00",
-      "published_at": "2026-12-29T12:00:34-05:00",
+      "publication_date": "2026-12-30",
+      "published": "2026-12-30 10:00",
+      "published_at": "2026-12-30T10:00:01-05:00",
       "date_evidence": "publisher_page",
-      "research_institutions": [
-        "University of Southern California"
-      ],
-      "score": 76,
-      "category": "科研与学术",
-      "reason": "原文确认美国重点高校参与研究",
-      "campuses": [
-        {
-          "name": "University of Southern California",
-          "label": "南加州大学",
-          "ivy": false
-        }
-      ],
-      "related_sources": []
-    },
-    {
-      "title": "Blood stem cells in unborn mice tolerate levels of faulty proteins that could harm adult ones",
-      "source": "Earth.com",
-      "source_url": "https://www.earth.com/feed/",
-      "url": "https://www.earth.com/science/blood-stem-cells-in-unborn-mice-tolerate-levels-of-faulty-proteins-that-could-harm-adult-ones/",
-      "region": "美国",
-      "edition_date": "2026-12-29",
-      "summary": "Signer works at the Sanford Stem Cell Discovery Center, part of the University of California San Diego. His colleague Helena Yu, the study’s first author, treats children with cancer and blood disorders at Rady Childr…",
-      "summary_kind": "source_excerpt",
-      "publication_date": "2026-12-29",
-      "published": "2026-12-29 11:00",
-      "published_at": "2026-12-29T11:00:00-05:00",
-      "date_evidence": "publisher_page",
-      "research_institutions": [
-        "University of California San Diego"
-      ],
-      "research_doi": "10.1016/j.devcel.2026.12.003",
-      "score": 76,
-      "category": "科研与学术",
-      "reason": "原文确认美国重点高校参与研究",
-      "campuses": [
-        {
-          "name": "University of California San Diego",
-          "label": "加州大学圣迭戈分校",
-          "ivy": false
-        }
-      ],
-      "related_sources": []
-    },
-    {
-      "title": "What psychology research shows about keeping New Year’s resolutions and starting fresh after February",
-      "source": "PsyPost",
-      "source_url": "https://www.psypost.org/feed/",
-      "url": "https://www.psypost.org/what-psychology-research-shows-about-keeping-new-years-resolutions-and-starting-fresh-after-february/",
-      "region": "美国",
-      "edition_date": "2026-12-29",
-      "summary": "In a separate survey, people expected usefulness and importance to matter more than enjoyment for sticking with a healthy-eating goal. The researchers, based at Cornell University and two other schools, wanted to know…",
-      "summary_kind": "source_excerpt",
-      "publication_date": "2026-12-29",
-      "published": "2026-12-29 10:00",
-      "published_at": "2026-12-29T10:00:31-05:00",
-      "date_evidence": "publisher_page",
-      "research_institutions": [
-        "Cornell University"
-      ],
-      "score": 76,
-      "category": "科研与学术",
-      "reason": "原文确认美国重点高校参与研究",
-      "campuses": [
-        {
-          "name": "Cornell University",
-          "label": "康奈尔大学",
-          "ivy": true
-        }
-      ],
-      "related_sources": []
-    },
-    {
-      "title": "Scientists Develop a Surprisingly Simple Approach That Could Treat Type 1 Diabetes",
-      "source": "SciTechDaily",
-      "source_url": "https://scitechdaily.com/feed/",
-      "url": "https://scitechdaily.com/scientists-develop-a-surprisingly-simple-approach-that-could-treat-type-1-diabetes/",
-      "region": "美国",
-      "edition_date": "2026-12-29",
-      "summary": "Managing type 1 diabetes can mean several insulin shots a day and constant attention to blood sugar levels. Scientists at the University of South Florida (USF) hope to reduce the need for those shots with a different …",
-      "summary_kind": "source_excerpt",
-      "publication_date": "2026-12-29",
-      "published": "2026-12-29 07:40",
-      "published_at": "2026-12-29T07:40:43-05:00",
-      "date_evidence": "publisher_page",
-      "research_institutions": [
-        "University of South Florida"
-      ],
-      "score": 76,
-      "category": "科研与学术",
-      "reason": "原文确认美国重点高校参与研究",
-      "campuses": [
-        {
-          "name": "University of South Florida",
-          "label": "南佛罗里达大学",
-          "ivy": false
-        }
-      ],
-      "related_sources": []
-    },
-    {
-      "title": "After decades of unity, the world’s largest chimpanzee community descends into violence",
-      "source": "ScienceDaily",
-      "source_url": "https://www.sciencedaily.com/rss/all.xml",
-      "url": "https://www.sciencedaily.com/releases/2026/12/261219225159.htm",
-      "region": "美国",
-      "edition_date": "2026-12-29",
-      "summary": "The largest known community of wild chimpanzees has permanently divided into two rival groups, ending decades of unity and setting off years of deadly violence. In a study published in Science, researchers from The Un…",
-      "summary_kind": "source_excerpt",
-      "publication_date": "2026-12-29",
-      "published": "2026-12-29 01:46",
-      "published_at": "2026-12-29T01:46:46-05:00",
-      "date_evidence": "publisher_feed",
       "research_institutions": [
         "University of Texas at Austin"
       ],
-      "research_doi": "10.1126/science.adz4944",
+      "research_doi": "10.1016/j.evolhumbehav.2026.107012",
       "score": 76,
       "category": "科研与学术",
       "reason": "原文确认美国重点高校参与研究",
@@ -410,54 +393,108 @@
           "label": "得克萨斯大学奥斯汀分校",
           "ivy": false
         }
+      ]
+    },
+    {
+      "title": "Tiny magnetic whirlwinds reveal hidden flaws in quantum devices",
+      "source": "ScienceDaily",
+      "source_url": "https://www.sciencedaily.com/rss/all.xml",
+      "url": "https://www.sciencedaily.com/releases/2026/12/261229020619.htm",
+      "region": "美国",
+      "edition_date": "2026-12-30",
+      "summary": "What initially looked like random electrical noise has given physicists at Brown University a surprising new way to examine the inner workings of quantum devices used in advanced computer memory and highly sensitive m…",
+      "summary_kind": "source_excerpt",
+      "publication_date": "2026-12-30",
+      "published": "2026-12-30 10:20",
+      "published_at": "2026-12-30T10:20:12-05:00",
+      "date_evidence": "publisher_feed",
+      "research_institutions": [
+        "Brown University"
       ],
-      "related_sources": []
+      "research_doi": "10.1038/s44306-026-00165-9",
+      "score": 76,
+      "category": "科研与学术",
+      "reason": "原文确认美国重点高校参与研究",
+      "campuses": [
+        {
+          "name": "Brown University",
+          "label": "布朗大学",
+          "ivy": true
+        }
+      ]
+    },
+    {
+      "title": "A simple blood test catches 3 out of 4 Alzheimer’s diagnostic errors",
+      "source": "ScienceDaily",
+      "source_url": "https://www.sciencedaily.com/rss/all.xml",
+      "url": "https://www.sciencedaily.com/releases/2026/12/261229020635.htm",
+      "region": "美国",
+      "edition_date": "2026-12-30",
+      "summary": "The findings come from a large international study led by researchers at WashU Medicine. The team found that a blood test developed by C2N Diagnostics, a Washington University startup based in St. Louis, can reliably …",
+      "summary_kind": "source_excerpt",
+      "publication_date": "2026-12-30",
+      "published": "2026-12-30 07:56",
+      "published_at": "2026-12-30T07:56:44-05:00",
+      "date_evidence": "publisher_feed",
+      "research_institutions": [
+        "Washington University in St. Louis"
+      ],
+      "research_doi": "10.1001/jamaneurol.2026.4884",
+      "score": 76,
+      "category": "科研与学术",
+      "reason": "原文确认美国重点高校参与研究",
+      "campuses": [
+        {
+          "name": "Washington University in St. Louis",
+          "label": "圣路易斯华盛顿大学",
+          "ivy": false
+        }
+      ]
     }
   ],
   "regional_updates": {
     "中国": {
-      "updated": "2026-12-30T18:43:55.631592-05:00",
+      "updated": "2026-12-31T00:46:29.859909-05:00",
       "stats": {
-        "successful": 113,
-        "failed": 5,
-        "candidates": 1440,
+        "successful": 114,
+        "failed": 4,
+        "candidates": 1698,
         "confirmed_index_titles": 0,
-        "unconfirmed_index_titles": 25,
-        "direct_candidates": 93,
-        "rejected_before_verification": 1385,
-        "distinct_candidates": 1060,
-        "distinct_screened_in": 35,
-        "unique_titles": 91,
-        "eligible_titles": 8,
+        "unconfirmed_index_titles": 19,
+        "direct_candidates": 91,
+        "rejected_before_verification": 1663,
+        "distinct_candidates": 1191,
+        "distinct_screened_in": 26,
+        "unique_titles": 86,
+        "eligible_titles": 6,
         "rejections": {
-          "与核心选题不符": 82,
-          "一般校园、招聘或宣传": 1
+          "与核心选题不符": 80
         }
       },
-      "count": 9,
+      "count": 6,
       "target": 15,
       "met": false
     },
     "美国": {
-      "updated": "2026-12-30T18:43:55.631592-05:00",
+      "updated": "2026-12-31T00:46:29.859909-05:00",
       "stats": {
-        "successful": 379,
-        "failed": 13,
-        "candidates": 2840,
-        "confirmed_index_titles": 0,
-        "unconfirmed_index_titles": 5,
-        "direct_candidates": 98,
-        "rejected_before_verification": 2830,
-        "distinct_candidates": 2205,
-        "distinct_screened_in": 10,
-        "unique_titles": 98,
-        "eligible_titles": 5,
+        "successful": 380,
+        "failed": 12,
+        "candidates": 3120,
+        "confirmed_index_titles": 1,
+        "unconfirmed_index_titles": 12,
+        "direct_candidates": 146,
+        "rejected_before_verification": 3092,
+        "distinct_candidates": 2573,
+        "distinct_screened_in": 25,
+        "unique_titles": 147,
+        "eligible_titles": 13,
         "rejections": {
-          "与核心选题不符": 51,
-          "未核实美国高校参与的研究": 42
+          "与核心选题不符": 54,
+          "未核实美国高校参与的研究": 80
         }
       },
-      "count": 9,
+      "count": 13,
       "target": 15,
       "met": false
     }
@@ -465,20 +502,20 @@
   "coverage": {
     "target": 30,
     "regional_target": 15,
-    "actual": 18,
-    "shortfall": 12,
+    "actual": 19,
+    "shortfall": 11,
     "met": false,
     "by_region": {
-      "中国": 9,
-      "美国": 9
+      "中国": 6,
+      "美国": 13
     },
     "regional_shortfall": {
-      "中国": 6,
-      "美国": 6
+      "中国": 9,
+      "美国": 2
     },
-    "before_supplement": 18,
+    "before_supplement": 19,
     "supplemental_queries": 15,
-    "unconfirmed_index_titles": 30,
+    "unconfirmed_index_titles": 31,
     "supplemented_regions": [
       "中国",
       "美国"
@@ -486,334 +523,339 @@
     "campus_checks": {
       "Massachusetts Institute of Technology": {
         "ok": true,
-        "candidates": 31
+        "candidates": 32
       },
       "Princeton University": {
         "ok": true,
-        "candidates": 17
+        "candidates": 18
       },
       "Harvard University": {
         "ok": true,
-        "candidates": 50
+        "candidates": 27
       },
       "Yale University": {
         "ok": true,
-        "candidates": 34
+        "candidates": 49
       },
       "Stanford University": {
         "ok": true,
-        "candidates": 48
+        "candidates": 25
       },
       "California Institute of Technology": {
         "ok": true,
-        "candidates": 41
+        "candidates": 49
       },
       "University of Pennsylvania": {
         "ok": true,
-        "candidates": 52
+        "candidates": 35
       },
       "Duke University": {
         "ok": true,
-        "candidates": 39
+        "candidates": 40
       },
       "University of Chicago": {
         "ok": true,
-        "candidates": 47
+        "candidates": 45
       },
       "Northwestern University": {
         "ok": true,
-        "candidates": 43
+        "candidates": 38
       },
       "Johns Hopkins University": {
         "ok": true,
-        "candidates": 42
-      },
-      "Dartmouth College": {
-        "ok": true,
-        "candidates": 19
+        "candidates": 28
       },
       "Columbia University": {
         "ok": true,
-        "candidates": 41
+        "candidates": 35
       },
-      "Carnegie Mellon University": {
+      "Dartmouth College": {
         "ok": true,
-        "candidates": 15
+        "candidates": 10
       },
       "Cornell University": {
         "ok": true,
-        "candidates": 55
+        "candidates": 24
       },
       "Rice University": {
         "ok": true,
-        "candidates": 21
+        "candidates": 30
       },
-      "Vanderbilt University": {
-        "ok": true,
-        "candidates": 6
-      },
-      "Brown University": {
-        "ok": true,
-        "candidates": 21
-      },
-      "University of Notre Dame": {
-        "ok": true,
-        "candidates": 17
-      },
-      "Washington University in St. Louis": {
-        "ok": true,
-        "candidates": 49
-      },
-      "University of California Berkeley": {
+      "Carnegie Mellon University": {
         "ok": true,
         "candidates": 52
       },
-      "Emory University": {
+      "Brown University": {
         "ok": true,
-        "candidates": 60
+        "candidates": 11
       },
-      "University of California Los Angeles": {
+      "Vanderbilt University": {
         "ok": true,
-        "candidates": 44
+        "candidates": 39
       },
-      "Georgetown University": {
+      "Washington University in St. Louis": {
         "ok": true,
-        "candidates": 37
+        "candidates": 43
       },
-      "University of Virginia": {
-        "ok": true,
-        "candidates": 50
-      },
-      "University of Southern California": {
-        "ok": true,
-        "candidates": 18
-      },
-      "University of Michigan Ann Arbor": {
-        "ok": true,
-        "candidates": 37
-      },
-      "University of North Carolina at Chapel Hill": {
-        "ok": true,
-        "candidates": 36
-      },
-      "Georgia Institute of Technology": {
-        "ok": true,
-        "candidates": 21
-      },
-      "University of California San Diego": {
+      "University of Notre Dame": {
         "ok": true,
         "candidates": 30
       },
-      "Wake Forest University": {
+      "University of California Berkeley": {
         "ok": true,
-        "candidates": 4
+        "candidates": 32
+      },
+      "University of California Los Angeles": {
+        "ok": true,
+        "candidates": 28
+      },
+      "Georgetown University": {
+        "ok": true,
+        "candidates": 39
+      },
+      "Emory University": {
+        "ok": true,
+        "candidates": 33
+      },
+      "University of Michigan Ann Arbor": {
+        "ok": true,
+        "candidates": 50
+      },
+      "University of Virginia": {
+        "ok": true,
+        "candidates": 23
+      },
+      "University of Southern California": {
+        "ok": true,
+        "candidates": 10
+      },
+      "University of North Carolina at Chapel Hill": {
+        "ok": true,
+        "candidates": 31
+      },
+      "Georgia Institute of Technology": {
+        "ok": true,
+        "candidates": 15
+      },
+      "University of California San Diego": {
+        "ok": true,
+        "candidates": 31
       },
       "Tufts University": {
         "ok": true,
-        "candidates": 13
-      },
-      "Boston College": {
-        "ok": true,
-        "candidates": 14
-      },
-      "University of Florida": {
-        "ok": true,
-        "candidates": 51
-      },
-      "Boston University": {
-        "ok": false
+        "candidates": 12
       },
       "New York University": {
         "ok": true,
-        "candidates": 46
+        "candidates": 15
+      },
+      "Wake Forest University": {
+        "ok": true,
+        "candidates": 3
+      },
+      "Boston College": {
+        "ok": true,
+        "candidates": 7
+      },
+      "Boston University": {
+        "ok": true,
+        "candidates": 29
+      },
+      "University of Florida": {
+        "ok": true,
+        "candidates": 29
       },
       "University of California Irvine": {
         "ok": true,
-        "candidates": 37
+        "candidates": 39
       },
       "University of California Davis": {
         "ok": true,
-        "candidates": 42
+        "candidates": 46
       },
       "University of Wisconsin Madison": {
         "ok": true,
-        "candidates": 47
+        "candidates": 36
       },
       "University of Illinois Urbana Champaign": {
         "ok": true,
-        "candidates": 45
+        "candidates": 38
+      },
+      "University of Texas at Austin": {
+        "ok": true,
+        "candidates": 23
       },
       "Northeastern University": {
         "ok": true,
         "candidates": 4
       },
-      "University of Texas at Austin": {
+      "Villanova University": {
         "ok": true,
-        "candidates": 24
+        "candidates": 39
+      },
+      "Case Western Reserve University": {
+        "ok": true,
+        "candidates": 4
       },
       "Lehigh University": {
         "ok": true,
-        "candidates": 7
+        "candidates": 8
       },
-      "Villanova University": {
+      "University of California Santa Barbara": {
         "ok": true,
-        "candidates": 33
+        "candidates": 43
+      },
+      "University of Rochester": {
+        "ok": true,
+        "candidates": 30
+      },
+      "University of Washington": {
+        "ok": true,
+        "candidates": 51
       },
       "Rutgers University - New Brunswick": {
         "ok": true,
         "candidates": 0
       },
-      "University of California Santa Barbara": {
-        "ok": true,
-        "candidates": 41
-      },
       "Ohio State University Columbus": {
         "ok": true,
-        "candidates": 37
-      },
-      "University of Rochester": {
-        "ok": true,
-        "candidates": 59
-      },
-      "Case Western Reserve University": {
-        "ok": true,
-        "candidates": 5
-      },
-      "University of Washington": {
-        "ok": true,
-        "candidates": 41
+        "candidates": 57
       },
       "University of Maryland College Park": {
         "ok": true,
-        "candidates": 28
+        "candidates": 23
       },
       "Virginia Tech": {
         "ok": true,
-        "candidates": 35
+        "candidates": 49
       },
       "University of Georgia": {
         "ok": true,
-        "candidates": 26
+        "candidates": 22
       },
       "College of William & Mary": {
         "ok": true,
-        "candidates": 19
+        "candidates": 80
       },
       "University of Miami": {
         "ok": true,
-        "candidates": 26
-      },
-      "Brandeis University": {
-        "ok": true,
-        "candidates": 12
+        "candidates": 23
       },
       "Pennsylvania State University University Park": {
         "ok": true,
-        "candidates": 32
+        "candidates": 35
       },
       "Santa Clara University": {
         "ok": true,
-        "candidates": 9
-      },
-      "George Washington University": {
-        "ok": true,
-        "candidates": 16
-      },
-      "Tulane University": {
-        "ok": true,
-        "candidates": 18
-      },
-      "Texas A&M University": {
-        "ok": true,
-        "candidates": 21
-      },
-      "University of Pittsburgh": {
-        "ok": true,
-        "candidates": 30
-      },
-      "Stevens Institute of Technology": {
-        "ok": true,
-        "candidates": 0
+        "candidates": 4
       },
       "Purdue University West Lafayette": {
         "ok": true,
-        "candidates": 17
+        "candidates": 27
       },
-      "Florida State University": {
+      "Brandeis University": {
         "ok": true,
-        "candidates": 10
+        "candidates": 8
       },
-      "Rensselaer Polytechnic Institute": {
+      "University of Pittsburgh": {
+        "ok": true,
+        "candidates": 38
+      },
+      "George Washington University": {
+        "ok": true,
+        "candidates": 42
+      },
+      "Stevens Institute of Technology": {
         "ok": true,
         "candidates": 4
       },
+      "Texas A&M University": {
+        "ok": true,
+        "candidates": 87
+      },
+      "Florida State University": {
+        "ok": true,
+        "candidates": 21
+      },
+      "Tulane University": {
+        "ok": true,
+        "candidates": 81
+      },
+      "University of Massachusetts Amherst": {
+        "ok": true,
+        "candidates": 27
+      },
+      "Stony Brook University SUNY": {
+        "ok": true,
+        "candidates": 12
+      },
       "University of Minnesota Twin Cities": {
         "ok": true,
-        "candidates": 44
+        "candidates": 36
+      },
+      "Rensselaer Polytechnic Institute": {
+        "ok": true,
+        "candidates": 1
       },
       "Syracuse University": {
         "ok": true,
-        "candidates": 43
+        "candidates": 55
       },
       "University of California Merced": {
+        "ok": true,
+        "candidates": 6
+      },
+      "North Carolina State University Raleigh": {
+        "ok": true,
+        "candidates": 40
+      },
+      "University of Connecticut": {
+        "ok": true,
+        "candidates": 8
+      },
+      "Indiana University Bloomington": {
+        "ok": true,
+        "candidates": 6
+      },
+      "Binghamton University SUNY": {
+        "ok": true,
+        "candidates": 12
+      },
+      "Pepperdine University": {
         "ok": true,
         "candidates": 5
       },
       "Michigan State University": {
         "ok": true,
-        "candidates": 28
-      },
-      "Stony Brook University SUNY": {
-        "ok": true,
-        "candidates": 11
-      },
-      "University of Massachusetts Amherst": {
-        "ok": true,
-        "candidates": 35
-      },
-      "University of Connecticut": {
-        "ok": true,
-        "candidates": 10
-      },
-      "Indiana University Bloomington": {
-        "ok": true,
-        "candidates": 4
-      },
-      "Binghamton University SUNY": {
-        "ok": true,
-        "candidates": 4
-      },
-      "North Carolina State University Raleigh": {
-        "ok": true,
-        "candidates": 44
-      },
-      "Worcester Polytechnic Institute": {
-        "ok": true,
-        "candidates": 7
-      },
-      "Clemson University": {
-        "ok": true,
-        "candidates": 40
-      },
-      "Rutgers University - Newark": {
-        "ok": true,
-        "candidates": 0
-      },
-      "Drexel University": {
-        "ok": true,
-        "candidates": 2
+        "candidates": 34
       },
       "Howard University": {
         "ok": true,
-        "candidates": 6
+        "candidates": 27
+      },
+      "Colorado School of Mines": {
+        "ok": true,
+        "candidates": 3
+      },
+      "Worcester Polytechnic Institute": {
+        "ok": true,
+        "candidates": 4
       },
       "Southern Methodist University": {
         "ok": true,
-        "candidates": 1
+        "candidates": 4
       },
       "Fordham University": {
         "ok": true,
-        "candidates": 6
+        "candidates": 5
+      },
+      "Clemson University": {
+        "ok": true,
+        "candidates": 36
+      },
+      "Drexel University": {
+        "ok": true,
+        "candidates": 9
       },
       "University at Buffalo SUNY": {
         "ok": true,
@@ -821,644 +863,639 @@
       },
       "University of Delaware": {
         "ok": true,
+        "candidates": 93
+      },
+      "Baylor University": {
+        "ok": true,
+        "candidates": 5
+      },
+      "Rutgers University - Newark": {
+        "ok": true,
         "candidates": 0
       },
       "New Jersey Institute of Technology": {
         "ok": true,
-        "candidates": 3
+        "candidates": 4
       },
-      "Texas Christian University": {
+      "Gonzaga University": {
         "ok": true,
-        "candidates": 2
-      },
-      "University of California--Riverside": {
-        "ok": true,
-        "candidates": 15
-      },
-      "Marquette University": {
-        "ok": true,
-        "candidates": 40
+        "candidates": 1
       },
       "Yeshiva University": {
         "ok": true,
-        "candidates": 16
+        "candidates": 11
       },
-      "Colorado School of Mines": {
+      "American University": {
         "ok": true,
-        "candidates": 2
+        "candidates": 6
       },
-      "Pepperdine University": {
+      "Rochester Institute of Technology": {
         "ok": true,
-        "candidates": 3
-      },
-      "Baylor University": {
-        "ok": true,
-        "candidates": 3
+        "candidates": 4
       },
       "University of Missouri": {
         "ok": true,
-        "candidates": 13
+        "candidates": 15
       },
       "University of Illinois Chicago": {
         "ok": true,
-        "candidates": 25
+        "candidates": 23
       },
       "Rutgers University - Camden": {
         "ok": true,
         "candidates": 0
       },
-      "Gonzaga University": {
+      "Marquette University": {
         "ok": true,
-        "candidates": 5
-      },
-      "American University": {
-        "ok": true,
-        "candidates": 5
+        "candidates": 51
       },
       "Saint Louis University": {
         "ok": true,
-        "candidates": 0
-      },
-      "Chapman University": {
-        "ok": true,
-        "candidates": 7
-      },
-      "Elon University": {
-        "ok": true,
-        "candidates": 1
-      },
-      "Auburn University": {
-        "ok": true,
-        "candidates": 15
-      },
-      "Creighton University": {
-        "ok": true,
-        "candidates": 1
+        "candidates": 5
       },
       "University of Iowa": {
         "ok": true,
-        "candidates": 41
+        "candidates": 42
       },
-      "Rochester Institute of Technology": {
+      "Auburn University": {
         "ok": true,
-        "candidates": 6
+        "candidates": 29
+      },
+      "University of California--Riverside": {
+        "ok": true,
+        "candidates": 9
       },
       "University of San Diego": {
         "ok": true,
-        "candidates": 3
+        "candidates": 6
+      },
+      "Chapman University": {
+        "ok": true,
+        "candidates": 2
       },
       "Florida International University": {
         "ok": true,
-        "candidates": 31
+        "candidates": 12
+      },
+      "Elon University": {
+        "ok": true,
+        "candidates": 2
+      },
+      "Texas Christian University": {
+        "ok": true,
+        "candidates": 5
+      },
+      "Creighton University": {
+        "ok": true,
+        "candidates": 7
       },
       "University of South Florida": {
         "ok": true,
-        "candidates": 33
+        "candidates": 14
       }
     },
     "ranked_schools": 108,
     "ivy_checked": 8
   },
   "checkpoints": {
-    "bd5d87639890d1bab0b34e59": "2026-12-30T18:43:55.631592-05:00",
-    "6e395be78e14b721709bc04c": "2026-12-30T18:43:55.631592-05:00",
-    "839759dbc8a72cd6b8d2c01c": "2026-12-30T18:43:55.631592-05:00",
-    "175a23bad8cba34055b27d80": "2026-12-30T18:43:55.631592-05:00",
-    "7cac7fb474164fea0e2d9bb2": "2026-12-30T18:43:55.631592-05:00",
-    "be7c3bb2b0ede025008615ae": "2026-12-30T18:43:55.631592-05:00",
-    "dad691ff0403fd3019cc3463": "2026-12-30T18:43:55.631592-05:00",
-    "4574f1e5a45b967e72a5d6e4": "2026-12-30T18:43:55.631592-05:00",
-    "3be383476fad8ed761895906": "2026-12-30T18:43:55.631592-05:00",
-    "cad1900132c4073aaa70ce47": "2026-12-30T18:43:55.631592-05:00",
-    "b47251b86b2f73fed2bd9127": "2026-12-30T18:43:55.631592-05:00",
-    "912540f51b27dabb44e81c48": "2026-12-30T18:43:55.631592-05:00",
-    "33c67a42bed1fad7ed2cbddb": "2026-12-30T18:43:55.631592-05:00",
-    "f0878adb6285b234055b2af1": "2026-12-30T18:43:55.631592-05:00",
-    "512f25d2821a1ebe41c5757c": "2026-12-30T18:43:55.631592-05:00",
-    "9b7237aa6a8cbc7f68c4ce95": "2026-12-30T18:43:55.631592-05:00",
-    "ba4054a639083009ff968a58": "2026-12-30T18:43:55.631592-05:00",
-    "e034eddbb086726bbf1f9d39": "2026-12-30T18:43:55.631592-05:00",
-    "ddd531be1690a5ab43faf47e": "2026-12-30T18:43:55.631592-05:00",
-    "3402bb6984deecc6bced5e2a": "2026-12-30T18:43:55.631592-05:00",
-    "5f6294077679fd484e66c4e8": "2026-12-30T18:43:55.631592-05:00",
-    "9b17a6e5f70e280eb0120ff4": "2026-12-30T18:43:55.631592-05:00",
-    "398fd4c1030dfb67c93b25f2": "2026-12-30T18:43:55.631592-05:00",
-    "db93ee362bc66b01c143fda2": "2026-12-30T18:43:55.631592-05:00",
-    "18b62a229aa89db41c85f48c": "2026-12-30T18:43:55.631592-05:00",
-    "4dc76b3be8e4c849efc241e4": "2026-12-30T18:43:55.631592-05:00",
-    "40ecb62b9530cbfcd079b12b": "2026-12-30T18:43:55.631592-05:00",
-    "201655a7f120c8626d81da85": "2026-12-30T18:43:55.631592-05:00",
-    "7d3f65dedadcd5472815ceb5": "2026-12-30T18:43:55.631592-05:00",
-    "e350ac10f89a23f3616a4c12": "2026-12-30T18:43:55.631592-05:00",
-    "79abe41a99b8f0b43c8f10ac": "2026-12-30T18:43:55.631592-05:00",
-    "fe871e3e34e501b333ff8ffe": "2026-12-30T18:43:55.631592-05:00",
-    "184163b1e2439b3271539eca": "2026-12-30T18:43:55.631592-05:00",
-    "ef41de268aac5ca74d8d06ef": "2026-12-30T18:43:55.631592-05:00",
-    "2f646929bde9faaa24d985d0": "2026-12-30T18:43:55.631592-05:00",
-    "fabb494fcb0dba212ec29c22": "2026-12-30T18:43:55.631592-05:00",
-    "6c81110fb7cc7442b2cefe09": "2026-12-30T18:43:55.631592-05:00",
-    "61a4b1ff9df11171752d3322": "2026-12-30T18:43:55.631592-05:00",
-    "284a4c4257a32c1cd9e8043f": "2026-12-30T18:43:55.631592-05:00",
-    "df6f29c04cbe74b77a3b66d0": "2026-12-30T18:43:55.631592-05:00",
-    "ff49dc6ef5100676663003b9": "2026-12-30T18:43:55.631592-05:00",
-    "5fdad3c4b5a0b441bd6a43ec": "2026-12-30T18:43:55.631592-05:00",
-    "b31b7a2f423be64c94148dfc": "2026-12-30T18:43:55.631592-05:00",
-    "f2f7aa5a4a85b908399d44ae": "2026-12-30T18:43:55.631592-05:00",
-    "f8fefb98e30d86e803be5f32": "2026-12-30T18:43:55.631592-05:00",
-    "5b108e93c51fe4e69ea37774": "2026-12-30T18:43:55.631592-05:00",
-    "925ceed752f02ef68670a994": "2026-12-30T18:43:55.631592-05:00",
-    "c22b24dcf76b445d687074f7": "2026-12-30T18:43:55.631592-05:00",
-    "a46e6042efe823380b7f2caa": "2026-12-30T18:43:55.631592-05:00",
-    "13e5779c34025728fd078177": "2026-12-30T18:43:55.631592-05:00",
-    "e5a6f435b3f64a6e08efa6ad": "2026-12-30T18:43:55.631592-05:00",
-    "0367830ae40c48216d6e4014": "2026-12-30T18:43:55.631592-05:00",
-    "0c76edb2d0a69fbcca34226d": "2026-12-30T18:43:55.631592-05:00",
-    "4b419bf4f6b4b4f6ccbe7dd3": "2026-12-30T18:43:55.631592-05:00",
-    "d407f56947a472fd953843df": "2026-12-30T18:43:55.631592-05:00",
-    "41cc0f440db4c9bfe3bd489c": "2026-12-30T18:43:55.631592-05:00",
-    "13e58fb6fec7fe92d089594b": "2026-12-30T18:43:55.631592-05:00",
-    "bbaa3c6a6ca0ba15758ea70c": "2026-12-30T18:43:55.631592-05:00",
-    "1ba0185979f4036f86942ae3": "2026-12-30T18:43:55.631592-05:00",
-    "7e8c1168debaa10072871d91": "2026-12-30T18:43:55.631592-05:00",
-    "1182926068665edc0756e95c": "2026-12-30T18:43:55.631592-05:00",
-    "fea7f6a7993b346c0e135dd2": "2026-12-30T18:43:55.631592-05:00",
-    "bdaf23a444e6b2b02666bb47": "2026-12-30T18:43:55.631592-05:00",
-    "7d19f917417c6726091c3faa": "2026-12-30T18:43:55.631592-05:00",
-    "7f91c37fa28b4d76a466e847": "2026-12-30T18:43:55.631592-05:00",
-    "f7afc3e9193cf554c9ae9cbc": "2026-12-30T18:43:55.631592-05:00",
-    "347adf729634b102c2ac8d0c": "2026-12-30T18:43:55.631592-05:00",
-    "d822c3bb9e7fac1bec4c388f": "2026-12-30T18:43:55.631592-05:00",
-    "e64f2080d0fc1506e852150a": "2026-12-30T18:43:55.631592-05:00",
-    "dfec94cd35637763596930cc": "2026-12-30T18:43:55.631592-05:00",
-    "453aec3ab6463e1977913bd2": "2026-12-30T18:43:55.631592-05:00",
-    "391c1215232378aa969fc2e9": "2026-12-30T18:43:55.631592-05:00",
-    "a4742393c0c9dc9a013741ce": "2026-12-30T18:43:55.631592-05:00",
-    "3f38596ca4b7d7e0000afb5f": "2026-12-30T18:43:55.631592-05:00",
-    "dfb678804443697e8b2f065c": "2026-12-30T18:43:55.631592-05:00",
-    "be14d22a6ff2017023d6a16d": "2026-12-30T18:43:55.631592-05:00",
-    "fc1772d89cfa14c61da35023": "2026-12-30T18:43:55.631592-05:00",
-    "9ef8d1e821ab351d267637e2": "2026-12-30T18:43:55.631592-05:00",
-    "8144b25100bc0a233b664ade": "2026-12-30T18:43:55.631592-05:00",
-    "8d15df08e597b4daba85f8eb": "2026-12-30T18:43:55.631592-05:00",
-    "25986f25ffa41b14d10632e9": "2026-12-30T18:43:55.631592-05:00",
-    "9a931485183770bf14396032": "2026-12-30T18:43:55.631592-05:00",
-    "87e2839f60728ec7f46723b7": "2026-12-30T18:43:55.631592-05:00",
-    "ab1f9e38c8ff89b564d62e54": "2026-12-30T18:43:55.631592-05:00",
-    "a10fa6804df7924acf9300ec": "2026-12-30T18:43:55.631592-05:00",
-    "87facfeed1bda7fca29aa435": "2026-12-30T18:43:55.631592-05:00",
-    "deffebd0fc1acaf33f8d0be9": "2026-12-30T18:43:55.631592-05:00",
-    "fa4a0afb2f316d547f1c3ced": "2026-12-30T18:43:55.631592-05:00",
-    "b7c7472432345b4664a823fa": "2026-12-30T18:43:55.631592-05:00",
-    "0804545ae3b111bf7dcc2c20": "2026-12-30T18:43:55.631592-05:00",
-    "2f947872c6044c1c3e7decf4": "2026-12-30T18:43:55.631592-05:00",
-    "4c993ec2571e328cd6eda790": "2026-12-30T18:43:55.631592-05:00",
-    "a9674bc57c6b47b7edfdc79f": "2026-12-30T18:43:55.631592-05:00",
-    "88a5d3ade87ea0e4f9fd777a": "2026-12-30T18:43:55.631592-05:00",
-    "52282c4797e349ae61ce7421": "2026-12-30T18:43:55.631592-05:00",
-    "fa3aa5dd3d9497fa4cda104b": "2026-12-30T18:43:55.631592-05:00",
-    "a0224f68dbe9828e93741f08": "2026-12-30T18:43:55.631592-05:00",
-    "a24e7a8c025eed026ba7c37d": "2026-12-30T18:43:55.631592-05:00",
-    "fc2c49068c6fdf7768f14e21": "2026-12-30T18:43:55.631592-05:00",
-    "166e9b095e7e94e376b197b9": "2026-12-30T18:43:55.631592-05:00",
-    "da542a0881e6b4cb45563986": "2026-12-30T18:43:55.631592-05:00",
-    "d2bdc744c8f2bf1e7390ddaf": "2026-12-30T18:43:55.631592-05:00",
-    "45a32b096fa6fb15e95e533f": "2026-12-30T18:43:55.631592-05:00",
-    "674c735bdd4176221f8ba1fb": "2026-12-30T18:43:55.631592-05:00",
-    "532523d329e3f73e2c846414": "2026-12-30T18:43:55.631592-05:00",
-    "2d8703619d522fac84e5dfa0": "2026-12-30T18:43:55.631592-05:00",
-    "222930aaad314ad53eec7f89": "2026-12-30T18:43:55.631592-05:00",
-    "0c7c159949534cf1cd58f947": "2026-12-30T18:43:55.631592-05:00",
-    "177833d2f1c82744b22e8c7d": "2026-12-30T18:43:55.631592-05:00",
-    "66ff5d09aac3ebf49a4477de": "2026-12-30T18:43:55.631592-05:00",
-    "11eeb9d18a318d2d3d237eb4": "2026-12-30T18:43:55.631592-05:00",
-    "0e02a64bece390d85577aa5a": "2026-12-30T18:43:55.631592-05:00",
-    "ff385dca445bb33b06c66e43": "2026-12-30T18:43:55.631592-05:00",
-    "1aa29d9555a6197caf2fff64": "2026-12-30T18:43:55.631592-05:00",
-    "5926ae0fcff735a5ef4d9134": "2026-12-30T18:43:55.631592-05:00",
-    "e979cae9fedc8b7deb5a999d": "2026-12-30T18:43:55.631592-05:00",
-    "7ef0f681bbe453f1c195fb93": "2026-12-30T18:43:55.631592-05:00",
-    "cf6eb608e227562c91772acd": "2026-12-30T18:43:55.631592-05:00",
-    "dbb6004b21b6adf974a731b4": "2026-12-30T18:43:55.631592-05:00",
-    "ff3d77dfca00771c5823e362": "2026-12-30T18:43:55.631592-05:00",
-    "033b65e979ca1abf6506c193": "2026-12-30T18:43:55.631592-05:00",
-    "3b4074e0399e10b1c98a7d84": "2026-12-30T18:43:55.631592-05:00",
-    "0ca622d1f514655687c6a67d": "2026-12-30T18:43:55.631592-05:00",
-    "0c6650068a68a431cdafe8b8": "2026-12-30T18:43:55.631592-05:00",
-    "c1256a3773f949b68eeb0799": "2026-12-30T18:43:55.631592-05:00",
-    "1f363b77ec13b2b092302ce8": "2026-12-30T18:43:55.631592-05:00",
-    "58dd1bf28274c1a466e2f718": "2026-12-30T18:43:55.631592-05:00",
-    "01757636384192b0b294ec7e": "2026-12-30T18:43:55.631592-05:00",
-    "26992a5ba7210fc8ebd844d9": "2026-12-30T18:43:55.631592-05:00",
-    "225a5da76d54afcc599b026b": "2026-12-30T18:43:55.631592-05:00",
-    "795e5134a54665c2ce79a119": "2026-12-30T18:43:55.631592-05:00",
-    "a8bb9c5446c3256213daf201": "2026-12-30T18:43:55.631592-05:00",
-    "f1ff281d633787f747743b12": "2026-12-30T18:43:55.631592-05:00",
-    "9ab57bea0361c8df7782c1e8": "2026-12-30T18:43:55.631592-05:00",
-    "b8c26e8ad7f7519fc621cd91": "2026-12-30T18:43:55.631592-05:00",
-    "6e58192d484a20bb6deac566": "2026-12-30T18:43:55.631592-05:00",
-    "82761f9f488297bdb1c6ec2e": "2026-12-30T18:43:55.631592-05:00",
-    "2e81713ef014359b8600eef6": "2026-12-30T18:43:55.631592-05:00",
-    "eaae5b5ed84eff20b621fa6a": "2026-12-30T18:43:55.631592-05:00",
-    "9e94dd0d0e2253dfc5ab7101": "2026-12-30T18:43:55.631592-05:00",
-    "ec14ed139e1184da6bd21d1d": "2026-12-30T18:43:55.631592-05:00",
-    "07069c6ae380c6c0b7556f82": "2026-12-30T18:43:55.631592-05:00",
-    "8c5d6678e9df439228f2df35": "2026-12-30T18:43:55.631592-05:00",
-    "7b4db57d4aaa3b6da92451b2": "2026-12-30T18:43:55.631592-05:00",
-    "d34e2de6f89366b1d3d97f95": "2026-12-30T18:43:55.631592-05:00",
-    "b00f7726d75ec1e2db4ba64b": "2026-12-30T18:43:55.631592-05:00",
-    "b03179ae602994ef160af062": "2026-12-30T18:43:55.631592-05:00",
-    "003b3dcd4eaee9652f5116e7": "2026-12-30T18:43:55.631592-05:00",
-    "2bb2ba82d27f246b4f50bf90": "2026-12-30T18:43:55.631592-05:00",
-    "ed753d75a42f58ca22fef119": "2026-12-30T18:43:55.631592-05:00",
-    "c9dc079225c7a54b5ac5d69c": "2026-12-30T18:43:55.631592-05:00",
-    "07528cb16c9e32c92c986292": "2026-12-30T18:43:55.631592-05:00",
-    "b51174a5e088cc04feb201bf": "2026-12-30T18:43:55.631592-05:00",
-    "1e5a6ff446e3f5c61e7c7371": "2026-12-30T18:43:55.631592-05:00",
-    "cb9683669a0bf7361bd87e47": "2026-12-30T18:43:55.631592-05:00",
-    "28cf1be7e7098f151b6b5164": "2026-12-30T18:43:55.631592-05:00",
-    "5bd4ac1ab30fd0d06ba5e336": "2026-12-30T18:43:55.631592-05:00",
-    "d074ea95929cdc25c2c56c83": "2026-12-30T18:43:55.631592-05:00",
-    "ba1e131d5baf97c38d72ae01": "2026-12-30T18:43:55.631592-05:00",
-    "3d51740e26e018abb189cd6b": "2026-12-30T18:43:55.631592-05:00",
-    "52061cc1ad88a00eba1645a2": "2026-12-30T18:43:55.631592-05:00",
-    "fbe7a38926ed423549cc1f8c": "2026-12-30T18:43:55.631592-05:00",
-    "1544e05c4dd7f6842dad001f": "2026-12-30T17:43:53.337897-05:00",
-    "81c3d7d46398af09c032b652": "2026-12-30T18:43:55.631592-05:00",
-    "7538555dcdb716b309ca4a09": "2026-12-30T18:43:55.631592-05:00",
-    "ab87102dfe6e4e8c151ac28b": "2026-12-30T18:43:55.631592-05:00",
-    "5f763a11112cc210ac72529c": "2026-12-30T18:43:55.631592-05:00",
-    "c9c23db157559dd15e4f6f2b": "2026-12-30T18:43:55.631592-05:00",
-    "0f634538b5189b16bb89fd3d": "2026-12-30T18:43:55.631592-05:00",
-    "dc0844de25af6ac7097ada63": "2026-12-30T18:43:55.631592-05:00",
-    "d2da380125af46f6bb37d40d": "2026-12-30T18:43:55.631592-05:00",
-    "8899deaae98bb6839437d87b": "2026-12-30T18:43:55.631592-05:00",
-    "10db5be2dbcb378949728bca": "2026-12-30T18:43:55.631592-05:00",
-    "b71dcd7bb6aca410f3f95f5b": "2026-12-30T18:43:55.631592-05:00",
-    "c0a7ed69fae82276774b66a1": "2026-12-30T18:43:55.631592-05:00",
-    "1ce5018f1015d99d9fb1421a": "2026-12-30T18:43:55.631592-05:00",
-    "adee4773e771f01896958b61": "2026-12-30T18:43:55.631592-05:00",
-    "798e0c2cd5f5f6d1a533611e": "2026-12-30T18:43:55.631592-05:00",
-    "a5868e460900b927f98729ec": "2026-12-30T18:43:55.631592-05:00",
-    "22b6c9b304095df10aaf06f5": "2026-12-30T18:43:55.631592-05:00",
-    "5c1430427fc7fa93d6a633ce": "2026-12-30T18:43:55.631592-05:00",
-    "3c059f9311ebd5cfe114c64c": "2026-12-30T18:43:55.631592-05:00",
-    "3ac04f904b1b2ed557f2e204": "2026-12-30T18:43:55.631592-05:00",
-    "9335c7f764c812b1518edfcf": "2026-12-30T18:43:55.631592-05:00",
-    "7544d54b148e31781e6d500a": "2026-12-30T18:43:55.631592-05:00",
-    "ef6cc158ca68da24aa0df76f": "2026-12-30T18:43:55.631592-05:00",
-    "e060ac4c634c4086e5d8e221": "2026-12-30T18:43:55.631592-05:00",
-    "84bb7519361d3e0519bc25af": "2026-12-30T18:43:55.631592-05:00",
-    "b56cff142915b9e04ae5a5ae": "2026-12-30T18:43:55.631592-05:00",
-    "e90fdaf3a37bb2dd78645974": "2026-12-30T18:43:55.631592-05:00",
-    "9417e585466d957574c394ca": "2026-12-30T18:43:55.631592-05:00",
-    "b050a86fd9d6e7239fc8d894": "2026-12-30T18:43:55.631592-05:00",
-    "1e4405c99d86738f99f36058": "2026-12-30T18:43:55.631592-05:00",
-    "2e24fa0a086ec1853f3a81c1": "2026-12-30T18:43:55.631592-05:00",
-    "8eeca5fdea26ff8e3a583786": "2026-12-30T18:43:55.631592-05:00",
-    "1ffb5c029b16d752f13fe1ea": "2026-12-30T18:43:55.631592-05:00",
-    "16201053a382d01c10fbe385": "2026-12-30T18:43:55.631592-05:00",
-    "ccf70fdb289f38e31b82730a": "2026-12-30T18:43:55.631592-05:00",
-    "ab2e9cf1f2e44fc09eb21d35": "2026-12-30T18:43:55.631592-05:00",
-    "21b532532865c6cf58caff76": "2026-12-30T18:43:55.631592-05:00",
-    "114610982db31ab844eb1784": "2026-12-30T18:43:55.631592-05:00",
-    "eba5bda066477627475e7cd6": "2026-12-30T18:43:55.631592-05:00",
-    "2497cc3ea4c3c8a022e2f78a": "2026-12-30T18:43:55.631592-05:00",
-    "3572506ef291ed559fc10648": "2026-12-30T18:43:55.631592-05:00",
-    "acca504edcfa6a6bb52b07f9": "2026-12-30T18:43:55.631592-05:00",
-    "10be63e886088d442ff376a1": "2026-12-30T18:43:55.631592-05:00",
-    "9038a5553928897fc1a112b3": "2026-12-30T18:43:55.631592-05:00",
-    "2bdeafb4c55ebc1e71b956e8": "2026-12-30T18:43:55.631592-05:00",
-    "cf95fde712d01f4e871ddc93": "2026-12-30T18:43:55.631592-05:00",
-    "c431257dd82763f6dbb8df4b": "2026-12-30T18:43:55.631592-05:00",
-    "67de8e66efdf80e9b5c4e17b": "2026-12-30T18:43:55.631592-05:00",
-    "94ed886f163eafb252afc092": "2026-12-30T18:43:55.631592-05:00",
-    "62d2492df1b8038493aca560": "2026-12-30T18:43:55.631592-05:00",
-    "5de7b183758b146346d1fae0": "2026-12-30T18:43:55.631592-05:00",
-    "01b5ce550d37186c0672ad51": "2026-12-30T18:43:55.631592-05:00",
-    "5fa365c7b00c6775706fad05": "2026-12-30T18:43:55.631592-05:00",
-    "5206b871afed33b86a9d47a4": "2026-12-30T18:43:55.631592-05:00",
-    "0bbd951593f97a38bccd6746": "2026-12-30T18:43:55.631592-05:00",
-    "f6110a38b7487b9d72719927": "2026-12-30T18:43:55.631592-05:00",
-    "262d3f381756ceef87f493c5": "2026-12-30T18:43:55.631592-05:00",
-    "dd04ec3c180952ef41ad11ad": "2026-12-30T18:43:55.631592-05:00",
-    "16b6b58610d045da5ba85b55": "2026-12-30T18:43:55.631592-05:00",
-    "22d23aa52be174ba27b4f6d6": "2026-12-30T18:43:55.631592-05:00",
-    "f29a3e266f0cae743649612c": "2026-12-30T18:43:55.631592-05:00",
-    "336d28136bcf765799a3ccad": "2026-12-30T18:43:55.631592-05:00",
-    "8598dab031a2950a63792843": "2026-12-30T18:43:55.631592-05:00",
-    "fbb9f5c0444ea8a0288346fb": "2026-12-30T18:43:55.631592-05:00",
-    "a71552c2683e3867b2006cdd": "2026-12-30T18:43:55.631592-05:00",
-    "3746097c534d394b61db79fd": "2026-12-30T18:43:55.631592-05:00",
-    "a226b4655735d7f714606c74": "2026-12-30T18:43:55.631592-05:00",
-    "94000b3fd150719dd277cf16": "2026-12-30T18:43:55.631592-05:00",
-    "01945e2fd588eea69927998b": "2026-12-30T18:43:55.631592-05:00",
-    "f735460f6322d1a3a672c720": "2026-12-30T18:43:55.631592-05:00",
-    "16ce325dbc041c20eca2f885": "2026-12-30T18:43:55.631592-05:00",
-    "bb4e78e74a537d1c36256e74": "2026-12-30T18:43:55.631592-05:00",
-    "47be8342393919cf50fb624b": "2026-12-30T18:43:55.631592-05:00",
-    "5be3c23bf163048705ca027b": "2026-12-30T18:43:55.631592-05:00",
-    "924d0f27a8a41d118283bb9c": "2026-12-30T18:43:55.631592-05:00",
-    "b0b0762f68774a7e3224a3e2": "2026-12-30T18:43:55.631592-05:00",
-    "d526f738893d8a4cb814ca61": "2026-12-30T18:43:55.631592-05:00",
-    "9c19cc3f3bcfa361e06abfc9": "2026-12-30T18:43:55.631592-05:00",
-    "08eba3b7025ea8481b757d2b": "2026-12-30T18:43:55.631592-05:00",
-    "9ca9ca0848c4aafc576e7a60": "2026-12-30T18:43:55.631592-05:00",
-    "ea854e2dc433a269a657d68b": "2026-12-30T18:43:55.631592-05:00",
-    "115c47ab57b6420f34ae2196": "2026-12-30T18:43:55.631592-05:00",
-    "110ba8bb17770a9f655dd486": "2026-12-30T18:43:55.631592-05:00",
-    "3117c95336d8197c6a73140c": "2026-12-30T18:43:55.631592-05:00",
-    "f8f553e5a37b09a1c1d276e7": "2026-12-30T18:43:55.631592-05:00",
-    "060f309b03de53597ee8d50f": "2026-12-30T18:43:55.631592-05:00",
-    "98e00ffc405728553275811c": "2026-12-30T18:43:55.631592-05:00",
-    "623dced47e48b6c8f8b4d2a1": "2026-12-30T18:43:55.631592-05:00",
-    "081424a9a255df1c5df36797": "2026-12-30T18:43:55.631592-05:00",
-    "563cbd0f59d090cb5e4f3e39": "2026-12-30T18:43:55.631592-05:00",
-    "a049d49841e626a627b2b8e3": "2026-12-30T18:43:55.631592-05:00",
-    "756e4a48903401f0d68222a2": "2026-12-30T18:43:55.631592-05:00",
-    "35b020dc329b62c3a5907b93": "2026-12-30T18:43:55.631592-05:00",
-    "d5378410be9b585708275174": "2026-12-30T18:43:55.631592-05:00",
-    "25000fd5b89252f260a89a84": "2026-12-30T18:43:55.631592-05:00",
-    "ed22d99696ce429ad8ba68eb": "2026-12-30T18:43:55.631592-05:00",
-    "537feb1453e61ff57533de81": "2026-12-30T18:43:55.631592-05:00",
-    "08fd8be6d3ba49361565f7ec": "2026-12-30T18:43:55.631592-05:00",
-    "0ca91f50e00c1ea500c828b0": "2026-12-30T18:43:55.631592-05:00",
-    "d386390fd503f7eb669c974d": "2026-12-30T18:43:55.631592-05:00",
-    "6e859f29087e465b2f0ef4ab": "2026-12-30T18:43:55.631592-05:00",
-    "a2f0622c700cf529f7cbc47a": "2026-12-30T18:43:55.631592-05:00",
-    "4383f4dc083ec1f7c872bef8": "2026-12-30T18:43:55.631592-05:00",
-    "58328277c78933b731c417b3": "2026-12-30T18:43:55.631592-05:00",
-    "a4a82b211707b2ab3540c20b": "2026-12-30T18:43:55.631592-05:00",
-    "526074bf60491b1d143d9170": "2026-12-30T18:43:55.631592-05:00",
-    "144bb771260bf097ea395baa": "2026-12-30T18:43:55.631592-05:00",
-    "e8e5a6d67934da822417154b": "2026-12-30T18:43:55.631592-05:00",
-    "935b6fedc001bbc75dcd87cd": "2026-12-30T18:43:55.631592-05:00",
-    "7b3c9bbfe71a97253e0d90d4": "2026-12-30T18:43:55.631592-05:00",
-    "3af5c2d9f6fcba31a69f19e5": "2026-12-30T18:43:55.631592-05:00",
-    "5231673da7d01a0e7ceafa0b": "2026-12-30T18:43:55.631592-05:00",
-    "8460e9de94f83f69cba237cd": "2026-12-30T18:43:55.631592-05:00",
-    "93a50bb77bf4c4f6a6fa85fd": "2026-12-30T17:43:53.337897-05:00",
-    "29a9f511c2ddc8d41a75f802": "2026-12-30T18:43:55.631592-05:00",
-    "396a5d1e4c5a90eed9982e04": "2026-12-30T18:43:55.631592-05:00",
-    "0215a5fda8af3c85f715c55b": "2026-12-30T18:43:55.631592-05:00",
-    "e68c86027d38d75700cacbe3": "2026-12-30T18:43:55.631592-05:00",
-    "aeb9278b843cd338f5d76e6a": "2026-12-30T18:43:55.631592-05:00",
-    "56c5f9347d47fe4cfd368129": "2026-12-30T18:43:55.631592-05:00",
-    "463ab8e0f7aeb00f3aa6729e": "2026-12-30T18:43:55.631592-05:00",
-    "c7966e2307b7a8c46ff9c2f5": "2026-12-30T18:43:55.631592-05:00",
-    "6b35e2f75d32dd9ffb9bfe67": "2026-12-30T18:43:55.631592-05:00",
-    "fc1ba1993cbfc723a0522601": "2026-12-30T18:43:55.631592-05:00",
-    "d5023494615ebc0491135ec9": "2026-12-30T18:43:55.631592-05:00",
-    "2451f1709363737a9e23f319": "2026-12-30T18:43:55.631592-05:00",
-    "31ac8e0c5d58f0188264d97a": "2026-12-30T18:43:55.631592-05:00",
-    "fc1d1b043635b2ea02bd7b80": "2026-12-30T18:43:55.631592-05:00",
-    "d9468e8b55c83dfdcb4ea439": "2026-12-30T18:43:55.631592-05:00",
-    "2260ca76cdb1258ec0deabc9": "2026-12-30T18:43:55.631592-05:00",
-    "77305b106f1680349b16d877": "2026-12-30T18:43:55.631592-05:00",
-    "2e94e4c39241e1d73eb7fefc": "2026-12-30T18:43:55.631592-05:00",
-    "890d0ae02a43f4a382db42a7": "2026-12-30T18:43:55.631592-05:00",
-    "13c8a647d4203becb89c627b": "2026-12-30T18:43:55.631592-05:00",
-    "8b972e9bc7e7488c1400f48e": "2026-12-30T18:43:55.631592-05:00",
-    "49f8d5acf89a518cab2ac310": "2026-12-30T18:43:55.631592-05:00",
-    "d5db496fa61d825e3f79f9cf": "2026-12-30T18:43:55.631592-05:00",
-    "ef53c1a9bd4978f55c60f0ad": "2026-12-30T18:43:55.631592-05:00",
-    "9e62a21f77a77d5f797bd174": "2026-12-30T18:43:55.631592-05:00",
-    "07d0b7be021d43f30004d63f": "2026-12-30T18:43:55.631592-05:00",
-    "279f07b6ce8cbf8374d851af": "2026-12-30T18:43:55.631592-05:00",
-    "0a79495a802135e8974aa893": "2026-12-30T18:43:55.631592-05:00",
-    "0ff0ddeec25f608cb5d2bdf7": "2026-12-30T18:43:55.631592-05:00",
-    "42e9f479dc1d37d6ce17a723": "2026-12-30T18:43:55.631592-05:00",
-    "bb749afdaff1906b2b6fa6f0": "2026-12-30T18:43:55.631592-05:00",
-    "5213ba74bfd857eb2e6ec292": "2026-12-30T18:43:55.631592-05:00",
-    "0b177b3875fbb69cb5097893": "2026-12-30T18:43:55.631592-05:00",
-    "1162de3e59707c24c7a2b312": "2026-12-30T18:43:55.631592-05:00",
-    "dc815d7a513dc7773f68f2ab": "2026-12-30T18:43:55.631592-05:00",
-    "b677195c10f879fd3d37ed95": "2026-12-30T18:43:55.631592-05:00",
-    "d3fb216d7610f1d801ed260e": "2026-12-30T18:43:55.631592-05:00",
-    "d5e88dedf25165e8fd7498f5": "2026-12-30T18:43:55.631592-05:00",
-    "b52fa1863e3e623edb11bb7b": "2026-12-30T18:43:55.631592-05:00",
-    "6ee172603a43807fc4165403": "2026-12-30T18:43:55.631592-05:00",
-    "e994da90b05edabfac15bb43": "2026-12-30T18:43:55.631592-05:00",
-    "71db88778e15a3bc4cab9b82": "2026-12-30T18:43:55.631592-05:00",
-    "109c38492474c8fcfdd62d99": "2026-12-30T18:43:55.631592-05:00",
-    "baa9902f58a08eb40aaa567a": "2026-12-30T18:43:55.631592-05:00",
-    "c481ae822e40a1b37ac66a05": "2026-12-30T18:43:55.631592-05:00",
-    "84ea299bab9421948584f5c4": "2026-12-30T18:43:55.631592-05:00",
-    "ee6f0aa0f373c0714cfc320d": "2026-12-30T18:43:55.631592-05:00",
-    "684df99ef9420f79ef334d5f": "2026-12-30T18:43:55.631592-05:00",
-    "34b16c41bdf9ce5d46329247": "2026-12-30T18:43:55.631592-05:00",
-    "c1e0cfddd20ad71d7f8131b2": "2026-12-30T18:43:55.631592-05:00",
-    "3ace0af3307783b7e55a9c2a": "2026-12-30T18:43:55.631592-05:00",
-    "2823edad01e70a75c38125bc": "2026-12-30T18:43:55.631592-05:00",
-    "8636975f491f840dc0baf215": "2026-12-30T18:43:55.631592-05:00",
-    "9041fb25b376b4835f7ff65a": "2026-12-30T18:43:55.631592-05:00",
-    "20da107d8de73208481b7e58": "2026-12-30T18:43:55.631592-05:00",
-    "ea90913527b054e9f5ea4b25": "2026-12-30T18:43:55.631592-05:00",
-    "28fb2b5c765c0cfbeb7e63a2": "2026-12-30T18:43:55.631592-05:00",
-    "76c0cf62a5f981483b7a7499": "2026-12-30T18:43:55.631592-05:00",
-    "ae40c9a77b4d2507ac5fc1a1": "2026-12-30T18:43:55.631592-05:00",
-    "0cac98861010f5d2a88d52fc": "2026-12-30T18:43:55.631592-05:00",
-    "a2d34e54b7602daa61e70509": "2026-12-30T18:43:55.631592-05:00",
-    "1635e2887b165550ad712566": "2026-12-30T18:43:55.631592-05:00",
-    "d0f1558b0b17f03c9f271097": "2026-12-30T18:43:55.631592-05:00",
-    "00a1ad23315ff39fd060a290": "2026-12-30T18:43:55.631592-05:00",
-    "72b1c46c94669c4fc41972ae": "2026-12-30T18:43:55.631592-05:00",
-    "6cbd30e01cd166a99729d2a1": "2026-12-30T18:43:55.631592-05:00",
-    "1be22e49056eccb8dceeba9c": "2026-12-30T18:43:55.631592-05:00",
-    "daf84699da80c64be1398b08": "2026-12-30T18:43:55.631592-05:00",
-    "3ad5a3a6fd23ab2e0b4a1c08": "2026-12-30T18:43:55.631592-05:00",
-    "5c15d79ceb72a3b005f2824b": "2026-12-30T18:43:55.631592-05:00",
-    "75326a4062a3116eff0b0000": "2026-12-30T18:43:55.631592-05:00",
-    "a97f277b4f38a267174f09ba": "2026-12-30T18:43:55.631592-05:00",
-    "d0999fcf177ae967c31d5cc4": "2026-12-30T18:43:55.631592-05:00",
-    "e53798470bad607047d3c3b1": "2026-12-30T18:43:55.631592-05:00",
-    "b9a0cd6ccccf5d7059e97025": "2026-12-30T18:43:55.631592-05:00",
-    "313ff508b84a585935d296f6": "2026-12-30T18:43:55.631592-05:00",
-    "52e3da3dd599bc929e25e736": "2026-12-30T18:43:55.631592-05:00",
-    "1e8fa634403fcd030074dc17": "2026-12-30T18:43:55.631592-05:00",
-    "e84012063faa811a81434458": "2026-12-30T18:43:55.631592-05:00",
-    "9864c5c46398ff5c8e5ac775": "2026-12-30T18:43:55.631592-05:00",
-    "addbfe27d63d506222ba1d19": "2026-12-30T18:43:55.631592-05:00",
-    "9d5e0b8f1963757cc3a7a492": "2026-12-30T18:43:55.631592-05:00",
-    "21f0205f547de049c60906ea": "2026-12-30T18:43:55.631592-05:00",
-    "ea584f9370e4211503d592d7": "2026-12-30T18:43:55.631592-05:00",
-    "4c6ab2563fce4efc14d8aeaf": "2026-12-30T18:43:55.631592-05:00",
-    "939f51971a0f3d8aa81aa329": "2026-12-30T18:43:55.631592-05:00",
-    "cb3e0cb8d4a0e6018bcc823c": "2026-12-30T18:43:55.631592-05:00",
-    "a351d3fa4b06e8b81fcab87f": "2026-12-30T18:43:55.631592-05:00",
-    "ec05d410e0d5b0600202fa10": "2026-12-30T18:43:55.631592-05:00",
-    "8fd61aeee797c25cbd15a0ab": "2026-12-30T18:43:55.631592-05:00",
-    "3086e9845c4943d03c115cab": "2026-12-30T18:43:55.631592-05:00",
-    "6e6c42832520a39df1492c18": "2026-12-30T18:43:55.631592-05:00",
-    "3c31eacc04c5dccdcb8bc662": "2026-12-30T18:43:55.631592-05:00",
-    "85b7426603d79ea0036b3f98": "2026-12-30T18:43:55.631592-05:00",
-    "6fad1832b8686ad76c1d6809": "2026-12-30T18:43:55.631592-05:00",
-    "2bc8a8f2086525a61f7689e9": "2026-12-30T18:43:55.631592-05:00",
-    "ed93acbe5cbc40b8a9804ad3": "2026-12-30T18:43:55.631592-05:00",
-    "0573298618eb3690c9551081": "2026-12-30T18:43:55.631592-05:00",
-    "545d7a9f5fb092a4c0941cf9": "2026-12-30T18:43:55.631592-05:00",
-    "03d7139d8ad90a6979f1a97e": "2026-12-30T18:43:55.631592-05:00",
-    "1b654d40efd3654b542266d7": "2026-12-30T18:43:55.631592-05:00",
-    "fec1e5200b2fd5a206265dc6": "2026-12-30T18:43:55.631592-05:00",
-    "07fc4d4291bbf0768e717755": "2026-12-30T18:43:55.631592-05:00",
-    "80056314a9bdbf57f9042220": "2026-12-30T18:43:55.631592-05:00",
-    "4926cfb6c18a2762300b696d": "2026-12-30T18:43:55.631592-05:00",
-    "2962f3e271465287b7d3d03f": "2026-12-30T18:43:55.631592-05:00",
-    "13d39652163eecfe91a09637": "2026-12-30T18:43:55.631592-05:00",
-    "e447bbb87fba1d6d4b9f82be": "2026-12-30T18:43:55.631592-05:00",
-    "8a5ee221dcd50d8e238acab2": "2026-12-30T18:43:55.631592-05:00",
-    "bcc42f0a54c6987373a0673b": "2026-12-30T18:43:55.631592-05:00",
-    "e704dcc5a8188e004f4b3287": "2026-12-30T18:43:55.631592-05:00",
-    "7b621dd4a468f1f89f2e73ef": "2026-12-30T18:43:55.631592-05:00",
-    "987705e82eb37de99fe3c0b0": "2026-12-30T18:43:55.631592-05:00",
-    "8b2f5ef369375e4cf706616b": "2026-12-30T18:43:55.631592-05:00",
-    "90a2ca1b25f4617d6d0629ac": "2026-12-30T18:43:55.631592-05:00",
-    "4023679f5e4af6255ef0ca5a": "2026-12-30T18:43:55.631592-05:00",
-    "4315898ff0ad85de6e937e6b": "2026-12-30T18:43:55.631592-05:00",
-    "67c6008567366c7729b5958a": "2026-12-30T18:43:55.631592-05:00",
-    "0f5890110062e25f129b632b": "2026-12-30T18:43:55.631592-05:00",
-    "040c34e06608956f053a8bbe": "2026-12-30T18:43:55.631592-05:00",
-    "6642f1328325a493766547df": "2026-12-30T18:43:55.631592-05:00",
-    "21336970592f9954c0c2b021": "2026-12-30T18:43:55.631592-05:00",
-    "7c325257fa35cda347d0bd63": "2026-12-30T18:43:55.631592-05:00",
-    "4d45ab62076709a822191dad": "2026-12-30T18:43:55.631592-05:00",
-    "cc07881f3aae5cd958a6ec47": "2026-12-30T18:43:55.631592-05:00",
-    "341c06c07b322a4e9f8ea009": "2026-12-30T18:43:55.631592-05:00",
-    "840cd23065d99b8b51d01d6b": "2026-12-30T18:43:55.631592-05:00",
-    "b70e37e00329afbe82440f3b": "2026-12-30T18:43:55.631592-05:00",
-    "ab05d246ffd367e8fb352178": "2026-12-30T18:43:55.631592-05:00",
-    "d97d0d161d723ec05aa6b06a": "2026-12-30T18:43:55.631592-05:00",
-    "d55a1a5dc9d906dc4175735a": "2026-12-30T18:43:55.631592-05:00",
-    "10ec049062cac02a3328addf": "2026-12-30T18:43:55.631592-05:00",
-    "263f7bed538d1cee55576e7b": "2026-12-30T18:43:55.631592-05:00",
-    "f5b2a4bdbb8f9b389d1f29eb": "2026-12-30T18:43:55.631592-05:00",
-    "f99fc8804274c0c9c7ac4afd": "2026-12-30T18:43:55.631592-05:00",
-    "bba8a11cc0fb23d5905ffbe1": "2026-12-30T18:43:55.631592-05:00",
-    "8e207f7fbfaba0488e7176e6": "2026-12-30T18:43:55.631592-05:00",
-    "3b6a8658ec70210ea2002fc6": "2026-12-30T18:43:55.631592-05:00",
-    "88ffdfc208c5d670d4a451ff": "2026-12-30T18:43:55.631592-05:00",
-    "d5c66af3b08cae109c9f71e0": "2026-12-30T18:43:55.631592-05:00",
-    "4f5094e1112d2012f6af6d47": "2026-12-30T18:43:55.631592-05:00",
-    "b18a5ee421f646a1aacaa646": "2026-12-30T18:43:55.631592-05:00",
-    "337715c0e3594281911d495d": "2026-12-30T18:43:55.631592-05:00",
-    "6e14c7fea178f4df6534035b": "2026-12-30T18:43:55.631592-05:00",
-    "c3e45b3ed03023a3443ed752": "2026-12-30T18:43:55.631592-05:00",
-    "d8667a0d467c715da5110c83": "2026-12-30T18:43:55.631592-05:00",
-    "76f67cc4c3db33b83139e99b": "2026-12-30T18:43:55.631592-05:00",
-    "e1f692f2ddf83f081212d7a5": "2026-12-30T18:43:55.631592-05:00",
-    "9433cdc917854a6cafa5bbba": "2026-12-30T18:43:55.631592-05:00",
-    "4cbd3279c5e6034871a966ab": "2026-12-30T18:43:55.631592-05:00",
-    "5a915788008187b8a271eab3": "2026-12-30T18:43:55.631592-05:00",
-    "a2b7f28dbd8162370e4b542c": "2026-12-30T18:43:55.631592-05:00",
-    "69f1990c80ca27a91aa540de": "2026-12-30T18:43:55.631592-05:00",
-    "a124ba69e42ee9f06e6f65b8": "2026-12-30T18:43:55.631592-05:00",
-    "a2e2de8bc6e204c7ab959054": "2026-12-30T18:43:55.631592-05:00",
-    "ea07303944c3b412de190416": "2026-12-30T18:43:55.631592-05:00",
-    "c273d9af78cb2a7edf9ab95b": "2026-12-30T18:43:55.631592-05:00",
-    "cbf75ffa3649e10b1b0c120c": "2026-12-30T18:43:55.631592-05:00",
-    "9ca61fd13696082bf5e930eb": "2026-12-30T18:43:55.631592-05:00",
-    "d20917e2cc9298d184134f9d": "2026-12-30T18:43:55.631592-05:00",
-    "94b3386ea8f853e684ae7f05": "2026-12-30T18:43:55.631592-05:00",
-    "08177dff56cbab2fed0a404e": "2026-12-30T18:43:55.631592-05:00",
-    "a66f81d596cb56e47dfa6725": "2026-12-30T18:43:55.631592-05:00",
-    "af3766e8dbacccb291325107": "2026-12-30T18:43:55.631592-05:00",
-    "dc1b25f82c7d083c68ed4520": "2026-12-30T18:43:55.631592-05:00",
-    "6e202413062e48be6af20fd5": "2026-12-30T18:43:55.631592-05:00",
-    "84cfc2c47280df4e09f9acf7": "2026-12-30T18:43:55.631592-05:00",
-    "9df7db20889f890aa415890e": "2026-12-30T18:43:55.631592-05:00",
-    "756e63ff85fc23578c7611c1": "2026-12-30T18:43:55.631592-05:00",
-    "91155a162eff5f8ba6ad6c1c": "2026-12-30T18:43:55.631592-05:00",
-    "f1974aaf0e0800ad7e0faf20": "2026-12-30T18:43:55.631592-05:00",
-    "e8784e2636a4a8c6b017ea5f": "2026-12-30T18:43:55.631592-05:00",
-    "d53c09bbe2ef1cf2e8c5b8c1": "2026-12-30T18:43:55.631592-05:00",
-    "04282c3881f5a2971d8fd4e8": "2026-12-30T18:43:55.631592-05:00",
-    "39bc8de5610539661fb33738": "2026-12-30T18:43:55.631592-05:00",
-    "28346cda5b89cc8c281a146a": "2026-12-30T18:43:55.631592-05:00",
-    "2974359c880ea26274f984ef": "2026-12-30T18:43:55.631592-05:00",
-    "8b59a6a631900cca70452cff": "2026-12-30T18:43:55.631592-05:00",
-    "f81d6f1252876a26ada52b42": "2026-12-30T18:43:55.631592-05:00",
-    "1e2ac73664643e5e34b11b5f": "2026-12-30T18:43:55.631592-05:00",
-    "5364c330be099088ff4f4c45": "2026-12-30T18:43:55.631592-05:00",
-    "9d643708a47e7fe28593dc9a": "2026-12-30T18:43:55.631592-05:00",
-    "16c84b7829780b2f9de71a82": "2026-12-30T18:43:55.631592-05:00",
-    "4d01cde2c74378fe5be16869": "2026-12-30T18:43:55.631592-05:00",
-    "8157a90ea2ed52995fab47d9": "2026-12-30T18:43:55.631592-05:00",
-    "19ef9af2f18beee972f66d9f": "2026-12-30T18:43:55.631592-05:00",
-    "f13e824dffa6dc075a41f53d": "2026-12-30T18:43:55.631592-05:00",
-    "aaadc4f7ed65cf14d2d8555c": "2026-12-30T18:43:55.631592-05:00",
-    "eb3e28960934a3530d625801": "2026-12-30T18:43:55.631592-05:00",
-    "0eea8bab87d3e01d16b0cfd6": "2026-12-30T18:43:55.631592-05:00",
-    "6a1f692276a054fb54fcf57f": "2026-12-30T18:43:55.631592-05:00",
-    "060548fb12d10f8e3e52986c": "2026-12-30T18:43:55.631592-05:00",
-    "c9e650b0976c9abc42aea3ab": "2026-12-30T18:43:55.631592-05:00",
-    "cffa21315c55a6c14d969797": "2026-12-30T18:43:55.631592-05:00",
-    "7bd89969a54a08b4edce18b8": "2026-12-30T18:43:55.631592-05:00",
-    "2410aa3c18bec263b865ca5f": "2026-12-30T18:43:55.631592-05:00",
-    "a82b23b0c6d358b6d7f238de": "2026-12-30T18:43:55.631592-05:00",
-    "54610a2b2fde8007118f38b4": "2026-12-30T18:43:55.631592-05:00",
-    "3dc2549d2841a46f402e5b66": "2026-12-30T18:43:55.631592-05:00",
-    "304e19823b715e8a0d7df889": "2026-12-30T18:43:55.631592-05:00",
-    "a471d87f9ceacd84a1691f45": "2026-12-30T18:43:55.631592-05:00",
-    "d3c2df1251e0554de726df25": "2026-12-30T18:43:55.631592-05:00",
-    "028608906751ab0fe1a79cad": "2026-12-30T18:43:55.631592-05:00",
-    "797ec715b2352e8d1593fd9c": "2026-12-30T18:43:55.631592-05:00",
-    "cab3400cabae318bf151b758": "2026-12-30T18:43:55.631592-05:00",
-    "2bda634b6a0a9b2e38771c34": "2026-12-30T18:43:55.631592-05:00",
-    "084ef185751199cd25ccbfed": "2026-12-30T18:43:55.631592-05:00",
-    "883b24b0f86227fe85d523c4": "2026-12-30T18:43:55.631592-05:00",
-    "5b17991223bcce0bd0a34c2a": "2026-12-30T18:43:55.631592-05:00",
-    "2bc0931544da2d8420b942cf": "2026-12-30T18:43:55.631592-05:00",
-    "686d2789a84bd43dcd3fb4c7": "2026-12-30T18:43:55.631592-05:00",
-    "ca8dc460a1ff403d3ca10d0c": "2026-12-30T18:43:55.631592-05:00",
-    "6eba9a352ca5e851095c3777": "2026-12-30T18:43:55.631592-05:00",
-    "41fd64cd2769b045adcba4ac": "2026-12-30T18:43:55.631592-05:00",
-    "740c7b6a48f0c2a851f793c3": "2026-12-30T18:43:55.631592-05:00",
-    "baa6e2519006a415a20932f3": "2026-12-30T18:43:55.631592-05:00",
-    "f868c33480334f5be73bfabd": "2026-12-30T18:43:55.631592-05:00"
+    "bd5d87639890d1bab0b34e59": "2026-12-31T00:46:29.859909-05:00",
+    "6e395be78e14b721709bc04c": "2026-12-31T00:46:29.859909-05:00",
+    "839759dbc8a72cd6b8d2c01c": "2026-12-31T00:46:29.859909-05:00",
+    "175a23bad8cba34055b27d80": "2026-12-31T00:46:29.859909-05:00",
+    "7cac7fb474164fea0e2d9bb2": "2026-12-31T00:46:29.859909-05:00",
+    "be7c3bb2b0ede025008615ae": "2026-12-31T00:46:29.859909-05:00",
+    "4574f1e5a45b967e72a5d6e4": "2026-12-31T00:46:29.859909-05:00",
+    "dad691ff0403fd3019cc3463": "2026-12-31T00:46:29.859909-05:00",
+    "3be383476fad8ed761895906": "2026-12-31T00:46:29.859909-05:00",
+    "f0878adb6285b234055b2af1": "2026-12-31T00:46:29.859909-05:00",
+    "b47251b86b2f73fed2bd9127": "2026-12-31T00:46:29.859909-05:00",
+    "33c67a42bed1fad7ed2cbddb": "2026-12-31T00:46:29.859909-05:00",
+    "398fd4c1030dfb67c93b25f2": "2026-12-31T00:46:29.859909-05:00",
+    "cad1900132c4073aaa70ce47": "2026-12-31T00:46:29.859909-05:00",
+    "2f646929bde9faaa24d985d0": "2026-12-31T00:46:29.859909-05:00",
+    "512f25d2821a1ebe41c5757c": "2026-12-31T00:46:29.859909-05:00",
+    "9b7237aa6a8cbc7f68c4ce95": "2026-12-31T00:46:29.859909-05:00",
+    "e034eddbb086726bbf1f9d39": "2026-12-31T00:46:29.859909-05:00",
+    "201655a7f120c8626d81da85": "2026-12-31T00:46:29.859909-05:00",
+    "ddd531be1690a5ab43faf47e": "2026-12-31T00:46:29.859909-05:00",
+    "3402bb6984deecc6bced5e2a": "2026-12-31T00:46:29.859909-05:00",
+    "db93ee362bc66b01c143fda2": "2026-12-31T00:46:29.859909-05:00",
+    "9b17a6e5f70e280eb0120ff4": "2026-12-31T00:46:29.859909-05:00",
+    "18b62a229aa89db41c85f48c": "2026-12-31T00:46:29.859909-05:00",
+    "ba4054a639083009ff968a58": "2026-12-31T00:46:29.859909-05:00",
+    "40ecb62b9530cbfcd079b12b": "2026-12-31T00:46:29.859909-05:00",
+    "4dc76b3be8e4c849efc241e4": "2026-12-31T00:46:29.859909-05:00",
+    "ef41de268aac5ca74d8d06ef": "2026-12-31T00:46:29.859909-05:00",
+    "7d3f65dedadcd5472815ceb5": "2026-12-31T00:46:29.859909-05:00",
+    "5f6294077679fd484e66c4e8": "2026-12-31T00:46:29.859909-05:00",
+    "e350ac10f89a23f3616a4c12": "2026-12-31T00:46:29.859909-05:00",
+    "df6f29c04cbe74b77a3b66d0": "2026-12-31T00:46:29.859909-05:00",
+    "fabb494fcb0dba212ec29c22": "2026-12-31T00:46:29.859909-05:00",
+    "fe871e3e34e501b333ff8ffe": "2026-12-31T00:46:29.859909-05:00",
+    "912540f51b27dabb44e81c48": "2026-12-31T00:46:29.859909-05:00",
+    "6c81110fb7cc7442b2cefe09": "2026-12-31T00:46:29.859909-05:00",
+    "79abe41a99b8f0b43c8f10ac": "2026-12-31T00:46:29.859909-05:00",
+    "61a4b1ff9df11171752d3322": "2026-12-31T00:46:29.859909-05:00",
+    "f8fefb98e30d86e803be5f32": "2026-12-31T00:46:29.859909-05:00",
+    "fea7f6a7993b346c0e135dd2": "2026-12-31T00:46:29.859909-05:00",
+    "184163b1e2439b3271539eca": "2026-12-31T00:46:29.859909-05:00",
+    "925ceed752f02ef68670a994": "2026-12-31T00:46:29.859909-05:00",
+    "284a4c4257a32c1cd9e8043f": "2026-12-31T00:46:29.859909-05:00",
+    "347adf729634b102c2ac8d0c": "2026-12-31T00:46:29.859909-05:00",
+    "ff49dc6ef5100676663003b9": "2026-12-31T00:46:29.859909-05:00",
+    "41cc0f440db4c9bfe3bd489c": "2026-12-31T00:46:29.859909-05:00",
+    "5b108e93c51fe4e69ea37774": "2026-12-31T00:46:29.859909-05:00",
+    "f2f7aa5a4a85b908399d44ae": "2026-12-31T00:46:29.859909-05:00",
+    "13e5779c34025728fd078177": "2026-12-31T00:46:29.859909-05:00",
+    "a9674bc57c6b47b7edfdc79f": "2026-12-31T00:46:29.859909-05:00",
+    "a46e6042efe823380b7f2caa": "2026-12-31T00:46:29.859909-05:00",
+    "e5a6f435b3f64a6e08efa6ad": "2026-12-31T00:46:29.859909-05:00",
+    "b31b7a2f423be64c94148dfc": "2026-12-31T00:46:29.859909-05:00",
+    "13e58fb6fec7fe92d089594b": "2026-12-31T00:46:29.859909-05:00",
+    "0c76edb2d0a69fbcca34226d": "2026-12-31T00:46:29.859909-05:00",
+    "4b419bf4f6b4b4f6ccbe7dd3": "2026-12-31T00:46:29.859909-05:00",
+    "1182926068665edc0756e95c": "2026-12-31T00:46:29.859909-05:00",
+    "c22b24dcf76b445d687074f7": "2026-12-31T00:46:29.859909-05:00",
+    "1ba0185979f4036f86942ae3": "2026-12-31T00:46:29.859909-05:00",
+    "5fdad3c4b5a0b441bd6a43ec": "2026-12-31T00:46:29.859909-05:00",
+    "0367830ae40c48216d6e4014": "2026-12-31T00:46:29.859909-05:00",
+    "7f91c37fa28b4d76a466e847": "2026-12-31T00:46:29.859909-05:00",
+    "b7c7472432345b4664a823fa": "2026-12-31T00:46:29.859909-05:00",
+    "7d19f917417c6726091c3faa": "2026-12-31T00:46:29.859909-05:00",
+    "dfb678804443697e8b2f065c": "2026-12-31T00:46:29.859909-05:00",
+    "f7afc3e9193cf554c9ae9cbc": "2026-12-31T00:46:29.859909-05:00",
+    "a4742393c0c9dc9a013741ce": "2026-12-31T00:46:29.859909-05:00",
+    "dfec94cd35637763596930cc": "2026-12-31T00:46:29.859909-05:00",
+    "d822c3bb9e7fac1bec4c388f": "2026-12-31T00:46:29.859909-05:00",
+    "e64f2080d0fc1506e852150a": "2026-12-31T00:46:29.859909-05:00",
+    "4c993ec2571e328cd6eda790": "2026-12-31T00:46:29.859909-05:00",
+    "391c1215232378aa969fc2e9": "2026-12-31T00:46:29.859909-05:00",
+    "3f38596ca4b7d7e0000afb5f": "2026-12-31T00:46:29.859909-05:00",
+    "bbaa3c6a6ca0ba15758ea70c": "2026-12-31T00:46:29.859909-05:00",
+    "7e8c1168debaa10072871d91": "2026-12-31T00:46:29.859909-05:00",
+    "deffebd0fc1acaf33f8d0be9": "2026-12-31T00:46:29.859909-05:00",
+    "fc1772d89cfa14c61da35023": "2026-12-31T00:46:29.859909-05:00",
+    "d407f56947a472fd953843df": "2026-12-31T00:46:29.859909-05:00",
+    "9ef8d1e821ab351d267637e2": "2026-12-31T00:46:29.859909-05:00",
+    "8144b25100bc0a233b664ade": "2026-12-31T00:46:29.859909-05:00",
+    "25986f25ffa41b14d10632e9": "2026-12-31T00:46:29.859909-05:00",
+    "9a931485183770bf14396032": "2026-12-31T00:46:29.859909-05:00",
+    "ab1f9e38c8ff89b564d62e54": "2026-12-31T00:46:29.859909-05:00",
+    "87e2839f60728ec7f46723b7": "2026-12-31T00:46:29.859909-05:00",
+    "a10fa6804df7924acf9300ec": "2026-12-31T00:46:29.859909-05:00",
+    "a0224f68dbe9828e93741f08": "2026-12-31T00:46:29.859909-05:00",
+    "bdaf23a444e6b2b02666bb47": "2026-12-31T00:46:29.859909-05:00",
+    "fa4a0afb2f316d547f1c3ced": "2026-12-31T00:46:29.859909-05:00",
+    "0804545ae3b111bf7dcc2c20": "2026-12-31T00:46:29.859909-05:00",
+    "8d15df08e597b4daba85f8eb": "2026-12-31T00:46:29.859909-05:00",
+    "87facfeed1bda7fca29aa435": "2026-12-31T00:46:29.859909-05:00",
+    "f1ff281d633787f747743b12": "2026-12-31T00:46:29.859909-05:00",
+    "2f947872c6044c1c3e7decf4": "2026-12-31T00:46:29.859909-05:00",
+    "88a5d3ade87ea0e4f9fd777a": "2026-12-31T00:46:29.859909-05:00",
+    "fc2c49068c6fdf7768f14e21": "2026-12-31T00:46:29.859909-05:00",
+    "a8bb9c5446c3256213daf201": "2026-12-31T00:46:29.859909-05:00",
+    "be14d22a6ff2017023d6a16d": "2026-12-31T00:46:29.859909-05:00",
+    "453aec3ab6463e1977913bd2": "2026-12-31T00:46:29.859909-05:00",
+    "8c5d6678e9df439228f2df35": "2026-12-31T00:46:29.859909-05:00",
+    "07069c6ae380c6c0b7556f82": "2026-12-31T00:46:29.859909-05:00",
+    "da542a0881e6b4cb45563986": "2026-12-31T00:46:29.859909-05:00",
+    "b8c26e8ad7f7519fc621cd91": "2026-12-31T00:46:29.859909-05:00",
+    "d2bdc744c8f2bf1e7390ddaf": "2026-12-31T00:46:29.859909-05:00",
+    "674c735bdd4176221f8ba1fb": "2026-12-31T00:46:29.859909-05:00",
+    "52282c4797e349ae61ce7421": "2026-12-31T00:46:29.859909-05:00",
+    "532523d329e3f73e2c846414": "2026-12-31T00:46:29.859909-05:00",
+    "222930aaad314ad53eec7f89": "2026-12-31T00:46:29.859909-05:00",
+    "177833d2f1c82744b22e8c7d": "2026-12-31T00:46:29.859909-05:00",
+    "0c7c159949534cf1cd58f947": "2026-12-31T00:46:29.859909-05:00",
+    "66ff5d09aac3ebf49a4477de": "2026-12-31T00:46:29.859909-05:00",
+    "11eeb9d18a318d2d3d237eb4": "2026-12-31T00:46:29.859909-05:00",
+    "0e02a64bece390d85577aa5a": "2026-12-31T00:46:29.859909-05:00",
+    "ff385dca445bb33b06c66e43": "2026-12-31T00:46:29.859909-05:00",
+    "1aa29d9555a6197caf2fff64": "2026-12-31T00:46:29.859909-05:00",
+    "5926ae0fcff735a5ef4d9134": "2026-12-31T00:46:29.859909-05:00",
+    "e979cae9fedc8b7deb5a999d": "2026-12-31T00:46:29.859909-05:00",
+    "7ef0f681bbe453f1c195fb93": "2026-12-31T00:46:29.859909-05:00",
+    "dbb6004b21b6adf974a731b4": "2026-12-31T00:46:29.859909-05:00",
+    "cf6eb608e227562c91772acd": "2026-12-31T00:46:29.859909-05:00",
+    "3b4074e0399e10b1c98a7d84": "2026-12-31T00:46:29.859909-05:00",
+    "ff3d77dfca00771c5823e362": "2026-12-31T00:46:29.859909-05:00",
+    "033b65e979ca1abf6506c193": "2026-12-31T00:46:29.859909-05:00",
+    "c1256a3773f949b68eeb0799": "2026-12-31T00:46:29.859909-05:00",
+    "0c6650068a68a431cdafe8b8": "2026-12-31T00:46:29.859909-05:00",
+    "0ca622d1f514655687c6a67d": "2026-12-31T00:46:29.859909-05:00",
+    "1f363b77ec13b2b092302ce8": "2026-12-31T00:46:29.859909-05:00",
+    "58dd1bf28274c1a466e2f718": "2026-12-31T00:46:29.859909-05:00",
+    "26992a5ba7210fc8ebd844d9": "2026-12-31T00:46:29.859909-05:00",
+    "01757636384192b0b294ec7e": "2026-12-31T00:46:29.859909-05:00",
+    "225a5da76d54afcc599b026b": "2026-12-31T00:46:29.859909-05:00",
+    "795e5134a54665c2ce79a119": "2026-12-31T00:46:29.859909-05:00",
+    "fa3aa5dd3d9497fa4cda104b": "2026-12-31T00:46:29.859909-05:00",
+    "a24e7a8c025eed026ba7c37d": "2026-12-31T00:46:29.859909-05:00",
+    "2e81713ef014359b8600eef6": "2026-12-31T00:46:29.859909-05:00",
+    "45a32b096fa6fb15e95e533f": "2026-12-31T00:46:29.859909-05:00",
+    "6e58192d484a20bb6deac566": "2026-12-31T00:46:29.859909-05:00",
+    "9ab57bea0361c8df7782c1e8": "2026-12-31T00:46:29.859909-05:00",
+    "82761f9f488297bdb1c6ec2e": "2026-12-31T00:46:29.859909-05:00",
+    "eaae5b5ed84eff20b621fa6a": "2026-12-31T00:46:29.859909-05:00",
+    "9e94dd0d0e2253dfc5ab7101": "2026-12-31T00:46:29.859909-05:00",
+    "d34e2de6f89366b1d3d97f95": "2026-12-31T00:46:29.859909-05:00",
+    "166e9b095e7e94e376b197b9": "2026-12-31T00:46:29.859909-05:00",
+    "2d8703619d522fac84e5dfa0": "2026-12-31T00:46:29.859909-05:00",
+    "ec14ed139e1184da6bd21d1d": "2026-12-31T00:46:29.859909-05:00",
+    "7b4db57d4aaa3b6da92451b2": "2026-12-31T00:46:29.859909-05:00",
+    "b00f7726d75ec1e2db4ba64b": "2026-12-31T00:46:29.859909-05:00",
+    "1e5a6ff446e3f5c61e7c7371": "2026-12-31T00:46:29.859909-05:00",
+    "07528cb16c9e32c92c986292": "2026-12-31T00:46:29.859909-05:00",
+    "2bb2ba82d27f246b4f50bf90": "2026-12-31T00:46:29.859909-05:00",
+    "ed753d75a42f58ca22fef119": "2026-12-31T00:46:29.859909-05:00",
+    "b51174a5e088cc04feb201bf": "2026-12-31T00:46:29.859909-05:00",
+    "b03179ae602994ef160af062": "2026-12-31T00:46:29.859909-05:00",
+    "003b3dcd4eaee9652f5116e7": "2026-12-31T00:46:29.859909-05:00",
+    "c9dc079225c7a54b5ac5d69c": "2026-12-31T00:46:29.859909-05:00",
+    "28cf1be7e7098f151b6b5164": "2026-12-31T00:46:29.859909-05:00",
+    "cb9683669a0bf7361bd87e47": "2026-12-31T00:46:29.859909-05:00",
+    "5bd4ac1ab30fd0d06ba5e336": "2026-12-31T00:46:29.859909-05:00",
+    "d074ea95929cdc25c2c56c83": "2026-12-31T00:46:29.859909-05:00",
+    "ba1e131d5baf97c38d72ae01": "2026-12-31T00:46:29.859909-05:00",
+    "3d51740e26e018abb189cd6b": "2026-12-31T00:46:29.859909-05:00",
+    "52061cc1ad88a00eba1645a2": "2026-12-31T00:46:29.859909-05:00",
+    "fbe7a38926ed423549cc1f8c": "2026-12-31T00:46:29.859909-05:00",
+    "7538555dcdb716b309ca4a09": "2026-12-31T00:46:29.859909-05:00",
+    "81c3d7d46398af09c032b652": "2026-12-31T00:46:29.859909-05:00",
+    "c9c23db157559dd15e4f6f2b": "2026-12-31T00:46:29.859909-05:00",
+    "5f763a11112cc210ac72529c": "2026-12-31T00:46:29.859909-05:00",
+    "ab87102dfe6e4e8c151ac28b": "2026-12-31T00:46:29.859909-05:00",
+    "1544e05c4dd7f6842dad001f": "2026-12-31T00:46:29.859909-05:00",
+    "0f634538b5189b16bb89fd3d": "2026-12-31T00:46:29.859909-05:00",
+    "dc0844de25af6ac7097ada63": "2026-12-31T00:46:29.859909-05:00",
+    "d2da380125af46f6bb37d40d": "2026-12-31T00:46:29.859909-05:00",
+    "ccf70fdb289f38e31b82730a": "2026-12-31T00:46:29.859909-05:00",
+    "e060ac4c634c4086e5d8e221": "2026-12-31T00:46:29.859909-05:00",
+    "b71dcd7bb6aca410f3f95f5b": "2026-12-31T00:46:29.859909-05:00",
+    "c0a7ed69fae82276774b66a1": "2026-12-31T00:46:29.859909-05:00",
+    "adee4773e771f01896958b61": "2026-12-31T00:46:29.859909-05:00",
+    "22b6c9b304095df10aaf06f5": "2026-12-31T00:46:29.859909-05:00",
+    "10db5be2dbcb378949728bca": "2026-12-31T00:46:29.859909-05:00",
+    "798e0c2cd5f5f6d1a533611e": "2026-12-31T00:46:29.859909-05:00",
+    "a5868e460900b927f98729ec": "2026-12-31T00:46:29.859909-05:00",
+    "5c1430427fc7fa93d6a633ce": "2026-12-31T00:46:29.859909-05:00",
+    "3ac04f904b1b2ed557f2e204": "2026-12-31T00:46:29.859909-05:00",
+    "3c059f9311ebd5cfe114c64c": "2026-12-31T00:46:29.859909-05:00",
+    "9335c7f764c812b1518edfcf": "2026-12-31T00:46:29.859909-05:00",
+    "1ce5018f1015d99d9fb1421a": "2026-12-31T00:46:29.859909-05:00",
+    "7544d54b148e31781e6d500a": "2026-12-31T00:46:29.859909-05:00",
+    "ef6cc158ca68da24aa0df76f": "2026-12-31T00:46:29.859909-05:00",
+    "ab2e9cf1f2e44fc09eb21d35": "2026-12-31T00:46:29.859909-05:00",
+    "9417e585466d957574c394ca": "2026-12-31T00:46:29.859909-05:00",
+    "b050a86fd9d6e7239fc8d894": "2026-12-31T00:46:29.859909-05:00",
+    "e90fdaf3a37bb2dd78645974": "2026-12-31T00:46:29.859909-05:00",
+    "84bb7519361d3e0519bc25af": "2026-12-31T00:46:29.859909-05:00",
+    "b56cff142915b9e04ae5a5ae": "2026-12-31T00:46:29.859909-05:00",
+    "2e24fa0a086ec1853f3a81c1": "2026-12-31T00:46:29.859909-05:00",
+    "1e4405c99d86738f99f36058": "2026-12-31T00:46:29.859909-05:00",
+    "8eeca5fdea26ff8e3a583786": "2026-12-31T00:46:29.859909-05:00",
+    "16201053a382d01c10fbe385": "2026-12-31T00:46:29.859909-05:00",
+    "1ffb5c029b16d752f13fe1ea": "2026-12-31T00:46:29.859909-05:00",
+    "8899deaae98bb6839437d87b": "2026-12-31T00:46:29.859909-05:00",
+    "114610982db31ab844eb1784": "2026-12-31T00:46:29.859909-05:00",
+    "21b532532865c6cf58caff76": "2026-12-31T00:46:29.859909-05:00",
+    "2497cc3ea4c3c8a022e2f78a": "2026-12-31T00:46:29.859909-05:00",
+    "eba5bda066477627475e7cd6": "2026-12-31T00:46:29.859909-05:00",
+    "3572506ef291ed559fc10648": "2026-12-31T00:46:29.859909-05:00",
+    "acca504edcfa6a6bb52b07f9": "2026-12-31T00:46:29.859909-05:00",
+    "10be63e886088d442ff376a1": "2026-12-31T00:46:29.859909-05:00",
+    "9038a5553928897fc1a112b3": "2026-12-31T00:46:29.859909-05:00",
+    "2bdeafb4c55ebc1e71b956e8": "2026-12-31T00:46:29.859909-05:00",
+    "cf95fde712d01f4e871ddc93": "2026-12-31T00:46:29.859909-05:00",
+    "c431257dd82763f6dbb8df4b": "2026-12-31T00:46:29.859909-05:00",
+    "67de8e66efdf80e9b5c4e17b": "2026-12-31T00:46:29.859909-05:00",
+    "5de7b183758b146346d1fae0": "2026-12-31T00:46:29.859909-05:00",
+    "94ed886f163eafb252afc092": "2026-12-31T00:46:29.859909-05:00",
+    "62d2492df1b8038493aca560": "2026-12-31T00:46:29.859909-05:00",
+    "01b5ce550d37186c0672ad51": "2026-12-31T00:46:29.859909-05:00",
+    "5fa365c7b00c6775706fad05": "2026-12-31T00:46:29.859909-05:00",
+    "0bbd951593f97a38bccd6746": "2026-12-31T00:46:29.859909-05:00",
+    "5206b871afed33b86a9d47a4": "2026-12-31T00:46:29.859909-05:00",
+    "dd04ec3c180952ef41ad11ad": "2026-12-31T00:46:29.859909-05:00",
+    "f6110a38b7487b9d72719927": "2026-12-31T00:46:29.859909-05:00",
+    "262d3f381756ceef87f493c5": "2026-12-31T00:46:29.859909-05:00",
+    "22d23aa52be174ba27b4f6d6": "2026-12-31T00:46:29.859909-05:00",
+    "16b6b58610d045da5ba85b55": "2026-12-31T00:46:29.859909-05:00",
+    "f29a3e266f0cae743649612c": "2026-12-31T00:46:29.859909-05:00",
+    "336d28136bcf765799a3ccad": "2026-12-31T00:46:29.859909-05:00",
+    "fbb9f5c0444ea8a0288346fb": "2026-12-31T00:46:29.859909-05:00",
+    "8598dab031a2950a63792843": "2026-12-31T00:46:29.859909-05:00",
+    "a71552c2683e3867b2006cdd": "2026-12-31T00:46:29.859909-05:00",
+    "3746097c534d394b61db79fd": "2026-12-31T00:46:29.859909-05:00",
+    "94000b3fd150719dd277cf16": "2026-12-31T00:46:29.859909-05:00",
+    "a226b4655735d7f714606c74": "2026-12-31T00:46:29.859909-05:00",
+    "01945e2fd588eea69927998b": "2026-12-31T00:46:29.859909-05:00",
+    "16ce325dbc041c20eca2f885": "2026-12-31T00:46:29.859909-05:00",
+    "bb4e78e74a537d1c36256e74": "2026-12-31T00:46:29.859909-05:00",
+    "924d0f27a8a41d118283bb9c": "2026-12-31T00:46:29.859909-05:00",
+    "47be8342393919cf50fb624b": "2026-12-31T00:46:29.859909-05:00",
+    "5be3c23bf163048705ca027b": "2026-12-31T00:46:29.859909-05:00",
+    "f735460f6322d1a3a672c720": "2026-12-31T00:46:29.859909-05:00",
+    "d526f738893d8a4cb814ca61": "2026-12-31T00:46:29.859909-05:00",
+    "9c19cc3f3bcfa361e06abfc9": "2026-12-31T00:46:29.859909-05:00",
+    "08eba3b7025ea8481b757d2b": "2026-12-31T00:46:29.859909-05:00",
+    "9ca9ca0848c4aafc576e7a60": "2026-12-31T00:46:29.859909-05:00",
+    "115c47ab57b6420f34ae2196": "2026-12-31T00:46:29.859909-05:00",
+    "110ba8bb17770a9f655dd486": "2026-12-31T00:46:29.859909-05:00",
+    "3117c95336d8197c6a73140c": "2026-12-31T00:46:29.859909-05:00",
+    "f8f553e5a37b09a1c1d276e7": "2026-12-31T00:46:29.859909-05:00",
+    "060f309b03de53597ee8d50f": "2026-12-31T00:46:29.859909-05:00",
+    "98e00ffc405728553275811c": "2026-12-31T00:46:29.859909-05:00",
+    "623dced47e48b6c8f8b4d2a1": "2026-12-31T00:46:29.859909-05:00",
+    "563cbd0f59d090cb5e4f3e39": "2026-12-31T00:46:29.859909-05:00",
+    "081424a9a255df1c5df36797": "2026-12-31T00:46:29.859909-05:00",
+    "b0b0762f68774a7e3224a3e2": "2026-12-31T00:46:29.859909-05:00",
+    "756e4a48903401f0d68222a2": "2026-12-31T00:46:29.859909-05:00",
+    "35b020dc329b62c3a5907b93": "2026-12-31T00:46:29.859909-05:00",
+    "a049d49841e626a627b2b8e3": "2026-12-31T00:46:29.859909-05:00",
+    "ed22d99696ce429ad8ba68eb": "2026-12-31T00:46:29.859909-05:00",
+    "d5378410be9b585708275174": "2026-12-31T00:46:29.859909-05:00",
+    "08fd8be6d3ba49361565f7ec": "2026-12-31T00:46:29.859909-05:00",
+    "537feb1453e61ff57533de81": "2026-12-31T00:46:29.859909-05:00",
+    "0ca91f50e00c1ea500c828b0": "2026-12-31T00:46:29.859909-05:00",
+    "6e859f29087e465b2f0ef4ab": "2026-12-31T00:46:29.859909-05:00",
+    "a2f0622c700cf529f7cbc47a": "2026-12-31T00:46:29.859909-05:00",
+    "d386390fd503f7eb669c974d": "2026-12-31T00:46:29.859909-05:00",
+    "a4a82b211707b2ab3540c20b": "2026-12-31T00:46:29.859909-05:00",
+    "4383f4dc083ec1f7c872bef8": "2026-12-31T00:46:29.859909-05:00",
+    "58328277c78933b731c417b3": "2026-12-31T00:46:29.859909-05:00",
+    "144bb771260bf097ea395baa": "2026-12-31T00:46:29.859909-05:00",
+    "e8e5a6d67934da822417154b": "2026-12-31T00:46:29.859909-05:00",
+    "935b6fedc001bbc75dcd87cd": "2026-12-31T00:46:29.859909-05:00",
+    "3af5c2d9f6fcba31a69f19e5": "2026-12-31T00:46:29.859909-05:00",
+    "ea854e2dc433a269a657d68b": "2026-12-31T00:46:29.859909-05:00",
+    "29a9f511c2ddc8d41a75f802": "2026-12-31T00:46:29.859909-05:00",
+    "7b3c9bbfe71a97253e0d90d4": "2026-12-31T00:46:29.859909-05:00",
+    "5231673da7d01a0e7ceafa0b": "2026-12-31T00:46:29.859909-05:00",
+    "93a50bb77bf4c4f6a6fa85fd": "2026-12-31T00:46:29.859909-05:00",
+    "8460e9de94f83f69cba237cd": "2026-12-31T00:46:29.859909-05:00",
+    "396a5d1e4c5a90eed9982e04": "2026-12-31T00:46:29.859909-05:00",
+    "0215a5fda8af3c85f715c55b": "2026-12-31T00:46:29.859909-05:00",
+    "e68c86027d38d75700cacbe3": "2026-12-31T00:46:29.859909-05:00",
+    "aeb9278b843cd338f5d76e6a": "2026-12-31T00:46:29.859909-05:00",
+    "07d0b7be021d43f30004d63f": "2026-12-31T00:46:29.859909-05:00",
+    "463ab8e0f7aeb00f3aa6729e": "2026-12-31T00:46:29.859909-05:00",
+    "56c5f9347d47fe4cfd368129": "2026-12-31T00:46:29.859909-05:00",
+    "6b35e2f75d32dd9ffb9bfe67": "2026-12-31T00:46:29.859909-05:00",
+    "25000fd5b89252f260a89a84": "2026-12-31T00:46:29.859909-05:00",
+    "fc1d1b043635b2ea02bd7b80": "2026-12-31T00:46:29.859909-05:00",
+    "c7966e2307b7a8c46ff9c2f5": "2026-12-31T00:46:29.859909-05:00",
+    "d5023494615ebc0491135ec9": "2026-12-31T00:46:29.859909-05:00",
+    "31ac8e0c5d58f0188264d97a": "2026-12-31T00:46:29.859909-05:00",
+    "d9468e8b55c83dfdcb4ea439": "2026-12-31T00:46:29.859909-05:00",
+    "fc1ba1993cbfc723a0522601": "2026-12-31T00:46:29.859909-05:00",
+    "2451f1709363737a9e23f319": "2026-12-31T00:46:29.859909-05:00",
+    "2260ca76cdb1258ec0deabc9": "2026-12-31T00:46:29.859909-05:00",
+    "77305b106f1680349b16d877": "2026-12-31T00:46:29.859909-05:00",
+    "2e94e4c39241e1d73eb7fefc": "2026-12-31T00:46:29.859909-05:00",
+    "890d0ae02a43f4a382db42a7": "2026-12-31T00:46:29.859909-05:00",
+    "13c8a647d4203becb89c627b": "2026-12-31T00:46:29.859909-05:00",
+    "49f8d5acf89a518cab2ac310": "2026-12-31T00:46:29.859909-05:00",
+    "d5db496fa61d825e3f79f9cf": "2026-12-31T00:46:29.859909-05:00",
+    "42e9f479dc1d37d6ce17a723": "2026-12-31T00:46:29.859909-05:00",
+    "8b972e9bc7e7488c1400f48e": "2026-12-31T00:46:29.859909-05:00",
+    "0a79495a802135e8974aa893": "2026-12-31T00:46:29.859909-05:00",
+    "ef53c1a9bd4978f55c60f0ad": "2026-12-31T00:46:29.859909-05:00",
+    "0ff0ddeec25f608cb5d2bdf7": "2026-12-31T00:46:29.859909-05:00",
+    "279f07b6ce8cbf8374d851af": "2026-12-31T00:46:29.859909-05:00",
+    "bb749afdaff1906b2b6fa6f0": "2026-12-31T00:46:29.859909-05:00",
+    "9e62a21f77a77d5f797bd174": "2026-12-31T00:46:29.859909-05:00",
+    "d5e88dedf25165e8fd7498f5": "2026-12-31T00:46:29.859909-05:00",
+    "d3fb216d7610f1d801ed260e": "2026-12-31T00:46:29.859909-05:00",
+    "526074bf60491b1d143d9170": "2026-12-31T00:46:29.859909-05:00",
+    "0b177b3875fbb69cb5097893": "2026-12-31T00:46:29.859909-05:00",
+    "5213ba74bfd857eb2e6ec292": "2026-12-31T00:46:29.859909-05:00",
+    "1162de3e59707c24c7a2b312": "2026-12-31T00:46:29.859909-05:00",
+    "dc815d7a513dc7773f68f2ab": "2026-12-31T00:46:29.859909-05:00",
+    "71db88778e15a3bc4cab9b82": "2026-12-31T00:46:29.859909-05:00",
+    "b52fa1863e3e623edb11bb7b": "2026-12-31T00:46:29.859909-05:00",
+    "6ee172603a43807fc4165403": "2026-12-31T00:46:29.859909-05:00",
+    "e994da90b05edabfac15bb43": "2026-12-31T00:46:29.859909-05:00",
+    "76c0cf62a5f981483b7a7499": "2026-12-31T00:46:29.859909-05:00",
+    "b677195c10f879fd3d37ed95": "2026-12-31T00:46:29.859909-05:00",
+    "ee6f0aa0f373c0714cfc320d": "2026-12-31T00:46:29.859909-05:00",
+    "28fb2b5c765c0cfbeb7e63a2": "2026-12-31T00:46:29.859909-05:00",
+    "109c38492474c8fcfdd62d99": "2026-12-31T00:46:29.859909-05:00",
+    "684df99ef9420f79ef334d5f": "2026-12-31T00:46:29.859909-05:00",
+    "34b16c41bdf9ce5d46329247": "2026-12-31T00:46:29.859909-05:00",
+    "baa9902f58a08eb40aaa567a": "2026-12-31T00:46:29.859909-05:00",
+    "84ea299bab9421948584f5c4": "2026-12-31T00:46:29.859909-05:00",
+    "c1e0cfddd20ad71d7f8131b2": "2026-12-31T00:46:29.859909-05:00",
+    "3ace0af3307783b7e55a9c2a": "2026-12-31T00:46:29.859909-05:00",
+    "ae40c9a77b4d2507ac5fc1a1": "2026-12-31T00:46:29.859909-05:00",
+    "c481ae822e40a1b37ac66a05": "2026-12-31T00:46:29.859909-05:00",
+    "2823edad01e70a75c38125bc": "2026-12-31T00:46:29.859909-05:00",
+    "d0f1558b0b17f03c9f271097": "2026-12-31T00:46:29.859909-05:00",
+    "ea90913527b054e9f5ea4b25": "2026-12-31T00:46:29.859909-05:00",
+    "00a1ad23315ff39fd060a290": "2026-12-31T00:46:29.859909-05:00",
+    "75326a4062a3116eff0b0000": "2026-12-31T00:46:29.859909-05:00",
+    "0cac98861010f5d2a88d52fc": "2026-12-31T00:46:29.859909-05:00",
+    "a2d34e54b7602daa61e70509": "2026-12-31T00:46:29.859909-05:00",
+    "1635e2887b165550ad712566": "2026-12-31T00:46:29.859909-05:00",
+    "20da107d8de73208481b7e58": "2026-12-31T00:46:29.859909-05:00",
+    "72b1c46c94669c4fc41972ae": "2026-12-31T00:46:29.859909-05:00",
+    "5c15d79ceb72a3b005f2824b": "2026-12-31T00:46:29.859909-05:00",
+    "daf84699da80c64be1398b08": "2026-12-31T00:46:29.859909-05:00",
+    "9041fb25b376b4835f7ff65a": "2026-12-31T00:46:29.859909-05:00",
+    "a97f277b4f38a267174f09ba": "2026-12-31T00:46:29.859909-05:00",
+    "6cbd30e01cd166a99729d2a1": "2026-12-31T00:46:29.859909-05:00",
+    "d0999fcf177ae967c31d5cc4": "2026-12-31T00:46:29.859909-05:00",
+    "54610a2b2fde8007118f38b4": "2026-12-31T00:46:29.859909-05:00",
+    "e53798470bad607047d3c3b1": "2026-12-31T00:46:29.859909-05:00",
+    "1be22e49056eccb8dceeba9c": "2026-12-31T00:46:29.859909-05:00",
+    "3dc2549d2841a46f402e5b66": "2026-12-31T00:46:29.859909-05:00",
+    "52e3da3dd599bc929e25e736": "2026-12-31T00:46:29.859909-05:00",
+    "a471d87f9ceacd84a1691f45": "2026-12-31T00:46:29.859909-05:00",
+    "1e8fa634403fcd030074dc17": "2026-12-31T00:46:29.859909-05:00",
+    "e84012063faa811a81434458": "2026-12-31T00:46:29.859909-05:00",
+    "9864c5c46398ff5c8e5ac775": "2026-12-31T00:46:29.859909-05:00",
+    "addbfe27d63d506222ba1d19": "2026-12-31T00:46:29.859909-05:00",
+    "21f0205f547de049c60906ea": "2026-12-31T00:46:29.859909-05:00",
+    "9d5e0b8f1963757cc3a7a492": "2026-12-31T00:46:29.859909-05:00",
+    "4c6ab2563fce4efc14d8aeaf": "2026-12-31T00:46:29.859909-05:00",
+    "8636975f491f840dc0baf215": "2026-12-31T00:46:29.859909-05:00",
+    "ea584f9370e4211503d592d7": "2026-12-31T00:46:29.859909-05:00",
+    "cb3e0cb8d4a0e6018bcc823c": "2026-12-31T00:46:29.859909-05:00",
+    "a351d3fa4b06e8b81fcab87f": "2026-12-31T00:46:29.859909-05:00",
+    "ec05d410e0d5b0600202fa10": "2026-12-31T00:46:29.859909-05:00",
+    "3086e9845c4943d03c115cab": "2026-12-31T00:46:29.859909-05:00",
+    "8fd61aeee797c25cbd15a0ab": "2026-12-31T00:46:29.859909-05:00",
+    "6e6c42832520a39df1492c18": "2026-12-31T00:46:29.859909-05:00",
+    "3c31eacc04c5dccdcb8bc662": "2026-12-31T00:46:29.859909-05:00",
+    "85b7426603d79ea0036b3f98": "2026-12-31T00:46:29.859909-05:00",
+    "6fad1832b8686ad76c1d6809": "2026-12-31T00:46:29.859909-05:00",
+    "2bc8a8f2086525a61f7689e9": "2026-12-31T00:46:29.859909-05:00",
+    "ed93acbe5cbc40b8a9804ad3": "2026-12-31T00:46:29.859909-05:00",
+    "0573298618eb3690c9551081": "2026-12-31T00:46:29.859909-05:00",
+    "03d7139d8ad90a6979f1a97e": "2026-12-31T00:46:29.859909-05:00",
+    "939f51971a0f3d8aa81aa329": "2026-12-31T00:46:29.859909-05:00",
+    "1b654d40efd3654b542266d7": "2026-12-31T00:46:29.859909-05:00",
+    "fec1e5200b2fd5a206265dc6": "2026-12-31T00:46:29.859909-05:00",
+    "07fc4d4291bbf0768e717755": "2026-12-31T00:46:29.859909-05:00",
+    "d3c2df1251e0554de726df25": "2026-12-31T00:46:29.859909-05:00",
+    "2962f3e271465287b7d3d03f": "2026-12-31T00:46:29.859909-05:00",
+    "80056314a9bdbf57f9042220": "2026-12-31T00:46:29.859909-05:00",
+    "4926cfb6c18a2762300b696d": "2026-12-31T00:46:29.859909-05:00",
+    "13d39652163eecfe91a09637": "2026-12-31T00:46:29.859909-05:00",
+    "bcc42f0a54c6987373a0673b": "2026-12-31T00:46:29.859909-05:00",
+    "e447bbb87fba1d6d4b9f82be": "2026-12-31T00:46:29.859909-05:00",
+    "8a5ee221dcd50d8e238acab2": "2026-12-31T00:46:29.859909-05:00",
+    "987705e82eb37de99fe3c0b0": "2026-12-31T00:46:29.859909-05:00",
+    "7b621dd4a468f1f89f2e73ef": "2026-12-31T00:46:29.859909-05:00",
+    "8b2f5ef369375e4cf706616b": "2026-12-31T00:46:29.859909-05:00",
+    "90a2ca1b25f4617d6d0629ac": "2026-12-31T00:46:29.859909-05:00",
+    "4315898ff0ad85de6e937e6b": "2026-12-31T00:46:29.859909-05:00",
+    "67c6008567366c7729b5958a": "2026-12-31T00:46:29.859909-05:00",
+    "4023679f5e4af6255ef0ca5a": "2026-12-31T00:46:29.859909-05:00",
+    "0f5890110062e25f129b632b": "2026-12-31T00:46:29.859909-05:00",
+    "040c34e06608956f053a8bbe": "2026-12-31T00:46:29.859909-05:00",
+    "6642f1328325a493766547df": "2026-12-31T00:46:29.859909-05:00",
+    "21336970592f9954c0c2b021": "2026-12-31T00:46:29.859909-05:00",
+    "7c325257fa35cda347d0bd63": "2026-12-31T00:46:29.859909-05:00",
+    "4d45ab62076709a822191dad": "2026-12-31T00:46:29.859909-05:00",
+    "545d7a9f5fb092a4c0941cf9": "2026-12-31T00:46:29.859909-05:00",
+    "341c06c07b322a4e9f8ea009": "2026-12-31T00:46:29.859909-05:00",
+    "cc07881f3aae5cd958a6ec47": "2026-12-31T00:46:29.859909-05:00",
+    "ab05d246ffd367e8fb352178": "2026-12-31T00:46:29.859909-05:00",
+    "d97d0d161d723ec05aa6b06a": "2026-12-31T00:46:29.859909-05:00",
+    "d55a1a5dc9d906dc4175735a": "2026-12-31T00:46:29.859909-05:00",
+    "e704dcc5a8188e004f4b3287": "2026-12-31T00:46:29.859909-05:00",
+    "10ec049062cac02a3328addf": "2026-12-31T00:46:29.859909-05:00",
+    "263f7bed538d1cee55576e7b": "2026-12-31T00:46:29.859909-05:00",
+    "f5b2a4bdbb8f9b389d1f29eb": "2026-12-31T00:46:29.859909-05:00",
+    "f99fc8804274c0c9c7ac4afd": "2026-12-31T00:46:29.859909-05:00",
+    "8e207f7fbfaba0488e7176e6": "2026-12-31T00:46:29.859909-05:00",
+    "bba8a11cc0fb23d5905ffbe1": "2026-12-31T00:46:29.859909-05:00",
+    "3b6a8658ec70210ea2002fc6": "2026-12-31T00:46:29.859909-05:00",
+    "4f5094e1112d2012f6af6d47": "2026-12-31T00:46:29.859909-05:00",
+    "88ffdfc208c5d670d4a451ff": "2026-12-31T00:46:29.859909-05:00",
+    "d5c66af3b08cae109c9f71e0": "2026-12-31T00:46:29.859909-05:00",
+    "b18a5ee421f646a1aacaa646": "2026-12-31T00:46:29.859909-05:00",
+    "6e14c7fea178f4df6534035b": "2026-12-31T00:46:29.859909-05:00",
+    "c3e45b3ed03023a3443ed752": "2026-12-31T00:46:29.859909-05:00",
+    "337715c0e3594281911d495d": "2026-12-31T00:46:29.859909-05:00",
+    "b70e37e00329afbe82440f3b": "2026-12-31T00:46:29.859909-05:00",
+    "76f67cc4c3db33b83139e99b": "2026-12-31T00:46:29.859909-05:00",
+    "d8667a0d467c715da5110c83": "2026-12-31T00:46:29.859909-05:00",
+    "e1f692f2ddf83f081212d7a5": "2026-12-31T00:46:29.859909-05:00",
+    "9433cdc917854a6cafa5bbba": "2026-12-31T00:46:29.859909-05:00",
+    "4cbd3279c5e6034871a966ab": "2026-12-31T00:46:29.859909-05:00",
+    "5a915788008187b8a271eab3": "2026-12-31T00:46:29.859909-05:00",
+    "69f1990c80ca27a91aa540de": "2026-12-31T00:46:29.859909-05:00",
+    "a2b7f28dbd8162370e4b542c": "2026-12-31T00:46:29.859909-05:00",
+    "a124ba69e42ee9f06e6f65b8": "2026-12-31T00:46:29.859909-05:00",
+    "c273d9af78cb2a7edf9ab95b": "2026-12-31T00:46:29.859909-05:00",
+    "a2e2de8bc6e204c7ab959054": "2026-12-31T00:46:29.859909-05:00",
+    "ea07303944c3b412de190416": "2026-12-31T00:46:29.859909-05:00",
+    "9ca61fd13696082bf5e930eb": "2026-12-31T00:46:29.859909-05:00",
+    "cbf75ffa3649e10b1b0c120c": "2026-12-31T00:46:29.859909-05:00",
+    "d20917e2cc9298d184134f9d": "2026-12-31T00:46:29.859909-05:00",
+    "08177dff56cbab2fed0a404e": "2026-12-31T00:46:29.859909-05:00",
+    "94b3386ea8f853e684ae7f05": "2026-12-31T00:46:29.859909-05:00",
+    "a66f81d596cb56e47dfa6725": "2026-12-31T00:46:29.859909-05:00",
+    "dc1b25f82c7d083c68ed4520": "2026-12-31T00:46:29.859909-05:00",
+    "af3766e8dbacccb291325107": "2026-12-31T00:46:29.859909-05:00",
+    "6e202413062e48be6af20fd5": "2026-12-31T00:46:29.859909-05:00",
+    "84cfc2c47280df4e09f9acf7": "2026-12-31T00:46:29.859909-05:00",
+    "9df7db20889f890aa415890e": "2026-12-31T00:46:29.859909-05:00",
+    "756e63ff85fc23578c7611c1": "2026-12-31T00:46:29.859909-05:00",
+    "91155a162eff5f8ba6ad6c1c": "2026-12-31T00:46:29.859909-05:00",
+    "f1974aaf0e0800ad7e0faf20": "2026-12-31T00:46:29.859909-05:00",
+    "e8784e2636a4a8c6b017ea5f": "2026-12-31T00:46:29.859909-05:00",
+    "d53c09bbe2ef1cf2e8c5b8c1": "2026-12-31T00:46:29.859909-05:00",
+    "04282c3881f5a2971d8fd4e8": "2026-12-31T00:46:29.859909-05:00",
+    "39bc8de5610539661fb33738": "2026-12-31T00:46:29.859909-05:00",
+    "28346cda5b89cc8c281a146a": "2026-12-31T00:46:29.859909-05:00",
+    "2974359c880ea26274f984ef": "2026-12-31T00:46:29.859909-05:00",
+    "8b59a6a631900cca70452cff": "2026-12-31T00:46:29.859909-05:00",
+    "f81d6f1252876a26ada52b42": "2026-12-31T00:46:29.859909-05:00",
+    "1e2ac73664643e5e34b11b5f": "2026-12-31T00:46:29.859909-05:00",
+    "5364c330be099088ff4f4c45": "2026-12-31T00:46:29.859909-05:00",
+    "9d643708a47e7fe28593dc9a": "2026-12-31T00:46:29.859909-05:00",
+    "16c84b7829780b2f9de71a82": "2026-12-31T00:46:29.859909-05:00",
+    "4d01cde2c74378fe5be16869": "2026-12-31T00:46:29.859909-05:00",
+    "8157a90ea2ed52995fab47d9": "2026-12-31T00:46:29.859909-05:00",
+    "f13e824dffa6dc075a41f53d": "2026-12-31T00:46:29.859909-05:00",
+    "19ef9af2f18beee972f66d9f": "2026-12-31T00:46:29.859909-05:00",
+    "aaadc4f7ed65cf14d2d8555c": "2026-12-31T00:46:29.859909-05:00",
+    "eb3e28960934a3530d625801": "2026-12-31T00:46:29.859909-05:00",
+    "0eea8bab87d3e01d16b0cfd6": "2026-12-31T00:46:29.859909-05:00",
+    "6a1f692276a054fb54fcf57f": "2026-12-31T00:46:29.859909-05:00",
+    "c9e650b0976c9abc42aea3ab": "2026-12-31T00:46:29.859909-05:00",
+    "060548fb12d10f8e3e52986c": "2026-12-31T00:46:29.859909-05:00",
+    "cffa21315c55a6c14d969797": "2026-12-31T00:46:29.859909-05:00",
+    "2410aa3c18bec263b865ca5f": "2026-12-31T00:46:29.859909-05:00",
+    "7bd89969a54a08b4edce18b8": "2026-12-31T00:46:29.859909-05:00",
+    "a82b23b0c6d358b6d7f238de": "2026-12-31T00:46:29.859909-05:00",
+    "313ff508b84a585935d296f6": "2026-12-31T00:46:29.859909-05:00",
+    "3ad5a3a6fd23ab2e0b4a1c08": "2026-12-31T00:46:29.859909-05:00",
+    "304e19823b715e8a0d7df889": "2026-12-31T00:46:29.859909-05:00",
+    "b9a0cd6ccccf5d7059e97025": "2026-12-31T00:46:29.859909-05:00",
+    "840cd23065d99b8b51d01d6b": "2026-12-31T00:46:29.859909-05:00",
+    "028608906751ab0fe1a79cad": "2026-12-31T00:46:29.859909-05:00",
+    "cab3400cabae318bf151b758": "2026-12-31T00:46:29.859909-05:00",
+    "797ec715b2352e8d1593fd9c": "2026-12-31T00:46:29.859909-05:00",
+    "2bda634b6a0a9b2e38771c34": "2026-12-31T00:46:29.859909-05:00",
+    "883b24b0f86227fe85d523c4": "2026-12-31T00:46:29.859909-05:00",
+    "084ef185751199cd25ccbfed": "2026-12-31T00:46:29.859909-05:00",
+    "740c7b6a48f0c2a851f793c3": "2026-12-31T00:46:29.859909-05:00",
+    "41fd64cd2769b045adcba4ac": "2026-12-31T00:46:29.859909-05:00",
+    "baa6e2519006a415a20932f3": "2026-12-31T00:46:29.859909-05:00",
+    "f868c33480334f5be73bfabd": "2026-12-31T00:46:29.859909-05:00",
+    "ca8dc460a1ff403d3ca10d0c": "2026-12-31T00:46:29.859909-05:00",
+    "5b17991223bcce0bd0a34c2a": "2026-12-31T00:46:29.859909-05:00",
+    "2bc0931544da2d8420b942cf": "2026-12-31T00:46:29.859909-05:00",
+    "686d2789a84bd43dcd3fb4c7": "2026-12-31T00:46:29.859909-05:00",
+    "6eba9a352ca5e851095c3777": "2026-12-31T00:46:29.859909-05:00"
   },
   "last_collection": {
     "mode": "full",
     "profile": "full",
     "region": "all",
     "request_id": "",
-    "started_at": "2026-12-30T18:43:55.631592-05:00",
-    "added": 0,
-    "succeeded": 492,
+    "started_at": "2026-12-31T00:46:29.859909-05:00",
+    "added": 19,
+    "succeeded": 494,
     "total": 510,
-    "candidates": 191,
-    "eligible": 13,
+    "candidates": 238,
+    "eligible": 21,
     "region_stats": {
       "中国": {
-        "successful": 113,
-        "failed": 5,
-        "candidates": 1440,
+        "successful": 114,
+        "failed": 4,
+        "candidates": 1698,
         "confirmed_index_titles": 0,
-        "unconfirmed_index_titles": 25,
-        "direct_candidates": 93,
-        "rejected_before_verification": 1385,
-        "distinct_candidates": 1060,
-        "distinct_screened_in": 35,
-        "unique_titles": 91,
-        "eligible_titles": 8,
+        "unconfirmed_index_titles": 19,
+        "direct_candidates": 91,
+        "rejected_before_verification": 1663,
+        "distinct_candidates": 1191,
+        "distinct_screened_in": 26,
+        "unique_titles": 86,
+        "eligible_titles": 6,
         "rejections": {
-          "与核心选题不符": 82,
-          "一般校园、招聘或宣传": 1
+          "与核心选题不符": 80
         }
       },
       "美国": {
-        "successful": 379,
-        "failed": 13,
-        "candidates": 2840,
-        "confirmed_index_titles": 0,
-        "unconfirmed_index_titles": 5,
-        "direct_candidates": 98,
-        "rejected_before_verification": 2830,
-        "distinct_candidates": 2205,
-        "distinct_screened_in": 10,
-        "unique_titles": 98,
-        "eligible_titles": 5,
+        "successful": 380,
+        "failed": 12,
+        "candidates": 3120,
+        "confirmed_index_titles": 1,
+        "unconfirmed_index_titles": 12,
+        "direct_candidates": 146,
+        "rejected_before_verification": 3092,
+        "distinct_candidates": 2573,
+        "distinct_screened_in": 25,
+        "unique_titles": 147,
+        "eligible_titles": 13,
         "rejections": {
-          "与核心选题不符": 51,
-          "未核实美国高校参与的研究": 42
+          "与核心选题不符": 54,
+          "未核实美国高校参与的研究": 80
         }
       }
     },
@@ -1490,11 +1527,6 @@
       },
       {
         "region": "中国",
-        "source": "南开大学·南开要闻",
-        "error": "<urlopen error [Errno 101] Network is unreachable>"
-      },
-      {
-        "region": "中国",
         "source": "中国科学技术大学",
         "error": "No publication metadata on publisher pages"
       },
@@ -1520,12 +1552,12 @@
       },
       {
         "region": "美国",
-        "source": "University of Pittsburgh",
+        "source": "University of California, San Diego",
         "error": "No publication metadata on publisher pages"
       },
       {
         "region": "美国",
-        "source": "University of California, San Diego",
+        "source": "University of Pittsburgh",
         "error": "No publication metadata on publisher pages"
       },
       {
@@ -1547,11 +1579,6 @@
         "region": "中国",
         "source": "新京报·教育",
         "error": "<urlopen error timed out>"
-      },
-      {
-        "region": "美国",
-        "source": "Boston University",
-        "error": "HTTP Error 429: Too Many Requests"
       }
     ]
   }
